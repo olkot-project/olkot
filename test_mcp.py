@@ -73,6 +73,71 @@ class AgentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mcp_stdio.https_origin(url)
 
+    @patch("mcp_stdio.http.client.HTTPConnection")
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_invalid_arguments_never_leave_adapter(self, https, http):
+        marker = "not-a-real-secret"
+        for name, args in (
+            ("search_resources", {"api_key": marker}),
+            ("get_resource", {"id": "resend", "token": marker}),
+            ("convert_docs", {"url": "https://example.org/docs", "headers": {"token": marker}}),
+            ("search_resources", {"profile": {"authorization": marker}}),
+            ("search_resources", {"requirements": {"api_key": marker}}),
+            ("search_resources", {"profile": {"api_key_required": marker}}),
+            ("search_resources", {"requirements": {"api_key_required": marker}}),
+            ("search_resources", {"profile": {"protocols": [{"token": marker}]}}),
+            ("search_resources", {"q": "Bearer " + marker}),
+            ("search_resources", {"profile": {"protocols": ["sk-" + marker]}}),
+            ("get_resource", {"id": "resend", "fields": [marker]}),
+            ("get_resource", {"id": "resend", "alternatives": marker}),
+            ("convert_docs", {"url": "https://example.org/docs?key=" + marker}),
+            ("convert_docs", {"url": "https://user:" + marker + "@example.org/"}),
+        ):
+            with self.subTest(name=name, fields=list(args)):
+                message = dict(
+                    jsonrpc="2.0", id=1, method="tools/call", params={"name": name, "arguments": args}
+                )
+                result = mcp_stdio.rpc(message, 8765, True, "https://example.org")
+                self.assertEqual(result["error"]["code"], -32602)
+                self.assertNotIn(marker, json.dumps(result))
+        https.assert_not_called()
+        http.assert_not_called()
+
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_valid_capabilities_and_response_bound(self, connect):
+        args = {
+            "q": "weather no API key",
+            "profile": {"protocols": ["REST"], "api_key_required": True},
+            "requirements": {"account_required": False},
+        }
+        response = connect.return_value.getresponse.return_value.__enter__.return_value
+        response.status = 200
+        for n in (mcp_stdio.MAX_RESPONSE, mcp_stdio.MAX_RESPONSE + 1):
+            response.read.return_value = b"{}".ljust(n)
+            out = mcp_stdio.call(None, "search_resources", args, base_url="https://example.org")
+            response.read.assert_called_with(mcp_stdio.MAX_RESPONSE + 1)
+            self.assertEqual(json.loads(connect.return_value.request.call_args.args[2]), args)
+            self.assertEqual(out["isError"], n > mcp_stdio.MAX_RESPONSE)
+            if out["isError"]:
+                self.assertEqual(json.loads(out["content"][0]["text"]), {"error": "TOO_LARGE"})
+
+    def test_oversize_frame_is_drained_before_next_request(self):
+        ping = '{"jsonrpc":"2.0","method":"ping","id":7}'
+        oversized = " " * (3 * (mcp_stdio.MAX_LINE + 1)) + ping
+        script = ping.ljust(mcp_stdio.MAX_LINE - 1) + "\n" + oversized + "\n" + ping + "\n" + oversized
+        process = subprocess.run(
+            [sys.executable, "-B", "-S", str(ROOT / "mcp_stdio.py")],
+            input=script,
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=10,
+        )
+        replies = [json.loads(line) for line in process.stdout.splitlines()]
+        self.assertEqual([r["id"] for r in replies], [7, None, 7, None])
+        for reply in replies[1::2]:
+            self.assertIn("error", reply)
+
 
 if __name__ == "__main__":
     unittest.main()

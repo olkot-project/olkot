@@ -14,18 +14,76 @@ from origin import https_origin
 DEFAULT_ORIGIN = "https://olkot.com"
 TOOLS = json.loads(Path(__file__).with_name("tools.json").read_text(encoding="utf-8"))
 
+SCHEMAS = {tool["name"]: tool["inputSchema"] for tool in TOOLS}
+MAX_LINE = 64 * 1024
+MAX_RESPONSE = 2 * 1024 * 1024
+# Catch common pasted credentials even in otherwise valid free-text arguments.
+CREDENTIAL = re.compile(
+    r"\b(?:api[_-]?key|(?:access[_-]?)?token|authorization|password|secret)\s*[:=]\s*\S+"
+    r"|\bbearer\s+[a-z0-9._~+/=-]{8,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+"
+    r"|https?://[^/?#\s]+@"
+    r"|\b(?:sk-|gh[pousr]_|github_pat_|sk_live_|rk_live_)[a-z0-9_-]{8,}",
+    re.I,
+)
 
-def call(port, name, args, base_url=None):
-    if name == "get_resource":
-        args = args.copy()
-        rid = args.pop("id", None)
-        if not isinstance(rid, str) or not re.fullmatch("[A-Za-z0-9_-]{1,128}", rid):
+
+def validate(value, schema):
+    """Check the subset of JSON Schema used by OLKOT before constructing any request."""
+    kind = schema["type"]
+    if kind == "object":
+        props = schema["properties"]
+        if not isinstance(value, dict) or value.keys() - props.keys():
             raise ValueError
-        if "fields" in args:
-            if not isinstance(args["fields"], list) or not all(
-                isinstance(k, str) for k in args["fields"]
+        if set(schema.get("required", ())) - value.keys():
+            raise ValueError
+        if "not" in schema and set(schema["not"]["required"]) <= value.keys():
+            raise ValueError
+        for key, item in value.items():
+            validate(item, props[key])
+    elif kind == "array":
+        if not isinstance(value, list) or len(value) > schema.get("maxItems", MAX_LINE):
+            raise ValueError
+        for item in value:
+            validate(item, schema["items"])
+    elif kind == "string":
+        if not isinstance(value, str) or CREDENTIAL.search(value):
+            raise ValueError
+        if not schema.get("minLength", 0) <= len(value) <= schema.get("maxLength", MAX_LINE):
+            raise ValueError
+        if "enum" in schema and value not in schema["enum"]:
+            raise ValueError
+        if "pattern" in schema and not re.fullmatch(schema["pattern"], value):
+            raise ValueError
+        if schema.get("format") == "uri":
+            url = urlsplit(value)
+            if (
+                url.scheme != "https"
+                or not url.hostname
+                or url.username is not None
+                or url.query
+                or url.fragment
             ):
                 raise ValueError
+    elif kind == "integer":
+        if type(value) is not int or not schema["minimum"] <= value <= schema["maximum"]:
+            raise ValueError
+    elif kind != "boolean" or type(value) is not bool:
+        raise ValueError
+
+
+def tool_error(code):
+    return {
+        "content": [{"type": "text", "text": json.dumps({"error": code}, separators=(",", ":"))}],
+        "isError": True,
+    }
+
+
+def call(port, name, args, base_url=None):
+    validate(args, SCHEMAS[name])
+    if name == "get_resource":
+        args = args.copy()
+        rid = args.pop("id")
+        if "fields" in args:
             args["fields"] = ",".join(args["fields"])
         url = "/api/v1/resources/" + rid
         if args:
@@ -47,14 +105,14 @@ def call(port, name, args, base_url=None):
             agent += " test"
         connection.request(method, url, body, {"Content-Type": "application/json", "User-Agent": agent})
         with connection.getresponse() as response:
-            text = response.read().decode()
+            raw = response.read(MAX_RESPONSE + 1)
+            if len(raw) > MAX_RESPONSE:
+                return tool_error("TOO_LARGE")
+            text = raw.decode()
             json.loads(text)
             return {"content": [{"type": "text", "text": text}], "isError": response.status >= 400}
-    except (OSError, http.client.HTTPException, ValueError):
-        return {
-            "content": [{"type": "text", "text": '{"error":"SOURCE_UNAVAILABLE"}'}],
-            "isError": True,
-        }
+    except (OSError, http.client.HTTPException, ValueError, RecursionError):
+        return tool_error("SOURCE_UNAVAILABLE")
     finally:
         connection.close()
 
@@ -104,8 +162,14 @@ def main():
     )
     args = parser.parse_args()
     initialized = ready = False
-    for line in sys.stdin.buffer:
+    stream = sys.stdin.buffer
+    while line := stream.readline(MAX_LINE + 1):
         try:
+            if len(line) > MAX_LINE:
+                # Drain the whole frame. Never parse its tail as another request.
+                while line and not line.endswith(b"\n"):
+                    line = stream.readline(MAX_LINE + 1)
+                raise ValueError
             message = json.loads(line)
             json.dumps(message, allow_nan=False)
             response = rpc(message, args.port, ready, args.base_url)

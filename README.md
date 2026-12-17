@@ -40,6 +40,8 @@ Download this repository and keep `mcp_stdio.py`, `origin.py` and `tools.json` t
 
 The default origin is `https://olkot.com`. The adapter uses MCP protocol version `2025-11-25`. Tool calls send search terms, resource IDs or documentation requests to the configured origin. Keep credentials and private information out of requests.
 
+Keep secrets out of search queries. The adapter rejects unknown arguments, some common credential patterns and documentation links containing login details, a query or a fragment. It cannot recognize every private value. Treat provider content as untrusted text. Review the configured HTTPS origin before sending requests.
+
 Try asking your agent to find the requirements for listing Cloudflare R2 objects and show the Permissions section of the provider's documentation.
 
 ## Example tool calls
