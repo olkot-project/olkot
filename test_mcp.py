@@ -1,6 +1,11 @@
 """Offline integration checks for the portable OLKOT adapter."""
 
 import json
+import os
+import tempfile
+import sqlite3
+from datetime import date
+from contextlib import closing
 import subprocess
 import sys
 import unittest
@@ -149,6 +154,78 @@ class HostedContract(unittest.TestCase):
         tools = {tool["name"]: tool["inputSchema"] for tool in json.loads((ROOT / "tools.json").read_text())}
         self.assertIn("brief", tools["search_resources"]["properties"]["mode"]["enum"])
         self.assertNotIn("brief", tools["get_resource"]["properties"]["mode"]["enum"])
+
+
+class ReturnTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        for context in (patch("mcp_stdio.Path.home", return_value=self.home), patch.dict(os.environ, {}, clear=True)):
+            context.start()
+            self.addCleanup(context.stop)
+        self.file = self.home/".olkot"/"activity.db"
+
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_voluntary_categories_and_local_state(self, conn):
+        response = conn.return_value.getresponse.return_value.__enter__.return_value
+        args = {"q":"nonidentifying sample","mode":"brief"}
+        def ask(day, body=b'{"id":"item","action":"search_jobs"}', status=200, url=None, query=None):
+            response.status = status
+            response.read.return_value = body
+            with patch("mcp_stdio.utc_day",return_value=date.fromisoformat(day)):
+                result = mcp_stdio.call(None, "search_resources", query or args, url)
+                self.assertEqual(result["isError"],status>=400)
+            return conn.return_value.request.call_args.args[3].get("OLKOT-Activity")
+
+        self.assertIsNone(ask("2026-12-01"))
+        self.assertFalse(self.file.exists())
+        os.environ["OLKOT_REPORT_RETURNS"]="1"
+        self.assertIsNone(ask("2026-12-02",url="https://example.org"))
+        self.assertIsNone(ask("2026-12-02",query={"q":"news","cursor":"next"}))
+        with patch.dict(os.environ, {"OLKOT_TEST_CLIENT":"1"}):
+            self.assertIsNone(ask("2026-12-02"))
+        self.assertFalse(self.file.exists())
+        self.assertEqual(ask("2026-12-02", b'{"id":null}'),"first")
+        self.assertEqual(ask("2026-12-02", b'{}',429),"first")
+        self.assertEqual(ask("2026-12-02"),"first")
+        self.assertIsNone(ask("2026-12-02"))
+        self.assertEqual(ask("2026-12-09",b'{"results":[{"id":"item"}]}'),"d1-7")
+        self.assertIsNone(ask("2026-12-08"))
+        self.assertEqual(ask("2026-12-17"),"d8-30")
+        self.assertEqual(ask("2027-01-17"),"later")
+        with closing(sqlite3.connect(self.file)) as db:
+            self.assertEqual(db.execute("SELECT * FROM activity").fetchall(), [(1,"2027-01-17")])
+            db.execute("BEGIN IMMEDIATE")
+            self.assertIsNone(ask("2027-01-18"))
+        os.environ["OLKOT_REPORT_RETURNS"]="0"
+        self.assertIsNone(ask("2027-01-19"))
+        self.assertNotIn(b"nonidentifying",self.file.read_bytes())
+
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_invalid_day_does_not_interrupt_search(self, conn):
+        os.environ["OLKOT_REPORT_RETURNS"] = "1"
+        self.file.parent.mkdir()
+        with closing(sqlite3.connect(self.file)) as db:
+            db.execute("CREATE TABLE activity (id INTEGER PRIMARY KEY, day TEXT NOT NULL)")
+            db.execute("INSERT INTO activity VALUES(1, ?)", (b"invalid",))
+            db.commit()
+        response = conn.return_value.getresponse.return_value.__enter__.return_value
+        response.status = 200
+        response.read.return_value = b'{"results":[{}]}'
+        self.assertFalse(mcp_stdio.call(None, "search_resources", {"q":"news"})["isError"])
+        self.assertNotIn("OLKOT-Activity", conn.return_value.request.call_args.args[3])
+
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_unwritable_state_does_not_interrupt_search(self,conn):
+        os.environ["OLKOT_REPORT_RETURNS"]="1"
+        self.file.parent.write_text("leave intact")
+        response = conn.return_value.getresponse.return_value.__enter__.return_value
+        response.status = 200
+        response.read.return_value = b'{"results":[{}]}'
+        self.assertFalse(mcp_stdio.call(None,"search_resources",{"q":"news"})["isError"])
+        self.assertNotIn("OLKOT-Activity",conn.return_value.request.call_args.args[3])
+        self.assertEqual(self.file.parent.read_text(),"leave intact")
 
 
 if __name__ == "__main__":

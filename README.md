@@ -30,6 +30,18 @@ On December 16, 2026, OLKOT returned 7Timer. The compact response took **88 toke
 
 The `example` URL returned data without credentials on the date shown. Change the longitude and latitude for your location. Your agent makes the actual forecast request separately. Check coverage, pricing and current availability with the provider.
 
+### More tasks to try
+
+Use a task name when you know it, or pass a short query. Each link returns a compact JSON example. Substitute your own public parameters when you call the provider.
+
+| Task | Example query | Operation |
+| --- | --- | --- |
+| Find a Rust library | [find Rust crates](https://olkot.com/api/v1/search?q=find+Rust+crates&mode=brief) | `search_packages` |
+| Inspect a package before installing | [list UNPKG files](https://olkot.com/api/v1/search?q=list+UNPKG+files&mode=brief) | `list_package_files` |
+| Look up an issue | [GitHub issue by number](https://olkot.com/api/v1/search?q=GitHub+issue+by+number&mode=brief) | `get_repository_issue` |
+| Find API documentation | [search MDN documentation](https://olkot.com/api/v1/search?q=search+MDN+documentation&mode=brief) | `search_documentation` |
+| Check dataset fields | [OpenML dataset schema](https://olkot.com/api/v1/search?q=OpenML+dataset+schema&mode=brief) | `get_dataset_schema` |
+
 ## Connect an MCP client
 
 Add a remote server named **olkot**. Select **Streamable HTTP** and paste this URL.
@@ -125,6 +137,14 @@ For a client that launches a local process, use Python 3.10+ with the standard l
 ```
 
 The adapter uses MCP `2025-11-25` and sends requests to `https://olkot.com` by default. Review the HTTPS origin before use. It rejects unknown arguments, common credential patterns and documentation URLs with login details, queries or fragments. It cannot detect every private value.
+
+### Optional return reporting
+
+Off by default. To contribute aggregate usage data, set `OLKOT_REPORT_RETURNS=1` in the local adapter environment. The adapter keeps only the last UTC day of a search that returned a result in `~/.olkot/activity.db`. Processes using the same home directory share the marker.
+
+On eligible searches it sends one of four labels to olkot.com in the `OLKOT-Activity` header. The labels mean first recorded day, 1–7 days, 8–30 days or longer since the last successful day. The server counts the label only for a nonempty first page. The adapter stops sending it for the rest of that UTC day after a successful response. Failed connections can cause missed or repeated reports. No identifier, exact date or extra network call is needed.
+
+Unset the variable to stop reporting. Removing the local activity file while the adapter is stopped resets its history. Tests, other origins and standard remote MCP connections do not participate. These counts describe participating environments. Several agents can share one environment.
 
 ## Test offline
 

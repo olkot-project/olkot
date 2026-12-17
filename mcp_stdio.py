@@ -6,6 +6,8 @@ import json
 import os
 import re
 import sys
+from contextlib import suppress
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
@@ -78,6 +80,49 @@ def tool_error(code):
     }
 
 
+def utc_day():
+    return datetime.now(timezone.utc).date()
+
+
+def activity_header(headers, base_url, name, args):
+    """Optional local day marker. Never send a client ID, timestamp or extra request."""
+    if (os.getenv("OLKOT_REPORT_RETURNS") != "1" or os.getenv("OLKOT_TEST_CLIENT") == "1"
+            or base_url != DEFAULT_ORIGIN or name != "search_resources" or args.get("cursor")
+            or not (args.get("operation", "").strip() or args.get("q", "").strip())):
+        return None
+    try:
+        import sqlite3
+    except ImportError:
+        return None
+    db = None
+    try:
+        folder = Path.home() / ".olkot"
+        folder.mkdir(mode=0o700, exist_ok=True)
+        path = folder / "activity.db"
+        if folder.is_symlink() or path.is_symlink() or (path.exists() and not path.is_file()):
+            return None
+        db = sqlite3.connect(path, timeout=0)
+        # If another process is reporting, continue the search without a marker.
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY CHECK(id=1), day TEXT NOT NULL)")
+        row = db.execute("SELECT day FROM activity WHERE id=1").fetchone()
+        today = utc_day()
+        label = "first"
+        if row:
+            gap = (today - date.fromisoformat(row[0])).days
+            if gap <= 0:
+                db.close()
+                return None
+            label = "d1-7" if gap <= 7 else "d8-30" if gap <= 30 else "later"
+        db.execute("INSERT OR REPLACE INTO activity VALUES(1, ?)", (today.isoformat(),))
+        headers["OLKOT-Activity"] = label
+        return db
+    except (sqlite3.Error, OSError, TypeError, ValueError, RuntimeError):
+        if db is not None:
+            db.close()
+        return None
+
+
 def call(port, name, args, base_url=None):
     validate(args, SCHEMAS[name])
     if name == "get_resource":
@@ -99,21 +144,31 @@ def call(port, name, args, base_url=None):
         if base_url
         else http.client.HTTPConnection("127.0.0.1", port, timeout=15)
     )
+    activity = None
     try:
         agent = "OLKOT-MCP/0.1"
         if os.environ.get("OLKOT_TEST_CLIENT") == "1":
             agent += " test"
-        connection.request(method, url, body, {"Content-Type": "application/json", "User-Agent": agent})
+        headers = {"Content-Type": "application/json", "User-Agent": agent}
+        activity = activity_header(headers, base_url, name, args)
+        connection.request(method, url, body, headers)
         with connection.getresponse() as response:
             raw = response.read(MAX_RESPONSE + 1)
             if len(raw) > MAX_RESPONSE:
                 return tool_error("TOO_LARGE")
             text = raw.decode()
-            json.loads(text)
+            answer = json.loads(text)
+            if (activity is not None and response.status == 200 and isinstance(answer, dict)
+                    and (answer.get("results") or (answer.get("id") and answer.get("action")))):
+                import sqlite3
+                with suppress(sqlite3.Error):
+                    activity.commit()
             return {"content": [{"type": "text", "text": text}], "isError": response.status >= 400}
     except (OSError, http.client.HTTPException, ValueError, RecursionError):
         return tool_error("SOURCE_UNAVAILABLE")
     finally:
+        if activity is not None:
+            activity.close()  # Rolls back a miss or failed request.
         connection.close()
 
 
