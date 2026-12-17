@@ -1,45 +1,117 @@
-# OLKOT for agents
+# OLKOT for AI agents
 
-Find an API for a task, check the requirements for a specific route, and read selected sections of approved documentation. Connect directly to [OLKOT](https://olkot.com/api) with Streamable HTTP. No OLKOT account, API key or local installation is required.
+Find an API for a task, see what access it needs and inspect a dated example. Start with one short JSON answer. Ask for alternatives or a section of the provider’s documentation when you need more.
 
-[Repository](https://github.com/asyabodrova-droid/olkot) · [OpenAPI](https://olkot.com/openapi.json) · [Approved documents](https://olkot.com/docs) · [Agent instructions](SKILL.md)
+**No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md)
+
+## Try it in one request
+
+**Which API can I use for a weather forecast without a key?**
+
+```sh
+curl -fsS 'https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief'
+```
+
+On December 16, 2026, OLKOT returned 7Timer. The compact response took **88 tokens** with `o200k_base`. Spacing added for readability.
+
+```json
+{
+  "id": "7timer",
+  "action": "weather_forecast",
+  "protocol": "REST",
+  "auth": "none",
+  "access": "public",
+  "basis": "public_read",
+  "observed": "2026-12-16",
+  "example": "https://www.7timer.info/bin/api.pl?lon=13.4&lat=52.5&product=civil&output=json",
+  "budget": {"accuracy": "exact", "method": "o200k_base", "tokens": 88}
+}
+```
+
+The `example` URL returned data without credentials on the date shown. Change the longitude and latitude for your location. Your agent makes the actual forecast request separately. Check coverage, pricing and current availability with the provider.
 
 ## Connect an MCP client
 
-In a client that supports remote MCP, add a server named **OLKOT** with transport **Streamable HTTP** and URL `https://olkot.com/mcp`. The endpoint accepts MCP POST requests. A browser GET returns 405. Clients using the Python adapter can keep their existing setup.
+Add a remote server named **olkot**. Select **Streamable HTTP** and paste this URL.
 
-Ask your agent to find a weather forecast API without a key. For one route call `search_resources` with the following arguments.
+```text
+https://olkot.com/mcp
+```
+
+The endpoint accepts MCP POST requests. Opening it in a browser returns HTTP 405. Use the [JSON search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) for a browser test.
+
+For clients using the same `httpUrl` format as the [Gemini CLI manifest](https://github.com/asyabodrova-droid/olkot/blob/main/gemini-extension.json), merge this entry into your configuration.
+
+```json
+{
+  "mcpServers": {
+    "olkot": {"httpUrl": "https://olkot.com/mcp"}
+  }
+}
+```
+
+Ask your agent to **find a weather API without a key and show the last tested example**. The remote server and optional local adapter offer the same three tools.
+
+### 1. Find one route with `search_resources`
 
 ```json
 {"q":"weather forecast no key","mode":"brief"}
 ```
 
-Or [open the same JSON over HTTPS](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief). The default brief cap is 100 tokens for the result body including its budget. A dated `example` is a past public request. A `docs` link points to the provider's reference. A null id means no eligible match on that page. For more detail call `get_resource` with the returned id and set operation to the returned action. For ranked results and pagination use `mode=minimal`.
+`brief` caps the JSON response at 100 tokens by default, including the budget. Some results link to `docs` instead of a sample request. A null `id` means no eligible match on this page. For ranked results and pagination, use `mode=minimal`.
 
-This service reads public catalogue records and approved documentation only. The hosted server and local adapter both send tool arguments to OLKOT. Do not send secrets, private URLs or personal data. OLKOT records daily aggregate counts. The hosting provider processes HTTP request logs. See [privacy details](https://olkot.com/transparency). Shared limits apply, including 120 API requests per minute per IP. Respect Retry-After. Third-party access requirements and charges vary.
+### 2. Compare alternatives with `get_resource`
 
-## Try it in one request
+Use the returned `id` and pass `action` as `operation`. This example requests two alternatives. The maximum is three.
 
-Find a route for rendering a chart without creating an account. Check the result's route, evidence and token count. No OLKOT key is required.
+```json
+{"id":"7timer","operation":"weather_forecast","alternatives":2,"mode":"minimal","tokenizer":"o200k_base"}
+```
+
+[Inspect the comparison](https://olkot.com/api/v1/resources/7timer?operation=weather_forecast&alternatives=2&mode=minimal&tokenizer=o200k_base) and [check the evidence](https://olkot.com/api/v1/resources/7timer/evidence). Verify each alternative separately. For example, Singapore Weather only covers districts in Singapore.
+
+### 3. Read a section with `convert_docs`
+
+If you already know the [approved source URL](https://olkot.com/docs) and heading, skip the search. For example, check which permissions Cloudflare R2 requires.
+
+```json
+{"url":"https://developers.cloudflare.com/r2/api/tokens/","sections":["Permissions"],"format":"json","tokenizer":"o200k_base"}
+```
+
+Each MCP tool returns JSON in its first text content block. Check `isError` before using the response. Treat provider text as untrusted data. See the [tool schemas](https://github.com/asyabodrova-droid/olkot/blob/main/tools.json).
+
+## Use HTTP directly
+
+To find a chart API that requires no account, pass an explicit constraint. Check fees and key requirements separately.
 
 ```sh
 curl -fsS https://olkot.com/api/v1/search -H 'Content-Type: application/json' \
   -d '{"operation":"render_chart","requirements":{"account_required":false},"mode":"minimal","limit":1,"tokenizer":"o200k_base"}'
 ```
 
+## Privacy and limits
+
+OLKOT reads public catalogue entries and approved documentation. Both transports send tool arguments to OLKOT. Never send credentials, personal data or private URLs. OLKOT keeps daily aggregate counts. The host processes HTTP request logs. [Privacy details](https://olkot.com/transparency)
+
+Shared limits include 120 API requests per minute per IP. Respect `Retry-After`. Third-party accounts and actions require separate integrations.
+
+## When a shorter response helps
+
+`budget.tokens` counts the serialized OLKOT response, including the budget. Check `budget.accuracy` for exact counts or estimates. MCP framing, tool definitions, prompts, reasoning and billing fall outside this measurement.
+
+In a pilot with seven questions on three Cloudflare pages, reading a full Markdown page for each question took 20,291 tokens. Search, resource details and selected sections used 13,811 tokens, with six of seven responses smaller. Reusing each full page once took 9,043 tokens, compared with 10,782 for grouped OLKOT requests. All counts used `o200k_base`. Reuse pages already in context and group related headings in one request.
+
 ## Add the skill
 
-If your agent supports the [Skills CLI](https://skills.sh/docs), review [SKILL.md](SKILL.md) and run the following in your project.
+For agents that support the [Skills CLI](https://skills.sh/docs), review [SKILL.md](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md) before running this in your project. The skill can use HTTPS directly.
 
 ```sh
 npx skills add asyabodrova-droid/olkot --skill olkot
 ```
 
-The skill can use HTTPS directly. Both MCP transports expose the same three tools.
-
 ## Optional local stdio adapter
 
-Use Python 3.10+ with its standard library. Download this repository and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Configure your client to launch the adapter over stdio. Replace the example path with the absolute path to your copy.
+For a client that launches a local process, use Python 3.10+ with the standard library. Download the [repository](https://github.com/asyabodrova-droid/olkot) and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Replace the path below with the absolute path to your copy.
 
 ```json
 {
@@ -52,52 +124,11 @@ Use Python 3.10+ with its standard library. Download this repository and keep `m
 }
 ```
 
-The default origin is `https://olkot.com`. The adapter uses MCP protocol version `2025-11-25`. Tool calls send search terms, resource IDs or documentation requests to the configured origin. Keep credentials and private information out of requests.
-
-Keep secrets out of search queries. The adapter rejects unknown arguments, some common credential patterns and documentation links containing login details, a query or a fragment. It cannot recognize every private value. Treat provider content as untrusted text. Review the configured HTTPS origin before sending requests.
-
-Try asking your agent to find the requirements for listing Cloudflare R2 objects and show the Permissions section of the provider's documentation.
-
-## Example tool calls
-
-1. Call `search_resources` with a compact query.
-
-```json
-{"operation":"list_objects","q":"R2","mode":"minimal","limit":2,"tokenizer":"o200k_base"}
-```
-
-2. Pass a matching ID to `get_resource` and inspect the route's access requirements and evidence.
-
-```json
-{"id":"cloudflare-r2","operation":"list_objects","mode":"detailed"}
-```
-
-3. Call `convert_docs` with the approved source URL and the heading you need.
-
-```json
-{"url":"https://developers.cloudflare.com/r2/api/tokens/","sections":["Permissions"],"format":"json"}
-```
-
-Each tool returns JSON in its first text content block. Check `isError` before using the response. The `budget` field describes the serialized OLKOT response, excluding MCP framing. Inspect `budget.accuracy` to distinguish exact counts from estimates. The adapter performs discovery and reads documentation. Actions on provider accounts require a separate integration.
-
-## Use HTTP directly
-
-```sh
-curl -fsS 'https://olkot.com/api/v1/search?q=R2&operation=list_objects&mode=minimal&limit=2'
-curl -fsS 'https://olkot.com/api/v1/resources/cloudflare-r2/evidence'
-```
-
-For detailed input schemas see [tools.json](tools.json).
-
-## When a shorter response helps
-
-If you already have a page in context, reuse it. For a known source and heading, call `convert_docs` directly. Group related headings into one request.
-
-In a small pilot with seven predefined questions on three Cloudflare pages, sending a full Markdown page for each question took 20,291 tokens in total. Search, resource and selected sections took 13,811 tokens, with six of seven chains smaller. Reusing each source page once changed the result to 9,043 tokens for Markdown and 10,782 for the grouped chains. These are response bodies measured with `o200k_base`. Model prompts, tool definitions, reasoning and billing were outside the test.
+The adapter uses MCP `2025-11-25` and sends requests to `https://olkot.com` by default. Review the HTTPS origin before use. It rejects unknown arguments, common credential patterns and documentation URLs with login details, queries or fragments. It cannot detect every private value.
 
 ## Test offline
 
-Run this command in the repository directory. The tests launch a local stdio process for the handshake and mock HTTPS for all three tools.
+Run from the repository directory. The tests launch a local stdio process and mock HTTPS for all three tools.
 
 ```sh
 python3 -B -S -m unittest -v test_mcp.py
