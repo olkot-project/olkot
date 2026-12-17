@@ -5,7 +5,9 @@ description: Find APIs by operation, compare access requirements, inspect dated 
 
 # Find a usable route
 
-Use the OLKOT MCP tools or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://github.com/asyabodrova-droid/olkot).
+Use Streamable HTTP MCP at `https://olkot.com/mcp` or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://github.com/asyabodrova-droid/olkot).
+
+For a single route use `search_resources` with `{"q":"weather forecast no key","mode":"brief"}` or GET /api/v1/search?q=weather+forecast+no+key&mode=brief. Substitute the actual task. The default cap is 100 tokens for the JSON result only. An example is a past read. A docs link is a reference. A null id means no eligible result on this page. For details call `get_resource` with the returned id and operation set to action.
 
 Reuse relevant context. If you know the approved document URL and heading, go directly to step 3.
 For several questions on one page, request the relevant headings together or reuse a single full document.

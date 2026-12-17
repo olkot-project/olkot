@@ -1,8 +1,22 @@
 # OLKOT for agents
 
-Find an API for a task, check the requirements for a specific route, and read selected sections of approved documentation. The Python adapter connects an MCP client to [OLKOT](https://olkot.com) over HTTPS. It uses only the Python 3.10+ standard library.
+Find an API for a task, check the requirements for a specific route, and read selected sections of approved documentation. Connect directly to [OLKOT](https://olkot.com/api) with Streamable HTTP. No OLKOT account, API key or local installation is required.
 
 [Repository](https://github.com/asyabodrova-droid/olkot) · [OpenAPI](https://olkot.com/openapi.json) · [Approved documents](https://olkot.com/docs) · [Agent instructions](SKILL.md)
+
+## Connect an MCP client
+
+In a client that supports remote MCP, add a server named **OLKOT** with transport **Streamable HTTP** and URL `https://olkot.com/mcp`. The endpoint accepts MCP POST requests. A browser GET returns 405. Clients using the Python adapter can keep their existing setup.
+
+Ask your agent to find a weather forecast API without a key. For one route call `search_resources` with the following arguments.
+
+```json
+{"q":"weather forecast no key","mode":"brief"}
+```
+
+Or [open the same JSON over HTTPS](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief). The default brief cap is 100 tokens for the result body including its budget. A dated `example` is a past public request. A `docs` link points to the provider's reference. A null id means no eligible match on that page. For more detail call `get_resource` with the returned id and set operation to the returned action. For ranked results and pagination use `mode=minimal`.
+
+This service reads public catalogue records and approved documentation only. The hosted server and local adapter both send tool arguments to OLKOT. Do not send secrets, private URLs or personal data. OLKOT records daily aggregate counts. The hosting provider processes HTTP request logs. See [privacy details](https://olkot.com/transparency). Shared limits apply, including 120 API requests per minute per IP. Respect Retry-After. Third-party access requirements and charges vary.
 
 ## Try it in one request
 
@@ -21,11 +35,11 @@ If your agent supports the [Skills CLI](https://skills.sh/docs), review [SKILL.m
 npx skills add asyabodrova-droid/olkot --skill olkot
 ```
 
-The skill can use HTTPS directly. To expose three named tools, use the adapter below.
+The skill can use HTTPS directly. Both MCP transports expose the same three tools.
 
-## Connect an MCP client
+## Optional local stdio adapter
 
-Download this repository and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Configure your client to launch the adapter over stdio. Replace the example path with the absolute path to your copy.
+Use Python 3.10+ with its standard library. Download this repository and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Configure your client to launch the adapter over stdio. Replace the example path with the absolute path to your copy.
 
 ```json
 {

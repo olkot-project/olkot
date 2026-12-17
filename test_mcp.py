@@ -139,5 +139,17 @@ class AgentTests(unittest.TestCase):
             self.assertIn("error", reply)
 
 
+class HostedContract(unittest.TestCase):
+    def test_server_metadata_and_brief_mode(self):
+        server = json.loads((ROOT / "server.json").read_text())
+        extension = json.loads((ROOT / "gemini-extension.json").read_text())
+        self.assertEqual(server["remotes"], [{"type": "streamable-http", "url": "https://olkot.com/mcp"}])
+        self.assertEqual(extension["mcpServers"]["olkot"]["httpUrl"], server["remotes"][0]["url"])
+        self.assertEqual(extension["version"], server["version"])
+        tools = {tool["name"]: tool["inputSchema"] for tool in json.loads((ROOT / "tools.json").read_text())}
+        self.assertIn("brief", tools["search_resources"]["properties"]["mode"]["enum"])
+        self.assertNotIn("brief", tools["get_resource"]["properties"]["mode"]["enum"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.olkot/olkot",
+  "title": "OLKOT",
+  "description": "Find APIs for a task, check access requirements and read selected documentation. No OLKOT key.",
+  "version": "0.1.0",
+  "websiteUrl": "https://olkot.com/api",
+  "repository": {
+    "url": "https://github.com/asyabodrova-droid/olkot",
+    "source": "github"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://olkot.com/mcp" }
+  ]
+}

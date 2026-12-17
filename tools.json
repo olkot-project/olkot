@@ -1,7 +1,7 @@
 [
   {
     "name": "search_resources",
-    "description": "Find access routes. A profile contains capabilities, never credentials.",
+    "description": "Find API routes. Use mode=brief for a simple task. Send capabilities, never credentials.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -40,10 +40,12 @@
         "mode": {
           "type": "string",
           "enum": [
+            "brief",
             "minimal",
             "standard",
             "detailed"
-          ]
+          ],
+          "description": "Use brief for one route (default 100 o200k_base tokens, no fields), then get_resource(id, operation=action) for details. Null id means no eligible match."
         },
         "fields": {
           "type": "array",
