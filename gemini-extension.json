@@ -1,6 +1,6 @@
 {
   "name": "olkot",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpServers": {
     "olkot": {
       "httpUrl": "https://olkot.com/mcp"

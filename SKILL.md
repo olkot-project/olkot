@@ -13,6 +13,8 @@ Describe one task in English with `q`. Include the region, platform and format w
 
 For a single route use `search_resources` with `{"q":"weather forecast no key","mode":"brief"}` or GET /api/v1/search?q=weather+forecast+no+key&mode=brief. Substitute the actual task. The default cap is 100 tokens for the JSON result only. An example is a past read. A docs link is a reference. A null id means no eligible result on this page. For details call `get_resource` with the returned id and operation set to action.
 
+On an empty result, read reason. no_match means no catalog match in scope. no_public_read means matching routes lack a qualifying public test. requirements_not_met means access or compatibility conditions were not satisfied. no_verified_route means insufficient evidence. end_of_results ends pagination. Keep all user constraints. OLKOT does not place calls or book appointments.
+
 Reuse relevant context. If you know the approved document URL and heading, go directly to step 3.
 For several questions on one page, request the relevant headings together or reuse a single full document.
 

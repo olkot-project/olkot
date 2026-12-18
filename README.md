@@ -97,6 +97,20 @@ Ask your agent to **find a weather API without a key and show the last tested ex
 
 `brief` caps the JSON response at 100 tokens by default, including the budget. Some results link to `docs` instead of a sample request. A null `id` means no eligible match on this page. For ranked results and pagination, use `mode=minimal`.
 
+#### When a search comes back empty
+
+Read `reason` before you retry. A short `hint` is included when the budget allows. Keep the requested region, provider and access constraints.
+
+| Reason | What the agent can conclude |
+| --- | --- |
+| `no_match` | No catalog match was found in scope. Try a more specific task. |
+| `no_public_read` | Routes exist, but none qualified as a tested public read in the last 31 days. |
+| `requirements_not_met` | No route satisfied every requested access or compatibility condition. |
+| `no_verified_route` | Evidence was insufficient for a recommendation. |
+| `end_of_results` | Pagination is complete. |
+
+For example, [phone appointment booking](https://olkot.com/api/v1/search?q=phone+appointment+booking&protocol=MCP&mode=brief) can return a provider that requires authorization. The [public-read filter](https://olkot.com/api/v1/search?q=phone+appointment+booking&protocol=MCP&mode=brief&ready_only=true) excludes such actions. OLKOT searches the catalog only. It never calls a business, writes a CRM record or books an appointment.
+
 ### 2. Compare alternatives with `get_resource`
 
 Use the returned `id` and pass `action` as `operation`. This example requests two alternatives. The maximum is three.

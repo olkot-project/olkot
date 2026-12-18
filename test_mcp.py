@@ -32,6 +32,23 @@ class AgentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mcp_stdio.validate(dict(args, ready_only="true"), schema)
 
+    @patch("mcp_stdio.http.client.HTTPSConnection")
+    def test_empty_result_keeps_reason_without_relaxing_access(self, connect):
+        response = connect.return_value.getresponse.return_value.__enter__.return_value
+        response.status = 200
+        args = {"q": "phone appointment booking", "protocol": "MCP", "ready_only": True, "mode": "brief"}
+        for reason in ("no_match", "no_public_read", "requirements_not_met", "no_verified_route", "end_of_results"):
+            response.read.return_value = json.dumps({"id": None, "reason": reason}).encode()
+            request = connect.return_value.request
+            request.reset_mock()
+            result = mcp_stdio.call(None, "search_resources", args)
+            self.assertFalse(result["isError"])
+            self.assertEqual(json.loads(result["content"][0]["text"]), {"id": None, "reason": reason})
+            request.assert_called_once()
+            self.assertEqual(json.loads(request.call_args.args[2]), args)
+            for file in ("SKILL.md", "README.md"):
+                self.assertIn(reason, (ROOT / file).read_text(encoding="utf-8"))
+
     def test_stdio_handshake_and_inventory(self):
         requests = [
             {"id": 1, "method": "tools/list"},

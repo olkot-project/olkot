@@ -3,7 +3,7 @@
   "name": "com.olkot/olkot",
   "title": "OLKOT",
   "description": "API discovery for agents. Find APIs and MCP tools by task and see which calls worked without a key.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://olkot.com/api",
   "repository": {
     "url": "https://github.com/asyabodrova-droid/olkot",

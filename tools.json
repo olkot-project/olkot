@@ -52,7 +52,7 @@
             "standard",
             "detailed"
           ],
-          "description": "Use brief for one route (default 100 o200k_base tokens, no fields), then get_resource(id, operation=action) for details. Null id means no eligible match."
+          "description": "Use brief for one route (default 100 o200k_base tokens, no fields), then get_resource(id, operation=action) for details. For null id, read reason and keep constraints."
         },
         "fields": {
           "type": "array",
