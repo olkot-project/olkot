@@ -124,6 +124,8 @@ Use the returned `id` and pass `action` as `operation`. This example requests tw
 
 [Inspect the comparison](https://olkot.com/api/v1/resources/7timer?operation=weather_forecast&alternatives=2&mode=minimal&tokenizer=o200k_base) and [check the evidence](https://olkot.com/api/v1/resources/7timer/evidence). Verify each alternative separately. For example, Singapore Weather only covers districts in Singapore.
 
+One action can have several entries in `operations`. For example, [Notion workspace search](https://olkot.com/api/v1/resources/notion?operation=search_workspace&mode=minimal) includes REST and MCP. Check every matching entry and select a route with the protocol and access requirements from your search. For MCP, use `notion-search` with OAuth. Only connected pages are accessible.
+
 ### 3. Read a section with `convert_docs`
 
 If you already know the [approved source URL](https://olkot.com/docs) and heading, skip the search. For example, check which permissions Cloudflare R2 requires.
