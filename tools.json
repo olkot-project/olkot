@@ -1,7 +1,7 @@
 [
   {
     "name": "search_resources",
-    "description": "Find APIs by task. Use ready_only=true for tested public actions, mode=brief for one result. Never send credentials.",
+    "description": "Find APIs and MCP tools by task. Use ready_only=true for calls tested without a key or account, mode=brief for one match. Never send credentials.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -167,7 +167,7 @@
   },
   {
     "name": "get_resource",
-    "description": "Given a known API id, check access requirements and evidence. Set alternatives to compare up to three similar APIs.",
+    "description": "Use a result id and operation to inspect access, dated evidence and example arguments. Set alternatives to compare up to three similar services.",
     "inputSchema": {
       "type": "object",
       "properties": {

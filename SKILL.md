@@ -1,6 +1,6 @@
 ---
 name: olkot
-description: Find APIs by operation, compare access requirements, inspect dated evidence, and read selected documentation through OLKOT.
+description: Find APIs and MCP tools by task. Use for API discovery when you need to find an API without a key, compare access requirements or inspect a tested example.
 ---
 
 # Find a usable route

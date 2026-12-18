@@ -1,6 +1,8 @@
-# OLKOT for AI agents
+# OLKOT · API discovery for AI agents
 
-Find an API for a task, see what access it needs and inspect a dated example. Start with one short JSON answer. Ask for alternatives or a section of the provider’s documentation when you need more.
+Find APIs and MCP tools by task. Ask for a weather forecast, a code search tool or a way to look up a package version. Get one short JSON answer, then ask for the exact operation, access requirements and a dated example. Your agent calls the provider separately.
+
+To **find an API without a key**, set `ready_only=true`. To limit results to MCP tools, also set `protocol=MCP`. If the match is unsuitable, use `get_resource` with `alternatives=3` to compare other options and check their requirements.
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md)
 

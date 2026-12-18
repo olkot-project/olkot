@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.olkot/olkot",
   "title": "OLKOT",
-  "description": "Find APIs for a task, check access requirements and read selected documentation. No OLKOT key.",
-  "version": "0.1.0",
+  "description": "API discovery for agents. Find APIs and MCP tools by task and see which calls worked without a key.",
+  "version": "0.1.1",
   "websiteUrl": "https://olkot.com/api",
   "repository": {
     "url": "https://github.com/asyabodrova-droid/olkot",

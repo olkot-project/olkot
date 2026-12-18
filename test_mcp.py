@@ -162,6 +162,16 @@ class AgentTests(unittest.TestCase):
 
 
 class HostedContract(unittest.TestCase):
+    def test_task_discovery_copy(self):
+        manifest = json.loads((ROOT / "server.json").read_text())
+        response = mcp_stdio.rpc({"id": 1, "jsonrpc": "2.0", "method": "initialize"}, 0, False)
+        self.assertEqual(response["result"]["serverInfo"]["version"], manifest["version"])
+        self.assertLessEqual(len(manifest["description"]), 100)
+        for filename in ("README.md", "SKILL.md"):
+            copy = (ROOT / filename).read_text().lower()
+            for term in ("find apis", "mcp tools", "api discovery", "find an api without a key"):
+                self.assertIn(term, copy)
+
     def test_server_metadata_and_brief_mode(self):
         server = json.loads((ROOT / "server.json").read_text())
         extension = json.loads((ROOT / "gemini-extension.json").read_text())
