@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 class AgentTests(unittest.TestCase):
+    def test_english_task_example(self):
+        query = "Get the weather forecast for Tokyo tomorrow"
+        for filename in ("README.md", "SKILL.md"):
+            instructions = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn(query, instructions)
+            self.assertIn("English", instructions)
+
     def test_ready_filter(self):
         args = {"q": "Find icons", "ready_only": True, "protocol": "MCP", "mode": "brief"}
         schema = mcp_stdio.SCHEMAS["search_resources"]
@@ -47,6 +54,9 @@ class AgentTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in replies], [1, 2, 3, 4])
         self.assertEqual(replies[0]["error"]["code"], -32002)
         self.assertEqual(replies[1]["result"]["protocolVersion"], "2025-11-25")
+        guidance = replies[1]["result"].get("instructions", "")
+        self.assertIn("English", guidance)
+        self.assertIn("ready_only=true", guidance)
         tools = replies[2]["result"]["tools"]
         self.assertEqual(tools, json.loads((ROOT / "tools.json").read_text(encoding="utf-8")))
         self.assertEqual(

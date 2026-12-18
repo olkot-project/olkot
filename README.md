@@ -6,17 +6,25 @@ Find an API for a task, see what access it needs and inspect a dated example. St
 
 ## Find a tested public MCP tool
 
-Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Call `search_resources` with these arguments.
+Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Describe one task in English. Include the region, platform or input format when it matters. For example, call `search_resources` with the following arguments.
 
 ```json
-{"q":"Find icons","protocol":"MCP","ready_only":true,"mode":"brief"}
+{"q":"Get the weather forecast for Tokyo tomorrow","protocol":"MCP","ready_only":true,"mode":"brief"}
 ```
 
-[Try this search as JSON](https://olkot.com/api/v1/search?q=find+icons&protocol=MCP&ready_only=true&mode=brief) · [Browse tested public MCP tools](https://olkot.com/index?q=MCP&ready_only=true)
+[Try the Tokyo search](https://olkot.com/api/v1/search?q=Get+the+weather+forecast+for+Tokyo+tomorrow&protocol=MCP&ready_only=true&mode=brief) · [Browse tested public MCP tools](https://olkot.com/index?q=MCP&ready_only=true)
 
-The filter requires a successful public read within 31 days with no account or key. It excludes documentation, service status checks, demos and local setups. A null ID means no eligible result on the page. A server can have both public and restricted tools.
+In a sample run, OLKOT returned `novaforge` and its `get_weather` tool. To see the connection details and example arguments, call `get_resource` with the returned `id` and use `action` as `operation`.
 
-Use `get_resource` with the returned ID and operation to inspect the selected route, including `tool` and `example_arguments` when available. Check the destination and its terms before you call it. Third-party gateways can see the inputs. OLKOT never forwards your request to a provider. Availability and quotas can change.
+```json
+{"id":"novaforge","operation":"weather_forecast","mode":"minimal"}
+```
+
+The Tokyo sample included daily temperatures. For a rain forecast, ask about precipitation explicitly and check that the tool provides it.
+
+`ready_only` requires a successful public read within 31 days without an account or key. It excludes documentation, service status checks, demos and local setups. A null ID means there is no eligible match on that page. Keep your constraints when rephrasing the task.
+
+Check the selected route, its `tool`, `example_arguments` and the provider's terms. Your agent calls the provider separately. Some endpoints use third-party gateways that can see the inputs. Keep private information out of requests. Availability, fees and quotas can change.
 
 ## Try it in one request
 
@@ -26,7 +34,7 @@ Use `get_resource` with the returned ID and operation to inspect the selected ro
 curl -fsS 'https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief'
 ```
 
-On December 16, 2026, OLKOT returned 7Timer. The compact response took **88 tokens** with `o200k_base`. Spacing added for readability.
+The sample below uses a public 7Timer request verified on December 16, 2026. The compact JSON took **92 tokens** with `o200k_base`. Spacing has been added for readability.
 
 ```json
 {
@@ -35,10 +43,11 @@ On December 16, 2026, OLKOT returned 7Timer. The compact response took **88 toke
   "protocol": "REST",
   "auth": "none",
   "access": "public",
+  "ready": true,
   "basis": "public_read",
   "observed": "2026-12-16",
   "example": "https://www.7timer.info/bin/api.pl?lon=13.4&lat=52.5&product=civil&output=json",
-  "budget": {"accuracy": "exact", "method": "o200k_base", "tokens": 88}
+  "budget": {"accuracy": "exact", "method": "o200k_base", "tokens": 92}
 }
 ```
 
