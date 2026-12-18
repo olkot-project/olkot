@@ -8,7 +8,9 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 ## Find a tested public MCP tool
 
-Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Describe one task in English. Include the region, platform or input format when it matters. For example, call `search_resources` with the following arguments.
+Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Describe one task in English. Include the region, platform or input format when it matters. OLKOT checks explicit operations and known task patterns first. For other English requests it can compare the task with catalog entries using an embedding model on the OLKOT server. Search text goes to OLKOT. Keep credentials, private messages and documents out of it.
+
+Inspect the proposed action and access requirements before calling a provider. For example, call `search_resources` with the following arguments.
 
 ```json
 {"q":"Get the weather forecast for Tokyo tomorrow","protocol":"MCP","ready_only":true,"mode":"brief"}
@@ -68,6 +70,9 @@ Use a task name when you know it, or pass a short query. Each link returns a com
 | Convert a digital PDF locally | [Private PDF to Markdown](https://olkot.com/api/v1/search?q=Private+PDF+to+Markdown&protocol=MCP&mode=brief) | `extract_pdf_text` |
 | Extract table cells locally in Python | [Extract tables from a PDF](https://olkot.com/api/v1/search?q=Extract+tables+from+a+PDF&mode=brief) | `extract_pdf_tables` |
 | Find failed runs in an authorized n8n instance | [Show failed n8n executions](https://olkot.com/api/v1/search?q=Show+failed+n8n+executions&protocol=MCP&mode=brief) | `list_workflow_runs` |
+| Inspect an n8n automation without running it | [Pull up the execution history for my n8n automation](https://olkot.com/api/v1/search?q=Pull+up+the+execution+history+for+my+n8n+automation&protocol=MCP&mode=brief) | `list_workflow_runs` |
+| Save an unsent Gmail message | [Save an email as a draft in Gmail without sending it](https://olkot.com/api/v1/search?q=Save+an+email+as+a+draft+in+Gmail+without+sending+it&protocol=MCP&mode=brief) | `create_email_draft` |
+| Inspect a folder by ID | [Get the contents of a Google Drive folder](https://olkot.com/api/v1/search?q=Get+the+contents+of+a+Google+Drive+folder&protocol=MCP&mode=brief) | `list_folder_files` |
 | Inspect jobs in GitHub Actions | [List jobs in a GitHub Actions run](https://olkot.com/api/v1/search?q=List+jobs+in+a+GitHub+Actions+run&protocol=MCP&mode=brief) | `list_workflow_jobs` |
 | Find a Rust library | [find Rust crates](https://olkot.com/api/v1/search?q=find+Rust+crates&mode=brief) | `search_packages` |
 | Inspect a package before installing | [list UNPKG files](https://olkot.com/api/v1/search?q=list+UNPKG+files&mode=brief) | `list_package_files` |
