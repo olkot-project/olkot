@@ -61,6 +61,9 @@ Use a task name when you know it, or pass a short query. Each link returns a com
 
 | Task | Example query | Operation |
 | --- | --- | --- |
+| List npm releases via a public gateway | [npm package versions](https://olkot.com/api/v1/search?q=npm+package+versions&protocol=MCP&mode=brief&ready_only=true) | `list_package_versions` |
+| Capture a page with local Playwright | [Take a screenshot of a web page](https://olkot.com/api/v1/search?q=Take+a+screenshot+of+a+web+page&protocol=MCP&mode=brief) | `take_browser_screenshot` |
+| Find authorized pages through Notion OAuth | [Search my Notion workspace](https://olkot.com/api/v1/search?q=Search+my+Notion+workspace&protocol=MCP&mode=brief) | `search_workspace` |
 | Find a Rust library | [find Rust crates](https://olkot.com/api/v1/search?q=find+Rust+crates&mode=brief) | `search_packages` |
 | Inspect a package before installing | [list UNPKG files](https://olkot.com/api/v1/search?q=list+UNPKG+files&mode=brief) | `list_package_files` |
 | Look up an issue | [GitHub issue by number](https://olkot.com/api/v1/search?q=GitHub+issue+by+number&mode=brief) | `get_repository_issue` |
@@ -99,7 +102,7 @@ Ask your agent to **find a weather API without a key and show the last tested ex
 
 #### When a search comes back empty
 
-Read `reason` before you retry. A short `hint` is included when the budget allows. Keep the requested region, provider and access constraints.
+Read `reason` before you retry. A short `hint` is included when the budget allows. Keep the requested region, provider and access constraints. An [MCP-only search](https://olkot.com/api/v1/search?q=Get+repository+contributors&protocol=MCP&mode=brief) may mention another protocol in the hint. The result stays empty. Only change protocols if the task allows it.
 
 | Reason | What the agent can conclude |
 | --- | --- |
