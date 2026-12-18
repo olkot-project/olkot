@@ -7,6 +7,8 @@ description: Find APIs by operation, compare access requirements, inspect dated 
 
 Use Streamable HTTP MCP at `https://olkot.com/mcp` or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://github.com/asyabodrova-droid/olkot).
 
+For an immediately usable public action set ready_only=true. Add protocol=MCP to require MCP from the provider itself. This filter requires a successful anonymous sample in the last 31 days, excluding documentation and status. Read ready on the exact route. A past success does not guarantee current uptime or free unlimited use. For MCP use get_resource with the returned id and operation to inspect tool and example_arguments. Review the destination and inputs before calling it independently.
+
 For a single route use `search_resources` with `{"q":"weather forecast no key","mode":"brief"}` or GET /api/v1/search?q=weather+forecast+no+key&mode=brief. Substitute the actual task. The default cap is 100 tokens for the JSON result only. An example is a past read. A docs link is a reference. A null id means no eligible result on this page. For details call `get_resource` with the returned id and operation set to action.
 
 Reuse relevant context. If you know the approved document URL and heading, go directly to step 3.

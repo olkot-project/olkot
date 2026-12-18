@@ -1,7 +1,7 @@
 [
   {
     "name": "search_resources",
-    "description": "Find APIs by task. Use mode=brief for one route or minimal for ranked results. Never send credentials.",
+    "description": "Find APIs by task. Use ready_only=true for tested public actions, mode=brief for one result. Never send credentials.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -26,6 +26,11 @@
         "cursor": {
           "type": "string",
           "maxLength": 200
+        },
+        "ready_only": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only return actions tested publicly without keys or accounts in the last 31 days, excluding docs and status. Combine with protocol=MCP for callable MCP tools."
         },
         "max_tokens": {
           "type": "integer",

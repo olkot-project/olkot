@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 class AgentTests(unittest.TestCase):
+    def test_ready_filter(self):
+        args = {"q": "Find icons", "ready_only": True, "protocol": "MCP", "mode": "brief"}
+        schema = mcp_stdio.SCHEMAS["search_resources"]
+        mcp_stdio.validate(args, schema)
+        with self.assertRaises(ValueError):
+            mcp_stdio.validate(dict(args, ready_only="true"), schema)
+
     def test_stdio_handshake_and_inventory(self):
         requests = [
             {"id": 1, "method": "tools/list"},

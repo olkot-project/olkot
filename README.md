@@ -4,6 +4,20 @@ Find an API for a task, see what access it needs and inspect a dated example. St
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md)
 
+## Find a tested public MCP tool
+
+Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Call `search_resources` with these arguments.
+
+```json
+{"q":"Find icons","protocol":"MCP","ready_only":true,"mode":"brief"}
+```
+
+[Try this search as JSON](https://olkot.com/api/v1/search?q=find+icons&protocol=MCP&ready_only=true&mode=brief) · [Browse tested public MCP tools](https://olkot.com/index?q=MCP&ready_only=true)
+
+The filter requires a successful public read within 31 days with no account or key. It excludes documentation, service status checks, demos and local setups. A null ID means no eligible result on the page. A server can have both public and restricted tools.
+
+Use `get_resource` with the returned ID and operation to inspect the selected route, including `tool` and `example_arguments` when available. Check the destination and its terms before you call it. Third-party gateways can see the inputs. OLKOT never forwards your request to a provider. Availability and quotas can change.
+
 ## Try it in one request
 
 **Which API can I use for a weather forecast without a key?**
