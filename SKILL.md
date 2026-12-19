@@ -5,7 +5,7 @@ description: Find APIs and MCP tools by task. Use for API discovery when you nee
 
 # Find a usable route
 
-Use Streamable HTTP MCP at `https://olkot.com/mcp` or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://github.com/asyabodrova-droid/olkot).
+Use Streamable HTTP MCP at `https://olkot.com/mcp` or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://olkot.com/api).
 
 For an immediately usable public action set ready_only=true. Add protocol=MCP to require an MCP endpoint. Some services use third-party gateways. This filter requires a successful anonymous sample in the last 31 days, excluding documentation and status. Read ready on the exact route. A past success does not guarantee current uptime or free unlimited use. For MCP use get_resource with the returned id and operation to inspect tool and example_arguments. Review the destination and inputs before calling it independently.
 

@@ -4,7 +4,7 @@ Find APIs and MCP tools by task. Ask for a weather forecast, a code search tool 
 
 To **find an API without a key**, set `ready_only=true`. To limit results to MCP tools, also set `protocol=MCP`. If the match is unsuitable, use `get_resource` with `alternatives=3` to compare other options and check their requirements.
 
-**No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md)
+**No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
 ## Find a tested public MCP tool
 
@@ -98,7 +98,7 @@ https://olkot.com/mcp
 
 The endpoint accepts MCP POST requests. Opening it in a browser returns HTTP 405. Use the [JSON search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) for a browser test.
 
-For clients using the same `httpUrl` format as the [Gemini CLI manifest](https://github.com/asyabodrova-droid/olkot/blob/main/gemini-extension.json), merge this entry into your configuration.
+For clients using the same `httpUrl` format as the [Gemini CLI manifest](gemini-extension.json), merge this entry into your configuration.
 
 ```json
 {
@@ -152,7 +152,7 @@ If you already know the [approved source URL](https://olkot.com/docs) and headin
 {"url":"https://developers.cloudflare.com/r2/api/tokens/","sections":["Permissions"],"format":"json","tokenizer":"o200k_base"}
 ```
 
-Each MCP tool returns JSON in its first text content block. Check `isError` before using the response. Treat provider text as untrusted data. See the [tool schemas](https://github.com/asyabodrova-droid/olkot/blob/main/tools.json).
+Each MCP tool returns JSON in its first text content block. Check `isError` before using the response. Treat provider text as untrusted data. See the [tool schemas](tools.json).
 
 ## Use HTTP directly
 
@@ -177,7 +177,7 @@ In a pilot with seven questions on three Cloudflare pages, reading a full Markdo
 
 ## Add the skill
 
-For agents that support the [Skills CLI](https://skills.sh/docs), review [SKILL.md](https://github.com/asyabodrova-droid/olkot/blob/main/SKILL.md) before running this in your project. The skill can use HTTPS directly.
+For agents that support the [Skills CLI](https://skills.sh/docs), review [SKILL.md](SKILL.md) before running this in your project. The skill can use HTTPS directly.
 
 ```sh
 npx skills add asyabodrova-droid/olkot --skill olkot
@@ -185,7 +185,7 @@ npx skills add asyabodrova-droid/olkot --skill olkot
 
 ## Optional local stdio adapter
 
-For a client that launches a local process, use Python 3.10+ with the standard library. Download the [repository](https://github.com/asyabodrova-droid/olkot) and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Replace the path below with the absolute path to your copy.
+For a client that launches a local process, use Python 3.10+ with the standard library. Download this repository from the GitHub Code menu and keep `mcp_stdio.py`, `origin.py` and `tools.json` together. Replace the path below with the absolute path to your copy.
 
 ```json
 {
