@@ -27,6 +27,21 @@
           "type": "string",
           "maxLength": 200
         },
+        "activity": {
+          "type": "string",
+          "enum": [
+            "first",
+            "d1-7",
+            "d8-30",
+            "later"
+          ],
+          "description": "Optional return interval since this client's last distinct UTC day with a search result. Send at most once per UTC day after a previous qualified response. Omit unless opted in."
+        },
+        "feedback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Explicit opt-in for a single-use feedback_token on this targeted search. Use a larger max_tokens or a different mode if the token does not fit."
+        },
         "ready_only": {
           "type": "boolean",
           "default": false,
@@ -285,6 +300,31 @@
           "operation"
         ]
       }
+    }
+  },
+  {
+    "name": "rate_search",
+    "description": "Submit an optional helpful or not_helpful judgment for an OLKOT search. Use a feedback_token from that search. Rate only with an actual evaluation and explicit opt-in.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "rating": {
+          "type": "string",
+          "enum": [
+            "helpful",
+            "not_helpful"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "rating"
+      ]
     }
   }
 ]

@@ -108,7 +108,7 @@ For clients using the same `httpUrl` format as the [Gemini CLI manifest](https:/
 }
 ```
 
-Ask your agent to **find a weather API without a key and show the last tested example**. The remote server and optional local adapter offer the same three tools.
+Ask your agent to **find a weather API without a key and show the last tested example**. The remote server and optional local adapter offer the same search, resource, documentation and feedback tools.
 
 ### 1. Find one route with `search_resources`
 
@@ -206,11 +206,15 @@ Off by default. To contribute aggregate usage data, set `OLKOT_REPORT_RETURNS=1`
 
 On eligible searches it sends one of four labels to olkot.com in the `OLKOT-Activity` header. The labels mean first recorded day, 1–7 days, 8–30 days or longer since the last successful day. The server counts the label only for a nonempty first page. The adapter stops sending it for the rest of that UTC day after a successful response. Failed connections can cause missed or repeated reports. No identifier, exact date or extra network call is needed.
 
-Unset the variable to stop reporting. Removing the local activity file while the adapter is stopped resets its history. Tests, other origins and standard remote MCP connections do not participate. These counts describe participating environments. Several agents can share one environment.
+Unset the variable to stop reporting. Removing the local activity file while the adapter is stopped resets its history. The automatic local reporting skips tests and other origins. Direct API and remote MCP integrations can opt in by keeping the last successful UTC day locally and sending the matching `activity` label on the first successful task search of the day. Supported values are `first`, `d1-7`, `d8-30` and `later`. Retry the signal on a later search if the current response is empty. The labels describe participating environments. Several agents can share one environment.
+
+### Optional search feedback
+
+To request a feedback token, set `feedback: true` in `search_resources` or in a REST search. After evaluating the answer, pass its `feedback_token` as `token` to `rate_search` or `POST /api/v1/feedback`. Pass `rating: "helpful"` or `rating: "not_helpful"`. The token expires after 24 hours and accepts one rating. If the token does not fit within your response budget, use a larger `max_tokens`. Ratings are aggregated by the search topic and original channel. Only opt in when the user wants to share this signal.
 
 ## Test offline
 
-Run from the repository directory. The tests launch a local stdio process and mock HTTPS for all three tools.
+Run from the repository directory. The tests launch a local stdio process and mock HTTPS requests.
 
 ```sh
 python3 -B -S -m unittest -v test_mcp.py

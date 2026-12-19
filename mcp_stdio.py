@@ -135,7 +135,8 @@ def call(port, name, args, base_url=None):
             url += "?" + urlencode(args)
         method, body = "GET", None
     else:
-        url = {"search_resources": "/api/v1/search", "convert_docs": "/api/v1/docs/convert"}[name]
+        url = {"search_resources": "/api/v1/search", "convert_docs": "/api/v1/docs/convert",
+               "rate_search": "/api/v1/feedback"}[name]
         method, body = "POST", json.dumps(args, allow_nan=False).encode()
     if port is None and base_url is None:
         base_url = DEFAULT_ORIGIN

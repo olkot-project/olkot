@@ -77,7 +77,7 @@ class AgentTests(unittest.TestCase):
         tools = replies[2]["result"]["tools"]
         self.assertEqual(tools, json.loads((ROOT / "tools.json").read_text(encoding="utf-8")))
         self.assertEqual(
-            [t["name"] for t in tools], ["search_resources", "get_resource", "convert_docs"]
+            [t["name"] for t in tools], ["search_resources", "get_resource", "convert_docs", "rate_search"]
         )
         self.assertEqual(replies[3]["error"]["code"], -32602)
 
@@ -93,6 +93,7 @@ class AgentTests(unittest.TestCase):
                 "/api/v1/resources/cloudflare-r2?fields=name%2Cdocs_url",
             ),
             ("convert_docs", {"url": "https://example.org/docs/"}, "POST", "/api/v1/docs/convert"),
+            ("rate_search", {"token": "1234567890abcdef12345678", "rating": "helpful"}, "POST", "/api/v1/feedback"),
         ):
             with self.subTest(name=name):
                 denied = name == "convert_docs"
