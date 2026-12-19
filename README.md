@@ -180,7 +180,7 @@ In a pilot with seven questions on three Cloudflare pages, reading a full Markdo
 For agents that support the [Skills CLI](https://skills.sh/docs), review [SKILL.md](SKILL.md) before running this in your project. The skill can use HTTPS directly.
 
 ```sh
-npx skills add asyabodrova-droid/olkot --skill olkot
+npx skills add olkot-project/olkot --skill olkot
 ```
 
 ## Optional local stdio adapter
