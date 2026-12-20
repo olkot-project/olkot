@@ -171,6 +171,8 @@ OLKOT reads public catalogue entries and approved documentation. Both transports
 
 Shared limits include 120 API requests per minute per IP. Respect `Retry-After`. Third-party accounts and actions require separate integrations.
 
+The [MIT License](LICENSE) applies to the public client code in this repository. Access to the hosted catalog, API and MCP server is governed by the [OLKOT Terms of Service](https://olkot.com/terms).
+
 ## When a shorter response helps
 
 `budget.tokens` counts the serialized OLKOT response, including the budget. Check `budget.accuracy` for exact counts or estimates. MCP framing, tool definitions, prompts, reasoning and billing fall outside this measurement.
