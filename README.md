@@ -6,6 +6,8 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
+**Suggest an MCP server.** Use the [submission form](https://olkot.com/submit) or email [olkot.app@gmail.com](mailto:olkot.app@gmail.com). Include the public documentation link and a short description of what the server does.
+
 ## Find a tested public MCP tool
 
 Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Describe one task in English. Include the region, platform or input format when it matters. OLKOT checks explicit operations and known task patterns first. For other English requests it can compare the task with catalog entries using an embedding model on the OLKOT server. Search text goes to OLKOT. Keep credentials, private messages and documents out of it.
