@@ -1,7 +1,7 @@
 [
   {
     "name": "search_resources",
-    "description": "Find APIs and MCP tools by task. Use ready_only=true for calls tested without a key or account, mode=brief for one match. Never send credentials.",
+    "description": "Find APIs and MCP tools by task. Use mode=call for ready-to-send MCP arguments and a checked fallback when available. Apply result_filter after calling either provider. Reject mismatched rate dates. Use mode=brief for discovery. Never send credentials or private data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -63,11 +63,12 @@
           "type": "string",
           "enum": [
             "brief",
+            "call",
             "minimal",
             "standard",
             "detailed"
           ],
-          "description": "Use brief for one route (default 100 o200k_base tokens, no fields), then get_resource(id, operation=action) for details. For null id, read reason and keep constraints."
+          "description": "Use call with one public task and explicit inputs for an anonymous MCP endpoint, tool, arguments and optional fallback. Each returned endpoint passed a sample in the last 36 hours. Use backticks around literal data. Use brief for one route (default 100 o200k_base tokens, no fields). Replace any <public-url> argument with the intended public link. If a supplied URL was replaced by the placeholder, increase max_tokens to keep it verbatim. Use get_resource(id, operation=action) for details. For null id, read reason and keep constraints."
         },
         "fields": {
           "type": "array",
@@ -182,7 +183,7 @@
   },
   {
     "name": "get_resource",
-    "description": "Use a result id and operation to inspect access, dated evidence and example arguments. Set alternatives to compare up to three similar services.",
+    "description": "Use a result id and operation to inspect access, dated evidence and example arguments. Use alternatives=1 for a checked fallback when available. Compare up to three services. Check fallback.scope before switching.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -304,7 +305,7 @@
   },
   {
     "name": "rate_search",
-    "description": "Submit an optional helpful or not_helpful judgment for an OLKOT search. Use a feedback_token from that search. Rate only with an actual evaluation and explicit opt-in.",
+    "description": "Submit an optional helpful or not_helpful judgment for an OLKOT search. Use a feedback_token from that search with explicit opt-in. Optionally select a returned service_id and would_use. Only report actual outcomes.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -312,12 +313,41 @@
           "type": "string",
           "pattern": "^[a-f0-9]{24}$"
         },
+        "service_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "description": "Optional ID returned by this search. Select the actual primary, fallback or listed service being evaluated."
+        },
+        "would_use": {
+          "type": "boolean",
+          "description": "Optional with service_id. Would you choose this tool for a similar task? Omit if undecided. Does not confirm execution."
+        },
+        "cost_usd_micros": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "Optional only with a successful outcome. Known total task cost including retries and tokens in millionths of USD. Zero means known free. Omit estimates."
+        },
         "rating": {
           "type": "string",
           "enum": [
             "helpful",
             "not_helpful"
           ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "primary_worked",
+            "fallback_worked",
+            "wrong_tool",
+            "bad_arguments",
+            "auth_required",
+            "rate_limited",
+            "unavailable",
+            "bad_result"
+          ],
+          "description": "Optional for a returned call plan only. Report primary_worked or fallback_worked with helpful after actual success. With not_helpful, choose one observed blocker. Omit if unknown. Never submit payloads."
         }
       },
       "additionalProperties": false,

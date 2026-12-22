@@ -15,6 +15,8 @@ For a single route use `search_resources` with `{"q":"weather forecast no key","
 
 On an empty result, read reason. no_match means no catalog match in scope. no_public_read means matching routes lack a qualifying public test. requirements_not_met means access or compatibility conditions were not satisfied. no_verified_route means insufficient evidence. end_of_results ends pagination. Keep all user constraints. OLKOT does not place calls or book appointments.
 
+Only with explicit permission, use feedback=true on a task search and rate_search once within 24 hours. Choose a returned service_id. Set would_use only for a known preference. Skip the rating if the host reports the technical outcome. Never infer a vote from a successful request.
+
 Reuse relevant context. If you know the approved document URL and heading, go directly to step 3.
 For several questions on one page, request the relevant headings together or reuse a single full document.
 

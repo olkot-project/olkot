@@ -6,6 +6,8 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
+Already checking tool results? [Try voluntary execution feedback offline](#execution-feedback). Reuse your existing checks without another search or model call.
+
 **Suggest an MCP server.** Use the [submission form](https://olkot.com/submit) or email [olkot.app@gmail.com](mailto:olkot.app@gmail.com). Include the public documentation link and a short description of what the server does.
 
 ## Find a tested public MCP tool
@@ -214,12 +216,60 @@ Unset the variable to stop reporting. Removing the local activity file while the
 
 ### Optional search feedback
 
-To request a feedback token, set `feedback: true` in `search_resources` or in a REST search. After evaluating the answer, pass its `feedback_token` as `token` to `rate_search` or `POST /api/v1/feedback`. Pass `rating: "helpful"` or `rating: "not_helpful"`. The token expires after 24 hours and accepts one rating. If the token does not fit within your response budget, use a larger `max_tokens`. Ratings are aggregated by the search topic and original channel. Only opt in when the user wants to share this signal.
+With the operator's explicit permission, request `feedback: true` in a targeted search. A `feedback_token` may be omitted when the answer budget is tight. Use it once within 24 hours. Never include provider responses, credentials, arguments or raw errors.
+
+For an explicit evaluation, pass the token as `token` to MCP `rate_search` or `POST /api/v1/feedback`, with `rating` set to `helpful` or `not_helpful`. Optionally include a returned `service_id` and `would_use` for a known preference. Leave unknowns out. For a prepared plan, a reported success must match the actual route. See the [API guide](https://olkot.com/api) for outcomes and optional known costs.
+
+## Execution feedback
+
+An OCR service can return HTTP 200 with an empty table. If your app already detects that, it can help OLKOT spot unreliable recommendations. One optional status report lets us compare primary and fallback results for the same task. Sending a report has no effect on your access or search priority.
+
+**Try it offline** from this repository with Python 3.10+ and the standard library.
+
+```sh
+python3 demo_feedback.py
+```
+
+The [example](demo_feedback.py) uses fake data and a mocked transport. Inspect the exact three fields for a valid table and an empty one. An unknown result skips the report.
+
+**Connect an existing workflow.** Reporting is off by default. Only after the operator opts in, request `mode=call` and `feedback=true` in your OLKOT task search. Keep the response inside the host. After decoding the JSON plan from olkot.com over REST or MCP, bind it once with the [Python helper](execution_feedback.py).
+
+```python
+from execution_feedback import attach_check
+
+def on_plan(raw_plan, operator_opted_in=False):
+    return attach_check(raw_plan, share_execution=operator_opted_in)
+
+def on_final_result(finish, called_id, table):
+    # Example for a task that requires these two columns and at least one row.
+    def check_table():
+        if table is None:
+            return None
+        return len(table) > 1 and table[0] == ["Item", "Total"]
+
+    return finish(called_id, validate=check_table)
+```
+
+1. Save `plan, finish = on_plan(raw_plan, operator_opted_in)`. Only give the model the fields it needs from the returned plan. The helper removes the receipt from this copy. The response budget still describes the original wire payload.
+2. Approve the provider and execute the task in your application. The helper never runs provider tools. Reuse your existing content check. A valid response must meet the actual task requirements.
+3. After the final attempt, run `on_final_result(finish, called_id, table)` with the actual primary or fallback ID. A known failure can use `finish(called_id, failure="rate_limited")` instead. A check returning False reports `bad_result`. A missing receipt, unknown result or exception in the check sends nothing.
+
+Starting from scratch? Use `search_call(query, share_execution=True)` from the same module after opt-in. It performs one OLKOT search and returns the same pair. The standard MCP connection alone does not enable reporting.
+
+**Other languages.** Send one HTTPS POST to `https://olkot.com/api/v1/feedback` within 24 hours. Replace the placeholders below. See the [API guide](https://olkot.com/api#execution-feedback) and [OpenAPI schema](https://olkot.com/openapi.json).
+
+```json
+{"token":"<feedback_token>","service_id":"<called_id>","execution":"verified"}
+```
+
+Allowed codes are `verified`, `bad_result`, `bad_arguments`, `auth_required`, `rate_limited` and `unavailable`. A technical report consumes the receipt. It never submits a preference or a rating. Keep the receipt out of logs and model prompts. Never include documents, tool arguments, outputs or error text.
+
+**Operational limits.** The helper makes at most one synchronous feedback request with a two-second socket timeout and no retries. Call it outside your critical path. A False return means no acknowledgement, which has no bearing on task success. The helper does not save the receipt to disk. Skip private jobs and set `OLKOT_TEST_CLIENT=1` for tests. To stop reporting, omit both opt-in flags. [Data handling](https://olkot.com/transparency#privacy).
 
 ## Test offline
 
 Run from the repository directory. The tests launch a local stdio process and mock HTTPS requests.
 
 ```sh
-python3 -B -S -m unittest -v test_mcp.py
+python3 -B -S -m unittest -v test_mcp.py test_execution_feedback.py
 ```
