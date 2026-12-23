@@ -75,3 +75,67 @@ def attach_check(plan, *, share_execution=False):
         return _post({"token": receipt, "service_id": service_id, "execution": execution})
 
     return plan, finish
+
+
+class ReadFailure(Exception):
+    """Classified host error. Never include the response or a credential."""
+
+    def __init__(self, reason):
+        if reason not in FAILURES:
+            raise ValueError("Unknown read failure")
+        self.reason = reason
+        super().__init__(reason)
+
+
+def run_read(plan, invoke, *, approve, validate):
+    """Run an approved public read, then at most one separately approved fallback.
+
+    The host owns transport, deadlines, scope checks and content validation.
+    Return (service id, verified value). No feedback is sent by this function.
+    """
+    from copy import deepcopy
+    from datetime import datetime, timezone
+
+    action = plan.get("action")
+    if not action or plan.get("error"):
+        raise ValueError("Expected a call plan")
+    failure = ReadFailure("unavailable")
+    for index, item in enumerate((plan, plan.get("fallback"))):
+        if not isinstance(item, dict) or not item.get("id"):
+            break
+        if index and (item["id"] == plan["id"] or item.get("endpoint") == plan["endpoint"]):
+            break
+        entry = {key: deepcopy(item.get(key)) for key in
+                 ("id", "endpoint", "tool", "arguments", "checked_at")}
+        if "free_limit" in item:
+            entry["free_limit"] = item["free_limit"]
+        if (not isinstance(entry["arguments"], dict) or not entry["tool"]
+                or not isinstance(entry["endpoint"], str) or not entry["endpoint"].startswith("https://")):
+            break
+        try:
+            checked = datetime.fromisoformat(entry["checked_at"].replace("Z", "+00:00"))
+            age = (datetime.now(timezone.utc) - checked).total_seconds()
+        except (ValueError, TypeError, AttributeError, OverflowError):
+            break
+        if not 0 <= age < 36 * 3600 or approve(action, deepcopy(entry)) is not True:
+            break
+        try:
+            value = invoke(deepcopy(entry))
+        except (TimeoutError, ConnectionError):
+            failure = ReadFailure("unavailable")
+            continue
+        except ReadFailure as exc:
+            if exc.reason not in ("bad_result", "unavailable", "rate_limited"):
+                raise
+            failure = exc
+            continue
+        if isinstance(value, dict) and value.get("isError"):
+            failure = ReadFailure("bad_result")
+            continue
+        verdict = validate(entry, value)
+        if verdict is True:
+            return entry["id"], value
+        if verdict is not False:
+            raise ValueError("Content validator must return a boolean")
+        failure = ReadFailure("bad_result")
+    raise failure

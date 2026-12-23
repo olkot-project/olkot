@@ -273,3 +273,34 @@ Run from the repository directory. The tests launch a local stdio process and mo
 ```sh
 python3 -B -S -m unittest -v test_mcp.py test_execution_feedback.py
 ```
+
+### Optional failover for public reads
+
+Use `run_read` from [execution_feedback.py](execution_feedback.py) inside a trusted host.
+It returns the first verified result and calls at most two services. It does not
+install a transport, supply credentials, pay for a call or send feedback.
+
+```python
+from execution_feedback import run_read
+
+def read(plan, host):
+    return run_read(plan, host.invoke_public_read,
+                    approve=host.approved_binding,
+                    validate=host.matches_requested_result)
+```
+
+For each route, `approved_binding(action, entry)` must independently allow the
+exact endpoint, tool and arguments for the original public, side-effect-free task.
+Check disclosure to each provider, input URLs, free quota and output constraints.
+Return True only for a known safe binding. Never approve a plan wholesale.
+Set timeouts and response limits in the host. Raise `ReadFailure("rate_limited")`
+for HTTP 429 or `ReadFailure("unavailable")` for a temporary outage.
+Raise `ReadFailure("auth_required")` for an authorization or payment challenge
+and `ReadFailure("bad_arguments")` for rejected inputs. Both stop the run.
+Classify protocol errors in the adapter before returning a value.
+
+`matches_requested_result(entry, value)` must check the actual content,
+including any result filter, and return a boolean. A false result, timeout,
+connection failure, tool error or temporary limit allows one alternate.
+An unexpected exception stops processing. A stale or unapproved route is
+never invoked. Report only the final verified service ID if feedback is enabled.
