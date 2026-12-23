@@ -10,6 +10,25 @@ Already checking tool results? [Try voluntary execution feedback offline](#execu
 
 **Suggest an MCP server.** Use the [submission form](https://olkot.com/submit) or email [olkot.app@gmail.com](mailto:olkot.app@gmail.com). Include the public documentation link and a short description of what the server does.
 
+## Start with a real task
+
+[Try five live inputs](https://olkot.com/tasks?utm_source=github) · [Connect over MCP](#connect-an-mcp-client)
+
+| Task | Supply | Check before using the answer |
+| --- | --- | --- |
+| [GitHub metadata](https://olkot.com/tasks/github-repository?utm_source=github) | Public owner/repository | Full name and default branch |
+| [PyPI dependencies](https://olkot.com/tasks/pypi-dependencies?utm_source=github) | Exact package==version | Environment markers and extras |
+| [npm version or dist-tags](https://olkot.com/tasks/npm-version?utm_source=github) | Unscoped package name | Named tag instead of highest version |
+| [DOI lookup](https://olkot.com/tasks/doi-lookup?utm_source=github) | Public DOI | Matched identifier and title |
+
+For a missing connection, try this with the OLKOT MCP tool `search_resources`.
+
+```json
+{"mode":"call","q":"List dependencies for PyPI requests==2.32.3"}
+```
+
+Expect `get_package_dependencies`. Replace the example with your public package and pinned version. Check the endpoint, tool and arguments before calling the provider. If no plan is available, inspect `reason`. Keep a working approved route in your workflow. Return to OLKOT if it goes stale or a new task needs another tool. No polling or telemetry is required.
+
 ## Find a tested public MCP tool
 
 Connect to [OLKOT over MCP](https://olkot.com/mcp) with Streamable HTTP. Describe one task in English. Include the region, platform or input format when it matters. OLKOT checks explicit operations and known task patterns first. For other English requests it can compare the task with catalog entries using an embedding model on the OLKOT server. Search text goes to OLKOT. Keep credentials, private messages and documents out of it.
