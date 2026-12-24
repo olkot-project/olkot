@@ -356,5 +356,47 @@
         "rating"
       ]
     }
+  },
+  {
+    "name": "list_changes",
+    "description": "Sync catalog changes. Save the final checkpoint and pass it as since next time. Follow next_cursor using cursor and the same view. For live no-key MCP samples, use verified or backups without since. Confirm scope and arguments with get_resource.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "view": {
+          "type": "string",
+          "enum": [
+            "changes",
+            "new",
+            "verified",
+            "backups"
+          ],
+          "default": "changes"
+        },
+        "since": {
+          "type": "string",
+          "pattern": "^(now|c[0-9]{1,18})$",
+          "description": "Catalog checkpoint for changes or new only. Use now to skip the initial list."
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Continue the same view. Omit since."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10
+        },
+        "tokenizer": {
+          "type": "string",
+          "enum": [
+            "o200k_base"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
   }
 ]

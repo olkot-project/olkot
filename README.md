@@ -10,6 +10,10 @@ Already checking tool results? [Try voluntary execution feedback offline](#execu
 
 **Suggest an MCP server.** Use the [submission form](https://olkot.com/submit) or email [olkot.app@gmail.com](mailto:olkot.app@gmail.com). Include the public documentation link and a short description of what the server does.
 
+## Refresh a local catalog
+
+Use list_changes with {"since":"now"} or [start catalog sync](https://olkot.com/api/v1/changes?since=now). Keep checkpoint locally and send it as since next time. Follow next_cursor as cursor with the same view and no since until the final page. Refresh changed IDs with get_resource and discard removed IDs. For live public MCP samples use view=verified or [view=backups](https://olkot.com/api/v1/changes?view=backups) without since. Check scope and arguments before use.
+
 ## Start with a real task
 
 [Try five live inputs](https://olkot.com/tasks?utm_source=github) · [Connect over MCP](#connect-an-mcp-client)

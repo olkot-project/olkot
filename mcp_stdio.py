@@ -125,7 +125,10 @@ def activity_header(headers, base_url, name, args):
 
 def call(port, name, args, base_url=None):
     validate(args, SCHEMAS[name])
-    if name == "get_resource":
+    if name == "list_changes":
+        url = "/api/v1/changes" + ("?" + urlencode(args) if args else "")
+        method, body = "GET", None
+    elif name == "get_resource":
         args = args.copy()
         rid = args.pop("id")
         if "fields" in args:
