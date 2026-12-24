@@ -162,7 +162,15 @@ def _source_denied(entry, value):
         return False
     return (data.get("error") == "fetch_failed" and data.get("detail") == "Upstream returned HTTP 403.") or (
         data.get("status") == 403 and data.get("url") == entry["arguments"]["url"]
-        and data.get("rendered") is False and not data.get("error")
+        and not data.get("error") and (
+            data.get("rendered") is False or (
+                data.get("finalUrl") == data.get("url")
+                and type(data.get("redirectCount")) is int and data["redirectCount"] == 0
+                and isinstance(data.get("headers"), list) and bool(data["headers"])
+                and all(isinstance(row, dict) and isinstance(row.get("name"), str)
+                        and isinstance(row.get("value"), str) for row in data["headers"])
+            )
+        )
     )
 
 

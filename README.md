@@ -375,3 +375,7 @@ Check that the returned ID matches the selected card before execution. An incomp
 ## Check the requested result
 
 A call plan may contain `checks` such as `["stars","branch"]` for a repository request. The Python helper `run_read` checks those requirements for each candidate, then invokes the host's own validator. Missing or incomplete evidence can trigger one separately approved fallback. A common upstream outage requires an independent alternative. A successful transport response alone cannot establish that the task was completed. Continue to verify the exact values and constraints your application needs. Treat unknown checks as unsupported.
+
+The client checks feed summaries, current conditions, three-day forecasts, OCR text and Open Graph metadata when requested by the plan. For an Open Graph lookup, `open_graph_title(page)` returns `(True, None)` when the source explicitly reports no title. Keep this distinct from a title found and from an inconclusive lookup. Check OCR accuracy against the document before relying on it.
+
+A direct HTTP 403 reported for a page can pause requests to that source in the current session. A provider refusal or quota limit still applies across the provider. Respect access restrictions when approving alternative providers.

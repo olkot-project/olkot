@@ -110,6 +110,8 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
     if error and re.match(r"^invalid (?:arguments|params)\b", message, re.I):
         return "bad_arguments"
     quota = body.get("error")
+    if body.get("ok") is False and quota in ("rate_limited", "too_many_requests"):
+        return "rate_limited"
     if isinstance(quota, str) and re.match(r"^free[ _]quota[ _](?:exhausted|exceeded)\b",quota,re.I):
         return "rate_limited"
     if status == "429" or re.search(
@@ -208,6 +210,79 @@ def national_holidays(value):
 
 
 
+def open_graph_title(page):
+    """Return (field checked, value). Only explicit Open Graph data counts."""
+    if not isinstance(page, dict) or page.get("status") != 200 or page.get("error"):
+        return False, None
+    meta = page.get("meta")
+    og = meta.get("og") if isinstance(meta, dict) else None
+    if not isinstance(og, dict):
+        return False, None
+    title = og.get("og:title", og.get("title"))
+    if title is None:
+        return True, None
+    if not isinstance(title, str):
+        return False, None
+    return True, title.strip() or None
+
+
+def _objects(parts):
+    for text in parts:
+        start = text.lstrip()
+        if start.startswith("# ") and "\n\nSource: " in start:
+            start = start.partition("\n\nSource: ")[2].partition("\n")[2].strip()
+        if not start.startswith("{"):
+            continue
+        try:
+            data = json.loads(start)
+        except (ValueError, RecursionError):
+            continue
+        if isinstance(data, dict):
+            yield data
+
+
+def _feed_summaries(items, limit):
+    if type(limit) is not int or not 1 <= limit <= 20:
+        return False
+    if not isinstance(items, list) or len(items) < limit:
+        return False
+    links = set()
+    for item in items[:limit]:
+        if not isinstance(item, dict):
+            return False
+        link, title, summary = (item.get(k) for k in ("link", "title", "summary"))
+        if not all(isinstance(s, str) and s.strip() for s in (link, title, summary)):
+            return False
+        if not link.startswith(("http://","https://")) or summary.strip() in (title.strip(),link):
+            return False
+        links.add(link)
+    return len(links) == limit
+
+
+def _weather(data, forecast):
+    from datetime import date
+    rows = data.get("weather" if forecast else "current_condition")
+    if not isinstance(rows, list) or len(rows) < (3 if forecast else 1):
+        return False
+    last = None
+    for row in rows[:3 if forecast else 1]:
+        if not isinstance(row, dict):
+            return False
+        fields = ("maxtempC","mintempC") if forecast else ("temp_C",)
+        if not all(re.fullmatch(r"-?\d{1,3}(?:\.\d+)?", str(row.get(k))) for k in fields):
+            return False
+        if forecast:
+            try:
+                day = date.fromisoformat(row.get("date"))
+            except (ValueError, TypeError):
+                return False
+            if last and (day-last).days != 1:
+                return False
+            last = day
+    return True
+
+
+
 def meets_requirements(plan,entry,value):
     """Check task evidence before running the caller's additional validator."""
     requirements=plan.get("checks",[])
@@ -245,7 +320,22 @@ def meets_requirements(plan,entry,value):
     for rule in requirements:
         if not isinstance(rule,str):
             return False
-        if rule=="description":
+        if rule == "og_title":
+            if not any(open_graph_title(obj)[0] for obj in _objects(parts)):
+                return False
+        elif rule == "feed_summaries":
+            args = entry["arguments"]
+            limit = args.get("limit", args.get("max_items", 1))
+            if not any(_feed_summaries(obj.get("items"), limit) for obj in _objects(parts)):
+                return False
+        elif rule in ("current_weather", "forecast_3d"):
+            if not any(_weather(obj, rule=="forecast_3d") for obj in _objects(parts+decoded)):
+                return False
+        elif rule == "ocr_text":
+            if not any(isinstance(obj.get("text"), str) and obj["text"].strip()
+                       and obj.get("success") is not False for obj in _objects(parts)):
+                return False
+        elif rule=="description":
             # Native repository objects and a heading followed by a summary paragraph.
             description = any(re.search(r'(?im)^#{1,3}[ \t]+[\w.-]+/[\w.-]+[ \t]*\r?\n(?:[ \t]*\r?\n)*[a-z0-9][^\r\n]{2,}',v)
                               for v in parts)
