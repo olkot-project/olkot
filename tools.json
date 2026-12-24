@@ -1,7 +1,7 @@
 [
   {
     "name": "search_resources",
-    "description": "Find APIs and MCP tools by task. Use mode=call for ready-to-send MCP arguments and a checked fallback when available. Apply result_filter after calling either provider. Reject mismatched rate dates. Use mode=brief for discovery. Never send credentials or private data.",
+    "description": "Find APIs and MCP tools by task. Use resource_id to pin a card in mode=call. Use mode=call for ready-to-send MCP arguments and a checked fallback when available. Apply result_filter after calling either provider. Reject mismatched rate dates. Use mode=brief for discovery. Never send credentials or private data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -176,6 +176,11 @@
         "compatible_only": {
           "type": "boolean",
           "description": "Needs profile. Excludes unknown compatibility."
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "description": "Only with mode=call. Pin the primary to this card ID. Supply your task and public inputs in q. The backup still requires separate approval."
         }
       },
       "additionalProperties": false

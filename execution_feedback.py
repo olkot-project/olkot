@@ -7,7 +7,7 @@ import re
 from threading import Lock
 
 from mcp_stdio import call
-from response_check import response_failure
+from response_check import response_failure, meets_requirements, national_holidays
 
 FAILURES = ("bad_result", "bad_arguments", "auth_required", "rate_limited", "unavailable")
 
@@ -109,6 +109,11 @@ def _page_failure(value):
     blocks = value.get("content")
     if data is value and isinstance(blocks, list) and len(blocks) == 1 and isinstance(blocks[0], dict):
         text = blocks[0].get("text")
+        if isinstance(text, str):
+            span = re.match(r"(?:Source: [^\r\n]+\r?\n)?Part (\d{1,12})-(\d{1,12}) of (\d{1,12}) characters\b",
+                            text.lstrip()[:1024], re.I | re.ASCII)
+            if span and (int(span[1]) != 0 or int(span[2]) != int(span[3])):
+                return "bad_result"
         if isinstance(text, str) and text.lstrip().startswith("{"):
             try:
                 data = json.loads(text)
@@ -126,6 +131,39 @@ def _page_failure(value):
     if "markdown" in data and not (isinstance(data["markdown"], str) and data["markdown"].strip()):
         return "bad_result"
     return None
+
+
+def _source_key(entry):
+    """Ephemeral cache key. Never store the URL or pass it to telemetry."""
+    from urllib.parse import urlsplit
+    url = entry["arguments"].get("url")
+    if isinstance(url, str) and url.startswith("https://"):
+        try:
+            host = urlsplit(url).hostname
+        except ValueError:
+            return None
+        if host:
+            return entry["endpoint"], hash(host.lower().rstrip("."))
+
+
+def _source_denied(entry, value):
+    # Only an explicit upstream response can narrow a refusal. Transport
+    # errors, ambiguous challenges and rate limits keep endpoint scope.
+    if not isinstance(value, dict) or value.get("isError") or value.get("error"):
+        return False
+    data = value.get("structuredContent")
+    blocks = value.get("content")
+    if data is None and isinstance(blocks, list) and len(blocks) == 1 and isinstance(blocks[0], dict):
+        try:
+            data = json.loads(blocks[0].get("text", ""))
+        except (ValueError, TypeError, RecursionError):
+            return False
+    if not isinstance(data, dict):
+        return False
+    return (data.get("error") == "fetch_failed" and data.get("detail") == "Upstream returned HTTP 403.") or (
+        data.get("status") == 403 and data.get("url") == entry["arguments"]["url"]
+        and data.get("rendered") is False and not data.get("error")
+    )
 
 
 class ReadSession:
@@ -207,6 +245,10 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                     or public_alternative(action, previous, entry["endpoint"]) is not True):
                 raise failure
         deferred = session._reason(entry["endpoint"]) if session is not None else None
+        source = _source_key(entry) if session is not None else None
+        if source and not deferred:
+            deferred = session._reason(source)
+        cache_key = entry["endpoint"]
         try:
             if deferred:
                 raise ReadFailure(deferred)
@@ -221,6 +263,8 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                 require_complete=action in ("get_repository_readme", "list_repository_files", "extract_pdf_text"),
             )
             if reason:
+                if source and reason == "auth_required" and _source_denied(entry, value):
+                    cache_key = source
                 raise ReadFailure(reason)
             if action == "extract_page":
                 reason = _page_failure(value)
@@ -233,13 +277,21 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             continue
         except ReadFailure as exc:
             if session is not None and not deferred:
-                session._defer(entry["endpoint"], exc.reason)
+                session._defer(cache_key, exc.reason)
             if exc.reason == "auth_required" and not index and callable(public_alternative):
                 failure = exc
                 continue
             if exc.reason not in ("bad_result", "unavailable", "rate_limited", "source_unavailable"):
                 raise
             failure = exc
+            continue
+        if action=="list_holidays" and plan.get("result_filter")=={"kind":"national_holidays"}:
+            value=national_holidays(value)
+            if value is None:
+                failure=ReadFailure("bad_result")
+                continue
+        if not meets_requirements(plan, entry, value):
+            failure = ReadFailure("bad_result")
             continue
         verdict = validate(entry, value)
         if verdict is True:

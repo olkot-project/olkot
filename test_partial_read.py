@@ -16,3 +16,8 @@ class CompleteDocument(unittest.TestCase):
     def test_pagination_context(self):
         self.assertIsNone(response_failure({'nextStart':50}))
         self.assertIsNone(response_failure({'nextStart':None},require_complete=True))
+
+    def test_partial_text_note(self):
+        incomplete={"content":[{"type":"text","text":"Document ready. Note: The text is 352810 characters long; only the first 200000 are included in this response."}]}
+        self.assertEqual(response_failure(incomplete,require_complete=True),"bad_result")
+        self.assertIsNone(response_failure(incomplete))

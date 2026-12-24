@@ -25,6 +25,8 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
                 except (ValueError, RecursionError):
                     pass  # Raw source code can also begin with a brace.
     if require_complete:
+        if re.search(r"\b(?:text|document) is [\d,]+ characters long[.;, ]+only the first [\d,]+ (?:characters )?are included\b",text[:1200],re.I):
+            return "bad_result"
         # A successful MCP envelope may contain only the first window of a document.
         if isinstance(body, dict) and (
             body.get("truncated") is True or body.get("hasMore") is True
@@ -53,6 +55,11 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
             return "bad_result"
         # A successful report can describe a failed fetch. Its zero entry
         # count is not evidence that the underlying sitemap was empty.
+        report = body.get("report") if isinstance(body, dict) else None
+        if isinstance(report, dict) and "discoveredPages" in report and isinstance(report.get("files"), list):
+            if any(isinstance(item, dict) and (item.get("error") or re.fullmatch(r"[45]\d\d", str(item.get("status"))))
+                   for item in report["files"]):
+                return "bad_result"
         if isinstance(body, dict) and body.get("mode") == "sitemap":
             files = body.get("files")
             if isinstance(files, list) and any(
@@ -119,3 +126,160 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
         return "auth_required"
     if error or body.get("success") is False or re.fullmatch("[45][0-9]{2}", status):
         return "bad_result"
+
+
+# Server plans select names only. Never execute patterns or instructions from a plan.
+_EVIDENCE = {
+    "stars": r'\b(?:stars?|stargazers(?:_count)?)\b\W{0,10}\d',
+    "forks": r'\bforks?(?:_count)?\b\W{0,10}\d',
+    "branch": r'(?:default[ _-]?branch|默认分支)\W{0,12}(?!null\b)[a-z0-9_]',
+    "license": r'\b(?:mit|unlicense|isc|apache[- ]?(?:license|2)|bsd[- ]?[023]|(?:a?gpl|lgpl|mpl)[- ]?[123]|python software foundation license)\b|'
+               r'\b(?:licen[cs]e|spdx_id)[" ]*:\s*["`]?(?!(?:none|null|unknown|noassertion|not |missing|false)\b)[a-z][a-z0-9.-]{1,}',
+    "coordinates": r'\blat(?:itude)?\b\W{0,8}\d{1,2}(?:\.\d+)?\b',
+    "weather": r'(?:temp(?:erature)?(?:_c|_f|_2m)?|maxtempC|mintempC)\b\W{0,18}\d+',
+    "population": r'population\W{0,12}\d+',
+    "dependencies": r'\b(?:requires_dist|dependencies|requirements|install_requires)\b\W{0,8}(?:\[|\{|[a-z])',
+    "version": r'\bv?\d+\.\d+(?:\.\d+)?\b',
+    "manifest": r'\bversion\b\W{0,8}\d+\.\d+',
+    "release": r'\b(?:tag_name|tag|release|version)\b[\s\S]{0,170}?\d+\.\d+|\bv\d+\.\d+\.\d+',
+    "builds": r'\b(?:workflow_runs|run_number|conclusion|in_progress|completed)\b',
+    "price": r'\b(?:price|usd|cad)\b\W{0,16}\d|\$\s*\d',
+    "mime": r'\b(?:application|audio|font|image|message|model|multipart|text|video)/[a-z0-9.+-]+',
+    "uuid": r'\b[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\b',
+    "count": r'\b\d+\s+words?\b|\b(?:words|word_count|wordCount)\b\W{0,8}\d+',
+    "title": r'\b(?:title|og:title)\b\W{0,8}(?!null\b)\w',
+    "status": r'\b(?:status(?:_?code)?|http)\b\W{0,10}[1-5]\d\d\b',
+    "markdown_table": r'(?m)^\s*\|?[ \t]*:?-{2,}:?[ \t]*\|[ \t]*:?-{2,}:?',
+}
+
+
+def _has_table(text):
+    import csv
+    import io
+    blocks = re.findall(r"```csv\s*(.*?)```",text,re.I|re.S) or [text.strip()]
+    for block in blocks:
+        try:
+            rows = list(csv.reader(io.StringIO(block),strict=True))
+        except csv.Error:
+            continue
+        if len(rows)>1 and len(rows[0])>1 and all(len(row)==len(rows[0]) for row in rows):
+            return True
+    return False
+
+
+def national_holidays(value):
+    """Return a clean filtered envelope. Never leak unfiltered companion blocks."""
+    if not isinstance(value,dict):
+        return
+    data=value.get("structuredContent")
+    if data is None:
+        blocks=value.get("content")
+        if not isinstance(blocks,list) or len(blocks)!=1 or not isinstance(blocks[0],dict):
+            return
+        text=blocks[0].get("text")
+        if not isinstance(text,str) or len(text)>500000:
+            return
+        try:
+            data=json.loads(text)
+        except (ValueError, RecursionError):
+            return
+    rows=data.get("holidays") if isinstance(data,dict) else data
+    if not isinstance(rows,list) or not 1<=len(rows)<=1000:
+        return
+    selected=[]
+    for row in rows:
+        if not isinstance(row,dict) or not isinstance(row.get("date"),str):
+            return
+        flags=[row[field] for field in ("nationwide","global") if field in row]
+        if not flags or any(type(f) is not bool or f!=flags[0] for f in flags):
+            return
+        if flags[0]:
+            selected.append(row)
+    if not selected:
+        return
+    result=selected
+    if isinstance(data,dict):
+        result={k:data[k] for k in ("country","countryCode","year") if k in data}
+        result.update(holidays=selected,count=len(selected))
+    envelope={"content":[{"type":"text","text":json.dumps(result,ensure_ascii=False)}]}
+    if isinstance(result,dict):
+        envelope["structuredContent"]=result
+    return envelope
+
+
+
+def meets_requirements(plan,entry,value):
+    """Check task evidence before running the caller's additional validator."""
+    requirements=plan.get("checks",[])
+    if not isinstance(requirements,list) or len(requirements)>32:
+        return False
+    if not requirements:
+        return True
+    if not isinstance(value,dict):
+        return False
+    parts=[p["text"] for p in value.get("content",[]) or [] if isinstance(p,dict) and isinstance(p.get("text"),str)]
+    structured=value.get("structuredContent")
+    if isinstance(structured,(dict,list)):
+        parts.append(json.dumps(structured))
+    if not parts:
+        return False
+    combined="\n".join(parts)
+    if len(combined)>2000000:
+        return False
+    decoded=[]
+    for part in parts[:50]:
+        if part.lstrip().startswith(("{","[")):
+            try:
+                data=json.loads(part)
+            except (ValueError,RecursionError):
+                continue
+            if isinstance(data,dict):
+                if data.get("truncated") is True or data.get("error") or data.get("ok") is False:
+                    return False
+                for k in ("text","markdown","content","body","output","csv","result"):
+                    if isinstance(data.get(k),str):
+                        decoded.append(data[k])
+    text="\n".join([combined,*decoded])
+    if re.search(r"(?i)^(?:error:|blocked\b|rate limit|file not found|failed to|not authorized|sign in required)",text.strip()):
+        return False
+    for rule in requirements:
+        if not isinstance(rule,str):
+            return False
+        if rule=="description":
+            # Native repository objects and a heading followed by a summary paragraph.
+            description = any(re.search(r'(?im)^#{1,3}[ \t]+[\w.-]+/[\w.-]+[ \t]*\r?\n(?:[ \t]*\r?\n)*[a-z0-9][^\r\n]{2,}',v)
+                              for v in parts)
+            for part in parts:
+                try:
+                    item = json.loads(part)
+                except (ValueError, RecursionError):
+                    continue
+                if isinstance(item,dict) and isinstance(item.get("description"),str) and item["description"].strip():
+                    description = True
+            if not description:
+                return False
+        elif rule=="csv_table":
+            if not any(_has_table(part) for part in decoded+parts):
+                return False
+        elif rule=="readme":
+            if len(text.strip())<40 or re.search(r"(?i)(?:404: not found|no readme found|readme (?:does not exist|not found))",text):
+                return False
+        elif rule=="rate":
+            date=plan.get("result_filter",{}).get("date")
+            if not date or not re.search(r'\b(?:date|ratesDate)\b\W{0,8}'+re.escape(date)+r'\b',text,re.I):
+                return False
+        elif rule=="articles":
+            args=entry["arguments"]
+            limit=args.get("max_items",args.get("limit",1))
+            if not isinstance(limit,int) or not 1<=limit<=20:
+                return False
+            if plan.get("result_filter",{}).get("kind")=="article_links":
+                limit=plan["result_filter"]["limit"]
+            items=re.findall(r'(?im)^\s*\d+[.)]\s+\S|"(?:link|url)"\s*:\s*"https?://',combined)
+            if len(items)<limit and len(set(re.findall(r'https?://[^\s"<>]+',combined)))<limit:
+                return False
+        elif rule not in _EVIDENCE or not re.search(_EVIDENCE[rule],text,re.I):
+            return False
+        elif rule=="coordinates" and not re.search(r'\b(?:lon(?:gitude)?|lng)\b\W{0,8}\d',text,re.I):
+            return False
+    return True

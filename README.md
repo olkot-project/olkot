@@ -361,3 +361,17 @@ including any result filter, and return a boolean. A false result, timeout,
 connection failure, tool error or temporary limit allows one alternate.
 An unexpected exception stops processing. A stale or unapproved route is
 never invoked. Report only the final verified service ID if feedback is enabled.
+
+## Prepare a call from a card
+
+If a detailed route contains `prepare`, copy those fields into `search_resources` or POST /api/v1/search and supply your task in `q`. For example, after opening the Benchline card:
+
+```json
+{"mode":"call","resource_id":"benchline","operation":"explain_chmod","q":"Explain chmod 640"}
+```
+
+Check that the returned ID matches the selected card before execution. An incompatible or unavailable primary produces no plan. Never copy the sample arguments as if they were your own. Review the actual inputs and endpoint, obtain separate permission for any backup and validate the returned content. A plan is not a completed call. Send no private data. Optional execution reports stay off unless enabled.
+
+## Check the requested result
+
+A call plan may contain `checks` such as `["stars","branch"]` for a repository request. The Python helper `run_read` checks those requirements for each candidate, then invokes the host's own validator. Missing or incomplete evidence can trigger one separately approved fallback. A common upstream outage requires an independent alternative. A successful transport response alone cannot establish that the task was completed. Continue to verify the exact values and constraints your application needs. Treat unknown checks as unsupported.
