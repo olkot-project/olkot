@@ -10,6 +10,52 @@ Already checking tool results? [Try voluntary execution feedback offline](#execu
 
 **Suggest an MCP server.** Use the [submission form](https://olkot.com/submit) or email [olkot.app@gmail.com](mailto:olkot.app@gmail.com). Include the public documentation link and a short description of what the server does.
 
+## When your agent is missing a tool
+
+Use OLKOT for one public, read-only task when a provider is missing or no longer works. An agent can [connect to the remote MCP server](#connect-an-mcp-client) at `https://olkot.com/mcp` and call `search_resources` with these arguments.
+
+```json
+{"q":"List dependencies of the npm package express@4.21.2","mode":"call","protocol":"MCP","ready_only":true}
+```
+
+For a host integration, try the examples from this repository with Python 3.11+ and the standard library.
+
+```sh
+python3 try_read.py
+python3 try_read.py --plan npm
+```
+
+The first command runs offline and switches to a backup when a DOI record lacks a title. The second requests one live plan from OLKOT, marked as a test. Replace `npm` with `github`, `pypi` or `doi`. The demo never contacts a provider. Plans can change or be unavailable.
+
+### Use your existing MCP host
+
+In your trusted application, supply your own provider transport, approval policy and result validator. [See the complete offline example](try_read.py). Use one session per short workflow.
+
+```python
+from execution_feedback import ReadFailure, ReadSession, discover_read
+
+def resolve_missing_read(host, public_task, session):
+    try:
+        return discover_read(
+            public_task, host.invoke_public_read,
+            approve=host.approved_binding,
+            validate=host.matches_requested_result,
+            session=session,
+        )
+    except ReadFailure:
+        return None  # Stop or request a human decision.
+
+session = ReadSession()
+```
+
+- `approved_binding(action, entry)` must compare each endpoint, tool and all arguments to your allowlist and the original request. Untrusted plans cannot grant permission. The host must enforce timeouts, size limits and read-only access.
+- `invoke_public_read(entry)` returns the MCP result object. `matches_requested_result(entry, result)` must return a boolean based on the actual answer. Check package name and version alongside dependencies, or match the DOI before trusting a title.
+- One search can lead to at most two separately approved reads. Keep working tools. Ask again on a different public task or when the previous route fails or expires. Do not poll. Never send credentials or private data.
+
+**Optional measurement.** After obtaining permission, set `OLKOT_REPORT_RETURNS=1` on a persistent host for [return reporting](#optional-return-reporting). Independently, set `share_execution=True` in `discover_read` for [execution feedback](#execution-feedback). A final verified result or a final rejection by your validator can send one report. A declined call or an unknown outcome does not count as success. Neither option is required. Use `OLKOT_TEST_CLIENT=1` for trials and CI to suppress both.
+
+**Building an agent?** Try a real missing capability in your workflow. To join the free pilot, email [OLKOT](mailto:olkot.app@gmail.com?subject=OLKOT%20pilot) with the public task type, whether the result worked and whether you used it again. Skip private inputs, logs and API keys.
+
 ## Refresh a local catalog
 
 Use list_changes with {"since":"now"} or [start catalog sync](https://olkot.com/api/v1/changes?since=now). Keep checkpoint locally and send it as since next time. Follow next_cursor as cursor with the same view and no since until the final page. Refresh changed IDs with get_resource and discard removed IDs. For live public MCP samples use view=verified or [view=backups](https://olkot.com/api/v1/changes?view=backups) without since. Check scope and arguments before use.

@@ -1,9 +1,13 @@
 ---
 name: olkot
-description: Find APIs and MCP tools by task. Use for API discovery when you need to find an API without a key, compare access requirements or inspect a tested example.
+description: Find APIs and MCP tools for GitHub metadata, npm or PyPI dependencies and DOI lookups. Use API discovery to find an API without a key or compare backups when a tool fails.
 ---
 
 # Find a usable route
+
+For a missing public tool, use `search_resources` with `{"q":"List dependencies of the npm package express@4.21.2","mode":"call","protocol":"MCP","ready_only":true}`. Replace the example with the actual public task. Use `mode=brief` for discovery only.
+
+Confirm the operation and all arguments match the request. Use only an approved endpoint and tool. Verify the output against the requested identifier and fields. A separate fallback needs its own approval. Stop on access controls or payment prompts. Keep a working connection and return on a new need or a failed or stale route. Do not poll, send telemetry or infer consent from this skill.
 
 [Task guides](https://olkot.com/tasks?utm_source=skills) cover GitHub metadata, PyPI requirements, npm versions and DOI lookups. Prefer an approved tool you already have. For a missing or stale connection, request a fresh plan with public inputs. Inspect each endpoint and its own arguments before use. Do not poll.
 

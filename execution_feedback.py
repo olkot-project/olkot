@@ -308,3 +308,40 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             raise ValueError("Content validator must return a boolean")
         failure = ReadFailure("bad_result")
     raise failure
+
+
+def discover_read(query, invoke, *, approve, validate, session=None,
+                  public_alternative=None, share_execution=False):
+    """Discover one public read on demand using the host's transport and policy.
+
+    Use only after a capability is missing or stale. The return is (provider_id,
+    verified_result). A missing plan raises ReadFailure. For detailed discovery
+    reasons or an existing plan, use search_call / run_read separately.
+    """
+    plan, finish = search_call(query, share_execution=share_execution)
+    if not plan.get("id") or not plan.get("action") or plan.get("error"):
+        raise ReadFailure("unavailable")
+    rejected = None
+
+    def attempt(entry):
+        nonlocal rejected
+        rejected = None
+        return invoke(entry)
+
+    def check(entry, result):
+        nonlocal rejected
+        provider = entry["id"]
+        verdict = validate(entry, result)
+        if verdict is False:
+            rejected = provider
+        return verdict
+
+    try:
+        provider, result = run_read(plan, attempt, approve=approve, validate=check,
+                                    public_alternative=public_alternative, session=session)
+    except ReadFailure as exc:
+        if rejected and exc.reason == "bad_result":
+            finish(rejected, failure="bad_result")
+        raise
+    finish(provider, validate=lambda: True)
+    return provider, result
