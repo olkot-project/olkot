@@ -299,6 +299,13 @@ python3 -B -S -m unittest -v test_mcp.py test_execution_feedback.py
 
 ### Optional failover for public reads
 
+Check `fallback.dependency` on a call plan. An `independent` pair processes the
+supplied data with separate tools without depending on a common input service.
+This describes the operation only. Hosting and vendors may overlap.
+A `shared_source` pair can survive a reader timeout while the source still works.
+For example, two readers of GitHub Actions may both need the GitHub API.
+Treat `unknown` or a missing field as unverified.
+
 Use `run_read` from [execution_feedback.py](execution_feedback.py) inside a trusted host.
 It returns the first verified result and calls at most two services. It does not
 install a transport, supply credentials, pay for a call or send feedback.
@@ -319,8 +326,32 @@ Return True only for a known safe binding. Never approve a plan wholesale.
 Set timeouts and response limits in the host. Raise `ReadFailure("rate_limited")`
 for HTTP 429 or `ReadFailure("unavailable")` for a temporary outage.
 Raise `ReadFailure("auth_required")` for an authorization or payment challenge
-and `ReadFailure("bad_arguments")` for rejected inputs. Both stop the run.
+and `ReadFailure("bad_arguments")` for rejected inputs. Both stop the run by default.
+
+A host can optionally supply a local policy function as the `public_alternative`
+keyword. After an access challenge, it must explicitly return True for the
+exact triple (action, original URL, alternate URL). Only allow independently
+public, free reads on a different approved host. Never do this for private
+inputs, access to restricted data or provider-specific requests. The usual
+freshness and binding checks still apply. Send no credentials, cookies or
+response data from the original provider. Never retry the challenged endpoint.
+Keep this callback in the host and outside the model and the plan.
 Classify protocol errors in the adapter before returning a value.
+Raise `ReadFailure("source_unavailable")` for a confirmed upstream outage.
+A numeric `structuredContent.upstream_status` of 500, 502, 503 or 504 has the
+same effect. Only an independent, fresh, separately approved route can then
+run. An ordinary reader timeout can use any eligible backup. This local reason
+is never sent as a feedback code. Use this helper only for public reads.
+The hosted search returns instructions. Switching happens inside the host.
+
+For repeated public reads, create one `ReadSession()` from `execution_feedback`
+per workflow and call `session.run_read(...)` with the same arguments as above.
+The session skips timed-out endpoints for 30 seconds. For five minutes it skips endpoints that required authorization or
+reported a rate limit. It keeps up to 128 endpoint URLs, refusal types and
+expiry times in memory. Approve only public URLs without secrets. Never share
+a session across users. Every route still requires approval, including the
+separate permission above for an alternative after an access challenge.
+Calls to `run_read` without a session remain stateless.
 
 `matches_requested_result(entry, value)` must check the actual content,
 including any result filter, and return a boolean. A false result, timeout,

@@ -1,4 +1,4 @@
-"""Host-side, opt-in checks. No LLM, provider calls, IDs on disk, or automatic retries."""
+"""Host-side, opt-in checks. No LLM, provider calls, IDs on disk, or repeated attempts on a service."""
 
 import http.client
 import json
@@ -7,6 +7,7 @@ import re
 from threading import Lock
 
 from mcp_stdio import call
+from response_check import response_failure
 
 FAILURES = ("bad_result", "bad_arguments", "auth_required", "rate_limited", "unavailable")
 
@@ -81,13 +82,86 @@ class ReadFailure(Exception):
     """Classified host error. Never include the response or a credential."""
 
     def __init__(self, reason):
-        if reason not in FAILURES:
+        if reason not in FAILURES and reason != "source_unavailable":
             raise ValueError("Unknown read failure")
         self.reason = reason
         super().__init__(reason)
 
 
-def run_read(plan, invoke, *, approve, validate):
+def _distinct_public_hosts(first, second):
+    """Only compare origins. The host still checks exact URLs and their safety."""
+    from urllib.parse import urlsplit
+    try:
+        origins = [urlsplit(url) for url in (first, second)]
+        if any(o.scheme != "https" or not o.hostname or o.username is not None
+               or o.port not in (None, 443) for o in origins):
+            return False
+        return len({o.hostname.rstrip(".") for o in origins}) == 2
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def _page_failure(value):
+    """Check upstream HTTP status inside a successful MCP result before validation."""
+    if not isinstance(value, dict):
+        return None
+    data = value.get("structuredContent") or value
+    blocks = value.get("content")
+    if data is value and isinstance(blocks, list) and len(blocks) == 1 and isinstance(blocks[0], dict):
+        text = blocks[0].get("text")
+        if isinstance(text, str) and text.lstrip().startswith("{"):
+            try:
+                data = json.loads(text)
+            except (ValueError, RecursionError):
+                return "bad_result"
+    if not isinstance(data, dict):
+        return None
+    code = str(data.get("status_code", data.get("status", 200))).lower()
+    if code in ("401","402","403"):
+        return "auth_required"
+    if code == "429":
+        return "rate_limited"
+    if code not in ("200","ok","success") or data.get("error") or data.get("truncated"):
+        return "bad_result"
+    if "markdown" in data and not (isinstance(data["markdown"], str) and data["markdown"].strip()):
+        return "bad_result"
+    return None
+
+
+class ReadSession:
+    """Short-lived negative cache per host workflow. Never retain task inputs."""
+
+    def __init__(self, *, clock=None):
+        from time import monotonic
+        self._clock = clock or monotonic
+        self._blocked = {}
+        self._lock = Lock()
+
+    def _defer(self, endpoint, reason):
+        if reason not in ("rate_limited", "auth_required", "unavailable"):
+            return
+        with self._lock:
+            now = self._clock()
+            self._blocked = {key: state for key, state in self._blocked.items() if state[0] > now}
+            if len(self._blocked) >= 128:
+                self._blocked.pop(next(iter(self._blocked)))
+            self._blocked[endpoint] = (now + (30 if reason == "unavailable" else 300), reason)
+
+    def _reason(self, endpoint):
+        with self._lock:
+            state = self._blocked.get(endpoint)
+            if state and self._clock() < state[0]:
+                return state[1]
+            self._blocked.pop(endpoint, None)
+            return None
+
+    def run_read(self, plan, invoke, *, approve, validate, public_alternative=None):
+        """Apply the same approval checks to every call, including after a cached refusal."""
+        return run_read(plan, invoke, approve=approve, validate=validate,
+                        public_alternative=public_alternative, session=self)
+
+
+def run_read(plan, invoke, *, approve, validate, public_alternative=None, session=None):
     """Run an approved public read, then at most one separately approved fallback.
 
     The host owns transport, deadlines, scope checks and content validation.
@@ -105,6 +179,11 @@ def run_read(plan, invoke, *, approve, validate):
             break
         if index and (item["id"] == plan["id"] or item.get("endpoint") == plan["endpoint"]):
             break
+        if index:
+            if not _distinct_public_hosts(plan.get("endpoint"), item.get("endpoint")):
+                break
+            if failure.reason == "source_unavailable" and item.get("dependency") != "independent":
+                break
         entry = {key: deepcopy(item.get(key)) for key in
                  ("id", "endpoint", "tool", "arguments", "checked_at")}
         if "free_limit" in item:
@@ -119,18 +198,48 @@ def run_read(plan, invoke, *, approve, validate):
             break
         if not 0 <= age < 36 * 3600 or approve(action, deepcopy(entry)) is not True:
             break
+        if index and failure.reason == "rate_limited" and not _distinct_public_hosts(plan["endpoint"], entry["endpoint"]):
+            raise failure
+        if index and failure.reason == "auth_required":
+            previous = plan["endpoint"]
+            if (not callable(public_alternative)
+                    or not _distinct_public_hosts(previous, entry["endpoint"])
+                    or public_alternative(action, previous, entry["endpoint"]) is not True):
+                raise failure
+        deferred = session._reason(entry["endpoint"]) if session is not None else None
         try:
+            if deferred:
+                raise ReadFailure(deferred)
             value = invoke(deepcopy(entry))
+            # A structured upstream failure can only restrict retries. Never
+            # use provider text as a routing instruction or an authorization.
+            envelope = value.get("structuredContent") if isinstance(value, dict) else None
+            if isinstance(envelope, dict) and envelope.get("upstream_status") in (500, 502, 503, 504):
+                raise ReadFailure("source_unavailable")
+            reason = response_failure(
+                value, public_fetch="url" in entry["arguments"],
+                require_complete=action in ("get_repository_readme", "list_repository_files", "extract_pdf_text"),
+            )
+            if reason:
+                raise ReadFailure(reason)
+            if action == "extract_page":
+                reason = _page_failure(value)
+                if reason:
+                    raise ReadFailure(reason)
         except (TimeoutError, ConnectionError):
             failure = ReadFailure("unavailable")
+            if session is not None:
+                session._defer(entry["endpoint"], failure.reason)
             continue
         except ReadFailure as exc:
-            if exc.reason not in ("bad_result", "unavailable", "rate_limited"):
+            if session is not None and not deferred:
+                session._defer(entry["endpoint"], exc.reason)
+            if exc.reason == "auth_required" and not index and callable(public_alternative):
+                failure = exc
+                continue
+            if exc.reason not in ("bad_result", "unavailable", "rate_limited", "source_unavailable"):
                 raise
             failure = exc
-            continue
-        if isinstance(value, dict) and value.get("isError"):
-            failure = ReadFailure("bad_result")
             continue
         verdict = validate(entry, value)
         if verdict is True:
