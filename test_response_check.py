@@ -7,6 +7,13 @@ class Envelope(unittest.TestCase):
         msg = {"content":[{"text":"Free daily limit reached (20 calls/day without a key)."}]}
         self.assertEqual(response_failure(msg),"rate_limited")
 
+    def test_exhausted_allowance(self):
+        for value in ({"error": "Free quota exhausted. Resets tomorrow"},
+                      {"content":[{"text":'{"error":"Free quota exhausted"}'}]},
+                      {"content":[{"text":"Free quota exhausted"}]}):
+            self.assertEqual(response_failure(value), "rate_limited")
+        self.assertIsNone(response_failure({"content":[{"text":"Docs explain free quota exhausted examples."}]}))
+
     def test_wrapped(self):
         for text, expected in [
             ('{"status":403,"markdown":"rate limit exceeded"}', "rate_limited"),

@@ -95,15 +95,18 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
     ):
         # Never interpret words inside successful document content as a challenge.
         if not re.match(
-            r"^(?:rate limit exceeded|free quota exceeded|free daily limit reached|daily anonymous free limit|(?:this source.s )?daily free allowance is exhausted)",
+            r"^(?:rate limit exceeded|free quota (?:exceeded|exhausted)|free daily limit reached|daily anonymous free limit|(?:this source.s )?daily free allowance is exhausted)",
             message,
             re.I,
         ):
             return None
     if error and re.match(r"^invalid (?:arguments|params)\b", message, re.I):
         return "bad_arguments"
+    quota = body.get("error")
+    if isinstance(quota, str) and re.match(r"^free[ _]quota[ _](?:exhausted|exceeded)\b",quota,re.I):
+        return "rate_limited"
     if status == "429" or re.search(
-        r"rate limit exceeded|free[ _]quota[ _]exceeded|free daily limit reached|daily anonymous free limit|daily free allowance is exhausted|HTTP 429",
+        r"rate limit exceeded|free[ _]quota[ _](?:exceeded|exhausted)|free daily limit reached|daily anonymous free limit|daily free allowance is exhausted|HTTP 429",
         message,
         re.I,
     ):

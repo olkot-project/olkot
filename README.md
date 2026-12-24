@@ -299,9 +299,12 @@ python3 -B -S -m unittest -v test_mcp.py test_execution_feedback.py
 
 ### Optional failover for public reads
 
-Check `fallback.dependency` on a call plan. An `independent` pair processes the
-supplied data with separate tools without depending on a common input service.
-This describes the operation only. Hosting and vendors may overlap.
+Check `fallback.dependency` on a call plan. An `independent` pair either
+processes inline data separately or uses distinct reviewed data services.
+For example, a GitHub status request can use RealUptime observations or the
+official GitHub status feed. A provider report can lag an external observation.
+Check the timestamps and confirm the result meets the intended scope.
+The label applies to the operation. Hosting, infrastructure and vendors may overlap.
 A `shared_source` pair can survive a reader timeout while the source still works.
 For example, two readers of GitHub Actions may both need the GitHub API.
 Treat `unknown` or a missing field as unverified.
