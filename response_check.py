@@ -283,6 +283,35 @@ def _weather(data, forecast):
 
 
 
+def _ocr_result(obj):
+    text = obj.get("text")
+    if not isinstance(text, str) or obj.get("success") is False:
+        return False
+    text = text.strip()
+    if not any(c.isalnum() for c in text):
+        return False
+    return not re.fullmatch(
+        r"https?://\S+|(?:error|failed):[\s\S]*|no (?:readable )?text(?: was)? (?:found|detected|recognized|extracted)[.!]?",
+        text, re.I)
+
+
+def _asset_matches(args, parts):
+    asset = args.get("coinId")
+    if not isinstance(asset, str):
+        return True
+    currency = args.get("quotes")
+    if not isinstance(currency, str) or not currency:
+        return False
+    for obj in _objects(parts):
+        if obj.get("id") != asset or str(obj.get("symbol","")).lower() != asset.split("-")[0].lower():
+            continue
+        quotes = obj.get("quotes")
+        quote = quotes.get(currency) if isinstance(quotes, dict) else None
+        if isinstance(quote, dict) and type(quote.get("price")) in (float, int) and quote["price"] > 0:
+            return True
+    return False
+
+
 def meets_requirements(plan,entry,value):
     """Check task evidence before running the caller's additional validator."""
     requirements=plan.get("checks",[])
@@ -332,8 +361,19 @@ def meets_requirements(plan,entry,value):
             if not any(_weather(obj, rule=="forecast_3d") for obj in _objects(parts+decoded)):
                 return False
         elif rule == "ocr_text":
-            if not any(isinstance(obj.get("text"), str) and obj["text"].strip()
-                       and obj.get("success") is not False for obj in _objects(parts)):
+            if not any(_ocr_result(obj) for obj in _objects(parts)):
+                return False
+        elif rule == "price":
+            if (not _asset_matches(entry.get("arguments", {}), parts)
+                    or not re.search(_EVIDENCE["price"], text, re.I)):
+                return False
+        elif rule == "license":
+            license_text = " ".join(text.split())
+            # A project description can mention a license unrelated to the source.
+            if re.search(r'(?i)\b(?:license|spdx_id)["` ]*:\s*["`]?(?:NOASSERTION|unknown|none|null)\b', license_text):
+                return False
+            if not re.search(_EVIDENCE["license"], license_text, re.I) and not re.search(
+                    r"redistribution and use in source and binary forms,?\s+with or without modification", license_text, re.I):
                 return False
         elif rule=="description":
             # Native repository objects and a heading followed by a summary paragraph.
