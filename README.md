@@ -6,7 +6,7 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
-**Try a workflow without a model or API key.** [Check a Python dependency](integrations/n8n-release-review.json) · [Find an independent backup for a CSV import](integrations/n8n-backup-review.json) · [Run an OpenAI Agents SDK, LangChain or CrewAI example](integrations/README.md#test-an-agent-integration)
+**Try a workflow without a model or API key.** [Import an n8n workflow](integrations/README.md#start-with-a-manual-n8n-workflow) to review a PyPI upgrade or check CSV backup coverage. [Run an OpenAI Agents SDK, LangChain or CrewAI example](integrations/README.md#test-an-agent-integration) · [Integration index for agents](integrations/index.json)
 
 **Start with a task** · [Task collections](guides/collections.md) · [50 public examples](guides/README.md) · [Compare backup tools](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)
 
@@ -373,6 +373,13 @@ def read(plan, host):
                     approve=host.approved_binding,
                     validate=host.matches_requested_result)
 ```
+
+For example, a repository may have a README.rst instead of README.md.
+An approved fallback can read the canonical README through the GitHub API.
+The client checks the repository path, file type and decoded byte count before
+passing that document to the host validator. Both readers still rely on GitHub.
+[Run the offline example](test_bound_documents.py) with
+`python -m unittest test_bound_documents.ReadmeFallback`.
 
 For each route, `approved_binding(action, entry)` must independently allow the
 exact endpoint, tool and arguments for the original public, side-effect-free task.

@@ -82,7 +82,7 @@ class ReadFailure(Exception):
     """Classified host error. Never include the response or a credential."""
 
     def __init__(self, reason):
-        if reason not in FAILURES and reason != "source_unavailable":
+        if reason not in FAILURES and reason not in ("source_unavailable","source_not_found","source_forbidden","issue_converted","readme_unavailable"):
             raise ValueError("Unknown read failure")
         self.reason = reason
         super().__init__(reason)
@@ -160,6 +160,15 @@ def _source_denied(entry, value):
             return False
     if not isinstance(data, dict):
         return False
+    # A metadata reader can report the target's denial even when the tool
+    # itself accepts anonymous calls. Keep other origins usable.
+    if (entry.get("tool") in ("check_meta_tags","check_opengraph")
+            and data.get("status")==403 and data.get("url")==entry["arguments"].get("url")
+            and isinstance(data.get("meta"),dict) and not data.get("error")
+            and data.get("finalUrl",data["url"])==data["url"]
+            and data.get("redirected",False) is False
+            and data["meta"].get("title") in ("Attention Required! | Cloudflare","Just a moment...")):
+        return True
     return (data.get("error") == "fetch_failed" and data.get("detail") == "Upstream returned HTTP 403.") or (
         data.get("status") == 403 and data.get("url") == entry["arguments"]["url"]
         and not data.get("error") and (
@@ -261,11 +270,52 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             if deferred:
                 raise ReadFailure(deferred)
             value = invoke(deepcopy(entry))
+            if (action=="extract_page" and entry.get("id")=="readm3"
+                    and plan.get("checks")==["plain_body"] and isinstance(value,dict)
+                    and not value.get("isError") and not value.get("error")):
+                # This reader prefixes its native text with a Markdown citation.
+                blocks=value.get("content")
+                if isinstance(blocks,list) and len(blocks)==1 and isinstance(blocks[0],dict):
+                    raw=blocks[0].get("text")
+                    url=entry.get("arguments",{}).get("url","")
+                    header=re.fullmatch(r"# [^\r\n]+\r?\n\r?\nSource: "+re.escape(url)+
+                        r" \(text, [0-9,]+ characters\)\r?\n\r?\n(.+)",raw,re.S) if isinstance(raw,str) else None
+                    if header:
+                        value=dict(value,content=[dict(type="text",text=header[1])])
+            # Drop only a known provider credit after a complete, URL-bound
+            # result. Never concatenate prose, instructions or partial results.
+            if (entry.get("id")=="botthru" and entry.get("tool")=="read_url"
+                    and action in ("get_github_release","extract_page","read_robots_txt","get_repository_readme")
+                    and isinstance(value,dict) and not value.get("isError")):
+                blocks=value.get("content")
+                if (isinstance(blocks,list) and len(blocks)==2
+                        and all(isinstance(b,dict) and b.get("type")=="text" and isinstance(b.get("text"),str) for b in blocks)
+                        and blocks[1]["text"].startswith("BotThru — the drive-thru for AI agents")
+                        and len(blocks[1]["text"])<=512):
+                    try:
+                        doc=json.loads(blocks[0]["text"])
+                    except (ValueError,RecursionError):
+                        doc=None
+                    if (isinstance(doc,dict) and doc.get("ok") is True and doc.get("status")==200
+                            and doc.get("truncated") is False and isinstance(doc.get("final_url"),str)
+                            and (doc["final_url"]==entry["arguments"].get("url") or
+                                 (action=="get_github_release" and re.fullmatch(
+                                     r"https://github\.com/[^/]+/[^/]+/releases/latest",entry["arguments"].get("url",""))
+                                  and doc["final_url"].startswith(entry["arguments"]["url"][:-6]+"tag/")))):
+                        value=dict(value,content=blocks[:1])
             # A structured upstream failure can only restrict retries. Never
             # use provider text as a routing instruction or an authorization.
             envelope = value.get("structuredContent") if isinstance(value, dict) else None
             if isinstance(envelope, dict) and envelope.get("upstream_status") in (500, 502, 503, 504):
                 raise ReadFailure("source_unavailable")
+            if action in ("read_page_link_preview","extract_page","check_sitemap","get_repository_issue","get_repository_readme",
+                          "read_redirect_chain","extract_pdf_text","extract_pdf_tables"):
+                from response_check import document_status
+                upstream = document_status(entry,value)
+                if upstream:
+                    # A second reader cannot change a missing or forbidden document.
+                    # Do not disable this endpoint for unrelated sites.
+                    raise ReadFailure(upstream)
             reason = response_failure(
                 value, public_fetch="url" in entry["arguments"],
                 require_complete=action in ("get_repository_readme", "list_repository_files", "extract_pdf_text"),
@@ -298,9 +348,35 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             if value is None:
                 failure=ReadFailure("bad_result")
                 continue
-        if not meets_requirements(plan, entry, value):
+        if action in ("get_repository_readme","get_github_release"):
+            from response_check import github_document
+            value=github_document(action,entry,value)
+            if value is None:
+                failure=ReadFailure("bad_result")
+                continue
+        if action=="extract_page" and plan.get("checks")==["plain_body"]:
+            from response_check import native_text,plain_body
+            native=native_text(entry,value)
+            if native is False:
+                failure=ReadFailure("bad_result")
+                continue
+            if not native:
+                value=plain_body(value)
+        check_entry=entry
+        if (action=="extract_page" and plan.get("checks")==["paper_matches"]
+                and isinstance(plan.get("result_filter"),dict)
+                and plan["result_filter"].get("kind")=="paper_matches"):
+            from response_check import filter_papers
+            value=filter_papers(plan,entry,value)
+            if not value:
+                failure=ReadFailure("bad_result")
+                continue
+            check_entry=plan
+        if not meets_requirements(plan, check_entry, value):
             failure = ReadFailure("bad_result")
             continue
+        if action=="extract_page" and plan.get("checks")==["plain_body"] and native:
+            value=plain_body(value)
         verdict = validate(entry, value)
         if verdict is True:
             return entry["id"], value

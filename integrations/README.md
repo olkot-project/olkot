@@ -6,12 +6,14 @@ A lookup sends a public task to OLKOT. It returns a proposed MCP call. The workf
 
 ## Start with a manual n8n workflow
 
-Download a JSON file below, import it into a blank workflow, review the nodes and select **Execute workflow**. No credentials or scheduled trigger. Keep the sample data for the first run.
+Open **Raw JSON** for a pinned copy. Save it as a JSON file or copy the entire JSON into an empty n8n canvas. For a file, use the [workflow import menu](https://docs.n8n.io/workflows/export-import/). Review the nodes, keep the sample inputs and select **Execute workflow**. Both reviews run manually without credentials.
+
+[Integration index](index.json) lists the destinations, file hashes, expected operations and three framework checks. The sample requests identify themselves as tests. Do not treat them as production traffic.
 
 | Import | What to look for in the last node |
 | --- | --- |
-| [Review a Python dependency](n8n-release-review.json) | Compare your pin to the current PyPI release. Check Python requirements and conditional dependencies. The OLKOT plan offers another way to inspect the exact release. |
-| [Check MCP backup coverage](n8n-backup-review.json) | Try the two-row CSV sample. Inspect the expected action, the primary tool and the backup. Each tool takes its own arguments. |
+| [Review a Python dependency](n8n-release-review.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/1d7177984a5fd06e083c2f92b0b46db637290115/integrations/n8n-release-review.json) | Compare your pin to the current PyPI release. Check Python requirements and conditional dependencies. The OLKOT plan offers another way to inspect the exact release. |
+| [Check MCP backup coverage](n8n-backup-review.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/1d7177984a5fd06e083c2f92b0b46db637290115/integrations/n8n-backup-review.json) | Try the two-row CSV sample. Inspect the expected action, the primary tool and the backup. Each tool takes its own arguments. |
 | [Find a package lookup tool](n8n.json) | Inspect the proposed tool for a public PyPI version lookup. |
 
 The release workflow sends the public package name to PyPI. It sends the returned name and version to OLKOT. The backup workflow sends your task to OLKOT. Use only public sample inputs. If you change the task, change the expected action too.

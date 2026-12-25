@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "platform": "n8n",
+  "tested_with": "2.50.20",
+  "trigger": "manual",
+  "calls_suggested_mcp": false,
+  "requires_olkot_key": false,
+  "workflows": [
+    {
+      "goal": "Compare a pinned Python package with its current PyPI release",
+      "action": "get_package_dependencies",
+      "file": "n8n-release-review.json",
+      "download": "https://raw.githubusercontent.com/olkot-project/olkot/1d7177984a5fd06e083c2f92b0b46db637290115/integrations/n8n-release-review.json",
+      "sha256": "64b1111b5b0ed1aeec4c0a09272f6f3ae7c31682546d8fa2d8147f34be8d9a70",
+      "sends_to": [
+        "olkot.com",
+        "pypi.org"
+      ]
+    },
+    {
+      "goal": "Check for an independent backup before converting CSV to JSON",
+      "action": "parse_csv",
+      "file": "n8n-backup-review.json",
+      "download": "https://raw.githubusercontent.com/olkot-project/olkot/1d7177984a5fd06e083c2f92b0b46db637290115/integrations/n8n-backup-review.json",
+      "sha256": "ff3f9b9ff06cf9c3b7d3358c00120b55a5bf2e48587920f6369e70e49d5a488b",
+      "sends_to": [
+        "olkot.com"
+      ]
+    }
+  ],
+  "adapters": {
+    "openai": {
+      "package": "openai-agents",
+      "check": "python -m integrations.check openai"
+    },
+    "langchain": {
+      "package": "langchain",
+      "check": "python -m integrations.check langchain"
+    },
+    "crewai": {
+      "package": "crewai",
+      "check": "python -m integrations.check crewai"
+    }
+  }
+}

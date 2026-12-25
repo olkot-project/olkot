@@ -40,3 +40,21 @@ class IntegrationExamples(TestCase):
                         self.assertTrue(p["url"].startswith("=https://pypi.org/pypi/"))
             if name == "backup":
                 self.assertEqual(nodes[1]["parameters"]["assignments"]["assignments"][0]["value"], TASK)
+
+    def test_discovery_manifest_matches_downloads(self):
+        import hashlib
+        index = json.loads((HERE / "index.json").read_text())
+        self.assertEqual(index["schema_version"],1)
+        self.assertEqual({r["action"] for r in index["workflows"]},{"parse_csv","get_package_dependencies"})
+        for row in index["workflows"]:
+            self.assertRegex(row["file"],r"^n8n-(backup|release)-review\.json$")
+            blob=(HERE/row["file"]).read_bytes()
+            self.assertEqual(hashlib.sha256(blob).hexdigest(),row["sha256"])
+            self.assertIn(row["action"],blob.decode())
+            self.assertRegex(row["download"],r"^https://raw\.githubusercontent\.com/olkot-project/olkot/[a-f0-9]{40}/integrations/")
+            self.assertTrue(row["download"].endswith("/"+row["file"]))
+            self.assertIn(row["download"],(HERE/"README.md").read_text())
+        self.assertEqual(set(index["adapters"]),{"openai","langchain","crewai"})
+        for name,row in index["adapters"].items():
+            self.assertEqual(row["check"],"python -m integrations.check "+name)
+            self.assertIn(row["check"],(HERE/"README.md").read_text())
