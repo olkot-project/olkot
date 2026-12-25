@@ -6,7 +6,7 @@ Pick one task below. Replace the example inputs with public values. Send the JSO
 
 **Reuse a working route.** Request a fresh plan when the public input changes, a route expires or a provider fails. Respect quotas. Approve the fallback separately and use its own arguments. Different hosts can share a data source.
 
-[Keyless tools](keyless.md) · [Adapters and workflows](../integrations/README.md) · [Task JSON](tasks.json) · [Comparison JSON](alternatives.json) · [Keyless JSON](keyless.json)
+[Task collections](collections.md) · [Collection JSON](collections.json) · [Keyless tools](keyless.md) · [Adapters and workflows](../integrations/README.md) · [Task JSON](tasks.json) · [Comparison JSON](alternatives.json) · [Keyless JSON](keyless.json)
 
 Snapshot dated December 24, 2026. Each example combines a previous public provider read with a fresh plan check. Comparisons use separate samples for the same operation and scope. They do not imply that every alternative was tested on the exact example input.
 

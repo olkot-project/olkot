@@ -37,6 +37,19 @@ class PublicGuides(TestCase):
                 if not url.startswith("https://"):
                     self.assertTrue((doc.parent / url.split("#")[0]).is_file(), (doc, url))
 
+    def test_collections(self):
+        index = data(GUIDES / "collections.json")
+        self.assertEqual(index["task_index"], "tasks.json")
+        tasks = data(GUIDES / index["task_index"])
+        markdown = (GUIDES / "collections.md").read_text()
+        for group in index["collections"].values():
+            self.assertIn(group["goal"], markdown)
+            self.assertTrue(group["tasks"])
+            self.assertEqual(len(group["tasks"]), len(set(group["tasks"])))
+            for slug in group["tasks"]:
+                self.assertIn(f"(tasks/{slug}.md)", markdown)
+                self.assertIn(tasks[slug]["action"], markdown)
+
     def test_comparisons(self):
         pairs = data(GUIDES / "alternatives.json")
         self.assertEqual(len(pairs), 50)

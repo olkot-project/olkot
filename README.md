@@ -6,7 +6,7 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
-**Start with a task** · [50 public examples](guides/README.md) · [Compare backup tools](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)
+**Start with a task** · [Task collections](guides/collections.md) · [50 public examples](guides/README.md) · [Compare backup tools](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)
 
 Use [a GitHub Actions lookup](guides/tasks/github-actions.md), [extract text from a public PDF](guides/tasks/pdf-to-text.md) or [check an npm dependency](guides/tasks/npm-dependencies.md). Each guide includes a request, a result check and when to refresh. Samples are dated. Verify permissions and availability before connecting.
 

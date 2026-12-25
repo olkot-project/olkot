@@ -1,0 +1,53 @@
+{
+  "task_index": "tasks.json",
+  "collections": {
+    "audit-a-release": {
+      "goal": "Check a package before upgrading",
+      "selection": "Identify a candidate version, check the exact release, then inspect the matching dependencies. A latest version cannot establish release history.",
+      "tasks": [
+        "pypi-version",
+        "pypi-release-exists",
+        "npm-release-exists",
+        "npm-dependencies",
+        "npm-scoped-version",
+        "npm-readme"
+      ]
+    },
+    "check-a-repository": {
+      "goal": "Investigate a failing build",
+      "selection": "Match the repository, branch, commit and run before drawing a conclusion. A tag is not a successful build.",
+      "tasks": [
+        "github-readme",
+        "github-branches",
+        "github-commits",
+        "github-actions",
+        "github-tags",
+        "github-issue"
+      ]
+    },
+    "extract-public-documents": {
+      "goal": "Read a public PDF or web document",
+      "selection": "Use a public URL only. Extract text from a digital PDF or read the page body. If the source refuses access, respect its restrictions. Reject navigation, download notices and empty text as evidence.",
+      "tasks": [
+        "pdf-to-text",
+        "arxiv-search",
+        "arxiv-abstract",
+        "webpage-to-markdown",
+        "extract-page-links",
+        "webpage-title"
+      ]
+    },
+    "prepare-workflow-data": {
+      "goal": "Prepare data for an n8n workflow",
+      "selection": "Test with a small public sample. Check header order and data types before validating the workflow structure. Keep credentials and private workflow exports local.",
+      "tasks": [
+        "csv-to-json",
+        "validate-json",
+        "jsonpath",
+        "n8n-node-docs",
+        "n8n-workflow-nodes",
+        "explain-cron"
+      ]
+    }
+  }
+}
