@@ -1,0 +1,170 @@
+{
+  "name": "Check whether an MCP backup depends on the same source with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "384a4abf-9ea6-59ed-ac7a-c7cab8d7d7d6",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Describe one public task",
+      "id": "86e26ddb-07c2-503e-9ec4-b93a6a779817",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "97d16a09-f57e-5e54-8095-a8491a71c3ef",
+              "name": "task",
+              "type": "string",
+              "value": "Convert CSV to JSON `color,units\nblue,7\ngreen,9`."
+            },
+            {
+              "id": "7eac4ae5-1612-5c78-b4ff-5f296507e225",
+              "name": "expected_action",
+              "type": "string",
+              "value": "parse_csv"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Ask OLKOT for a plan",
+      "id": "b7cb8926-b9cb-59f6-b0a9-b55c839c3049",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: $json.task, mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Review backup coverage",
+      "id": "ca35aebf-cb85-5bd6-9bfd-04f06a5ddc0b",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "36a027a6-a428-5f88-abbc-57cfe020d1d2",
+              "name": "status",
+              "type": "string",
+              "value": "={{ !($json.action === $('Describe one public task').item.json.expected_action && $json.id && $json.tool && $json.endpoint) ? 'no_matching_plan' : !($json.action === $('Describe one public task').item.json.expected_action && $json.id && $json.tool && $json.endpoint && $json.fallback && $json.fallback.id && $json.fallback.id !== $json.id && $json.fallback.endpoint && $json.fallback.tool) ? 'no_backup' : $json.fallback.dependency === 'independent' ? 'independent' : $json.fallback.dependency === 'shared_source' ? 'shared_source' : 'unknown' }}"
+            },
+            {
+              "id": "f444af4c-0f41-5b3c-882f-12be64af8312",
+              "name": "action",
+              "type": "string",
+              "value": "={{ $json.action || 'unavailable' }}"
+            },
+            {
+              "id": "1b7e54b9-13a5-5e30-82da-26ec19f62845",
+              "name": "plan",
+              "type": "object",
+              "value": "={{ $json.action === $('Describe one public task').item.json.expected_action && $json.id && $json.tool && $json.endpoint ? $json : {} }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "cc13a24d-131e-5dc0-b620-bf4f2a273972",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Check a fallback before adding it to an agent\nRun with sample CSV or edit the task and expected OLKOT action together. Only send public inputs. One request goes to OLKOT. No provider is called.\n\nReview both tools and their individual arguments. A shared source can fail for both. Unknown means independence is unproven. Even an independent source can share infrastructure. Stop if the action does not match.",
+        "height": 190,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Describe one public task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe one public task": {
+      "main": [
+        [
+          {
+            "node": "Ask OLKOT for a plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OLKOT for a plan": {
+      "main": [
+        [
+          {
+            "node": "Review backup coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

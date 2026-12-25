@@ -1,0 +1,276 @@
+{
+  "name": "Compare a Python package pin with PyPI and find dependency tools with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "d380cfe4-076b-5e94-8e7d-eede0a820e03",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Choose public package",
+      "id": "f6a2129a-d163-517d-bab9-584e38987efb",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9aab2a26-bc47-585b-8ee0-29b9e7c16f83",
+              "name": "package",
+              "type": "string",
+              "value": "openpyxl"
+            },
+            {
+              "id": "67cf360f-6499-5e8c-9bec-8a4c67883259",
+              "name": "pinned",
+              "type": "string",
+              "value": "3.1.2"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Read PyPI metadata",
+      "id": "3f4277e4-a6e6-57b6-adf2-7428bf22d1b3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://pypi.org/pypi/{{ /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test($json.package) ? $json.package : 'invalid.olkot.input' }}/json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Compare versions",
+      "id": "97685db7-5893-5e50-9837-10ec3eb84169",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "224b8a42-c8d5-549e-9b2b-ed29587bb7b1",
+              "name": "package",
+              "type": "string",
+              "value": "={{ $json.info.name }}"
+            },
+            {
+              "id": "e4c81694-f36a-5ce4-b28d-e48cdec7bee8",
+              "name": "latest",
+              "type": "string",
+              "value": "={{ $json.info.version }}"
+            },
+            {
+              "id": "0486ac27-9d6f-5ac5-ac1f-718a104c9926",
+              "name": "pinned",
+              "type": "string",
+              "value": "={{ $('Choose public package').item.json.pinned }}"
+            },
+            {
+              "id": "2e92e868-0473-584e-8f76-39bcddebb36f",
+              "name": "matches",
+              "type": "boolean",
+              "value": "={{ $json.info.version === $('Choose public package').item.json.pinned }}"
+            },
+            {
+              "id": "24ec2bd7-ec04-5818-8477-c06abec179bf",
+              "name": "requires_python",
+              "type": "string",
+              "value": "={{ $json.info.requires_python || 'unspecified' }}"
+            },
+            {
+              "id": "71908f68-73fb-558f-9500-1ccc2e1863cd",
+              "name": "dependencies",
+              "type": "array",
+              "value": "={{ $json.info.requires_dist || [] }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Find dependency tools",
+      "id": "bf69397b-5820-5f34-ab66-299d34c8230d",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: 'List the dependencies of ' + $json.package + '==' + $json.latest + ' on PyPI.', mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Release review",
+      "id": "efe082cb-5683-5fee-b5c0-5ecc7a8629d0",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4526e83-5ab5-50c9-bf89-bb291b08fefb",
+              "name": "release",
+              "type": "object",
+              "value": "={{ $('Compare versions').item.json }}"
+            },
+            {
+              "id": "94f1aa3c-7625-51b4-9eab-906288729b3e",
+              "name": "lookup",
+              "type": "string",
+              "value": "={{ $json.action === 'get_package_dependencies' && $json.id ? 'review_plan' : 'no_matching_plan' }}"
+            },
+            {
+              "id": "c8fa7f79-1aa0-5691-8898-2b52d0a6ff43",
+              "name": "plan",
+              "type": "object",
+              "value": "={{ $json.action === 'get_package_dependencies' && $json.id ? $json : {} }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "2eb26a28-349c-5f96-b666-c65ba8304ce6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Review a dependency before upgrading\nEdit **Choose public package** with a public PyPI name and exact version. Run once. Compare the pin, Python requirement and dependency declarations. Review environment markers and extras before changing anything.\n\nOnly PyPI and OLKOT receive requests. OLKOT receives the public name and latest version. Suggested MCP tools are not executed. No credentials or installation required.",
+        "height": 190,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Choose public package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose public package": {
+      "main": [
+        [
+          {
+            "node": "Read PyPI metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PyPI metadata": {
+      "main": [
+        [
+          {
+            "node": "Compare versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare versions": {
+      "main": [
+        [
+          {
+            "node": "Find dependency tools",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find dependency tools": {
+      "main": [
+        [
+          {
+            "node": "Release review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

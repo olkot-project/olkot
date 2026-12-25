@@ -2,7 +2,33 @@
 
 Use an existing trusted tool first. Ask OLKOT once when a tool is missing or a route has failed. Cache a working choice for the next task. Never schedule periodic lookups just to keep it active.
 
-A lookup sends a public task to OLKOT. It returns a proposed MCP call. These templates stop before provider execution. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
+A lookup sends a public task to OLKOT. It returns a proposed MCP call. The workflows never execute MCP endpoints from a plan. The release review also reads public PyPI metadata. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
+
+## Start with a manual n8n workflow
+
+Download a JSON file below, import it into a blank workflow, review the nodes and select **Execute workflow**. No credentials or scheduled trigger. Keep the sample data for the first run.
+
+| Import | What to look for in the last node |
+| --- | --- |
+| [Review a Python dependency](n8n-release-review.json) | Compare your pin to the current PyPI release. Check Python requirements and conditional dependencies. The OLKOT plan offers another way to inspect the exact release. |
+| [Check MCP backup coverage](n8n-backup-review.json) | Try the two-row CSV sample. Inspect the expected action, the primary tool and the backup. Each tool takes its own arguments. |
+| [Find a package lookup tool](n8n.json) | Inspect the proposed tool for a public PyPI version lookup. |
+
+The release workflow sends the public package name to PyPI. It sends the returned name and version to OLKOT. The backup workflow sends your task to OLKOT. Use only public sample inputs. If you change the task, change the expected action too.
+
+An `independent` route can handle the sample without the same known upstream data source. Infrastructure may still overlap. A `shared_source` route can help with an adapter failure but can fail during a source outage. Treat `unknown` as unproven and stop on `no_matching_plan`. On `no_backup`, only the primary is available.
+
+## Test an agent integration
+
+From the repository root in a virtual environment, install only the framework you need. These checks use its real tool wrapper, one tagged OLKOT REST lookup and no model. They return a concise routing summary. A provider is never contacted by the check.
+
+| Framework | Install if needed | Run |
+| --- | --- | --- |
+| OpenAI Agents SDK | `python -m pip install openai-agents` | `python -m integrations.check openai` |
+| LangChain | `python -m pip install langchain` | `python -m integrations.check langchain` |
+| CrewAI | `python -m pip install crewai` | `python -m integrations.check crewai` |
+
+On 25 December 2026, all three returned `parse_csv` for the same sample in n8n's backup workflow. OneDev Tools and DevPack converted the two rows identically in separate provider checks. The Python package sample also showed why fallback matters. The first dependency tool failed and the alternate returned the direct dependency listed by PyPI. Results can change.
 
 ## Python tools
 
@@ -24,7 +50,7 @@ from integrations.tools import find_public_tool
 print(find_public_tool("What is the newest version of openpyxl on PyPI for our spreadsheet worker?"))
 ```
 
-All three wrappers were invoked locally with a saved OLKOT plan, using openai-agents 0.30.0, LangChain 1.7.1 and CrewAI 1.15.54. The wrappers use REST and disable execution feedback. Only register them where the host can enforce public inputs. Common credential patterns are rejected. That check cannot identify all private data.
+The live checks used openai-agents 0.30.0, LangChain 1.7.1 and CrewAI 1.15.54. The wrappers use REST and disable execution feedback. Only register them where the host can enforce public inputs. Common credential patterns are rejected. That check cannot identify all private data.
 
 ## Manual workflow templates
 
