@@ -1,0 +1,1 @@
+"""Optional public discovery adapters."""

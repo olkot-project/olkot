@@ -1,0 +1,50 @@
+{
+  "name": "OLKOT public PyPI lookup",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://olkot.com/api/v1/search",
+        "method": "post",
+        "headers": [
+          {
+            "name": "User-Agent",
+            "value": "OLKOT test workflow"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"q\": \"What is the newest version of openpyxl on PyPI for our spreadsheet worker?\", \"mode\": \"call\"}",
+        "parseResponse": true,
+        "followRedirect": false,
+        "followAllRedirects": false,
+        "timeout": "15",
+        "rejectUnauthorized": true,
+        "shareCookies": false,
+        "serializeUrl": false,
+        "gzip": true,
+        "useMtls": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "instant": false,
+    "scenario": {
+      "roundtrips": 1
+    }
+  }
+}

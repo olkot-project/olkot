@@ -1,0 +1,47 @@
+name: Check a public MCP plan
+'on':
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Public sample
+        required: true
+        type: choice
+        options:
+          - pypi
+          - github
+          - maven
+permissions: {}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the action without calling a provider
+        env:
+          SAMPLE: ${{ inputs.task }}
+        shell: python
+        run: |
+          import http.client
+          import json
+          import os
+
+          choices = {
+              "pypi": ("What is the newest version of openpyxl on PyPI for our spreadsheet worker?", "get_pypi_version"),
+              "github": ("Get me the README for github.com/simonw/sqlite-utils to learn how to use the CLI.", "get_repository_readme"),
+              "maven": ("Get the latest version of com.google.code.gson:gson on Maven Central for a dependency update.", "get_maven_versions"),
+          }
+          query, action = choices[os.environ["SAMPLE"]]
+          conn = http.client.HTTPSConnection("olkot.com", timeout=15)
+          try:
+              conn.request("POST", "/api/v1/search", json.dumps({"q": query, "mode": "call"}),
+                           {"Content-Type": "application/json", "User-Agent": "OLKOT test GitHub Actions"})
+              response = conn.getresponse()
+              if response.status != 200:
+                  raise SystemExit("Discovery failed")
+              plan = json.loads(response.read(65536))
+          finally:
+              conn.close()
+          if not (plan.get("id") and plan.get("action") == action and plan.get("tool")
+                  and isinstance(plan.get("arguments"), dict)):
+              raise SystemExit("No matching plan available")
+          print("Plan found for", action, "with backup" if plan.get("fallback") else "without backup")

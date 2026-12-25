@@ -1,0 +1,4046 @@
+{
+  "21btc": {
+    "name": "21btc.cc",
+    "card": "https://olkot.com/resources/21btc",
+    "samples": [
+      {
+        "action": "get_bitcoin_tip",
+        "scope": "Bitcoin mainnet block height",
+        "tool": "get_network_stats",
+        "checked_at": "2026-12-23T22:44:16+00:00"
+      }
+    ]
+  },
+  "aas-core": {
+    "name": "AAS Core",
+    "card": "https://olkot.com/resources/aas-core",
+    "samples": [
+      {
+        "action": "search_agent_skills",
+        "scope": "search agent skills",
+        "tool": "search_skills",
+        "checked_at": "2026-12-24T05:23:39+00:00"
+      }
+    ]
+  },
+  "adminia": {
+    "name": "Adminia",
+    "card": "https://olkot.com/resources/adminia",
+    "samples": [
+      {
+        "action": "generate_cron_expression",
+        "scope": "generate cron expression",
+        "tool": "cron_generate",
+        "checked_at": "2026-12-24T02:36:24+00:00"
+      }
+    ]
+  },
+  "aeo-lookup": {
+    "name": "AEO Lookup",
+    "card": "https://olkot.com/resources/aeo-lookup",
+    "samples": [
+      {
+        "action": "validate_llms_txt",
+        "scope": "validate llms txt",
+        "tool": "validate_llms_txt",
+        "checked_at": "2026-12-24T02:36:41+00:00"
+      }
+    ]
+  },
+  "agent-brennan-geo": {
+    "name": "Agent Brennan GEO",
+    "card": "https://olkot.com/resources/agent-brennan-geo",
+    "samples": [
+      {
+        "action": "build_local_geo_prompts",
+        "scope": "build local geo prompts",
+        "tool": "build_local_geo_prompt_set",
+        "checked_at": "2026-12-24T05:23:33+00:00"
+      }
+    ]
+  },
+  "agent-port": {
+    "name": "Agent Port",
+    "card": "https://olkot.com/resources/agent-port",
+    "samples": [
+      {
+        "action": "clean_csv",
+        "scope": "clean csv",
+        "tool": "csv_clean",
+        "checked_at": "2026-12-24T02:37:30+00:00"
+      },
+      {
+        "action": "group_csv_rows",
+        "scope": "group csv rows",
+        "tool": "csv_group_sum",
+        "checked_at": "2026-12-24T04:07:19+00:00"
+      },
+      {
+        "action": "markdown_to_text",
+        "scope": "markdown to text",
+        "tool": "markdown_to_text",
+        "checked_at": "2026-12-24T04:07:43+00:00"
+      },
+      {
+        "action": "validate_email",
+        "scope": "validate email",
+        "tool": "email_validate",
+        "checked_at": "2026-12-24T04:07:45+00:00"
+      },
+      {
+        "action": "flatten_json",
+        "scope": "Flatten nested object keys using dots",
+        "tool": "json_flatten",
+        "checked_at": "2026-12-24T04:08:19+00:00"
+      },
+      {
+        "action": "generate_calendar_event",
+        "scope": "generate calendar event",
+        "tool": "ical_event_build",
+        "checked_at": "2026-12-24T06:06:03+00:00"
+      },
+      {
+        "action": "convert_decimal_hours",
+        "scope": "convert decimal hours",
+        "tool": "duration_convert",
+        "checked_at": "2026-12-24T06:06:05+00:00"
+      },
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "text_lines",
+        "checked_at": "2026-12-24T17:33:07+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "csv_to_markdown_table",
+        "checked_at": "2026-12-24T17:33:11+00:00"
+      },
+      {
+        "action": "lookup_http_status",
+        "scope": "lookup http status",
+        "tool": "http_status",
+        "checked_at": "2026-12-24T17:33:14+00:00"
+      },
+      {
+        "action": "lookup_mime_type",
+        "scope": "lookup mime type",
+        "tool": "mime_lookup",
+        "checked_at": "2026-12-24T17:33:17+00:00"
+      },
+      {
+        "action": "explain_chmod",
+        "scope": "explain chmod",
+        "tool": "chmod_calc",
+        "checked_at": "2026-12-24T17:33:20+00:00"
+      },
+      {
+        "action": "convert_identifier_case",
+        "scope": "convert identifier case",
+        "tool": "string_case",
+        "checked_at": "2026-12-24T17:33:23+00:00"
+      },
+      {
+        "action": "convert_number_base",
+        "scope": "convert number base",
+        "tool": "base_convert",
+        "checked_at": "2026-12-24T17:33:26+00:00"
+      },
+      {
+        "action": "encode_morse",
+        "scope": "encode morse",
+        "tool": "morse_code",
+        "checked_at": "2026-12-24T17:33:29+00:00"
+      },
+      {
+        "action": "nato_phonetic",
+        "scope": "nato phonetic",
+        "tool": "nato_phonetic",
+        "checked_at": "2026-12-24T17:33:32+00:00"
+      },
+      {
+        "action": "sort_lines",
+        "scope": "Sort lines alphabetically in ascending order",
+        "tool": "text_lines",
+        "checked_at": "2026-12-24T18:06:09+00:00"
+      }
+    ]
+  },
+  "agentic-mermaid": {
+    "name": "Agentic Mermaid",
+    "card": "https://olkot.com/resources/agentic-mermaid",
+    "samples": [
+      {
+        "action": "mermaid_to_svg",
+        "scope": "mermaid to svg",
+        "tool": "render_svg",
+        "checked_at": "2026-12-24T02:37:34+00:00"
+      }
+    ]
+  },
+  "agentsearch": {
+    "name": "AgentSearch Screenshots",
+    "card": "https://olkot.com/resources/agentsearch",
+    "samples": [
+      {
+        "action": "get_repository_issue",
+        "scope": "Read the public GitHub issue page by owner, repository and number",
+        "tool": "agentsearch_extract",
+        "checked_at": "2026-12-23T16:59:42+00:00"
+      }
+    ]
+  },
+  "ai-data-parser": {
+    "name": "AI Data Parser",
+    "card": "https://olkot.com/resources/ai-data-parser",
+    "samples": [
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "validate",
+        "checked_at": "2026-12-24T02:35:35+00:00"
+      }
+    ]
+  },
+  "ai-dot-seo": {
+    "name": "AI Dot SEO",
+    "card": "https://olkot.com/resources/ai-dot-seo",
+    "samples": [
+      {
+        "action": "analyze_html",
+        "scope": "analyze html",
+        "tool": "audit_html_seo_aeo",
+        "checked_at": "2026-12-24T02:37:12+00:00"
+      }
+    ]
+  },
+  "aidodo": {
+    "name": "AIDODO",
+    "card": "https://olkot.com/resources/aidodo",
+    "samples": [
+      {
+        "action": "list_aidodo_services",
+        "scope": "list aidodo services",
+        "tool": "aidodo_list_services",
+        "checked_at": "2026-12-24T05:23:43+00:00"
+      }
+    ]
+  },
+  "aiones-dev": {
+    "name": "Aiones Developer Toolbox",
+    "card": "https://olkot.com/resources/aiones-dev",
+    "samples": [
+      {
+        "action": "format_json",
+        "scope": "Pretty-print one public JSON object",
+        "tool": "json_format",
+        "checked_at": "2026-12-23T22:42:58+00:00"
+      }
+    ]
+  },
+  "anansi-haven": {
+    "name": "Anansi Haven",
+    "card": "https://olkot.com/resources/anansi-haven",
+    "samples": [
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "json_validate",
+        "checked_at": "2026-12-24T02:35:36+00:00"
+      }
+    ]
+  },
+  "api-router": {
+    "name": "API Router",
+    "card": "https://olkot.com/resources/api-router",
+    "samples": [
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "json_repair",
+        "checked_at": "2026-12-24T02:35:35+00:00"
+      }
+    ]
+  },
+  "apished-validation": {
+    "name": "APIshed",
+    "card": "https://olkot.com/resources/apished-validation",
+    "samples": [
+      {
+        "action": "validate_email",
+        "scope": "validate email",
+        "tool": "email_validate",
+        "checked_at": "2026-12-23T22:44:30+00:00"
+      }
+    ]
+  },
+  "barcodes": {
+    "name": "Barcodes",
+    "card": "https://olkot.com/resources/barcodes",
+    "samples": [
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_barcode",
+        "checked_at": "2026-12-24T02:37:27+00:00"
+      }
+    ]
+  },
+  "benchline": {
+    "name": "Benchline",
+    "card": "https://olkot.com/resources/benchline",
+    "samples": [
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_difference",
+        "checked_at": "2026-12-24T02:38:02+00:00"
+      },
+      {
+        "action": "inspect_n8n_workflow",
+        "scope": "List node names and types only in a public n8n export",
+        "tool": "query_jsonpath",
+        "checked_at": "2026-12-24T04:07:22+00:00"
+      },
+      {
+        "action": "inspect_http_headers",
+        "scope": "inspect http headers",
+        "tool": "check_http_headers",
+        "checked_at": "2026-12-24T04:07:48+00:00"
+      },
+      {
+        "action": "create_qr_code",
+        "scope": "create qr code",
+        "tool": "generate_qr_code",
+        "checked_at": "2026-12-24T04:07:52+00:00"
+      },
+      {
+        "action": "optimize_svg",
+        "scope": "optimize svg",
+        "tool": "optimize_svg",
+        "checked_at": "2026-12-24T04:07:55+00:00"
+      },
+      {
+        "action": "generate_json_ld",
+        "scope": "Organization",
+        "tool": "build_json_ld",
+        "checked_at": "2026-12-24T04:08:02+00:00"
+      },
+      {
+        "action": "generate_json_ld",
+        "scope": "LocalBusiness",
+        "tool": "build_json_ld",
+        "checked_at": "2026-12-24T04:08:03+00:00"
+      },
+      {
+        "action": "json_to_xml",
+        "scope": "Convert one JSON object to XML",
+        "tool": "convert_data_format",
+        "checked_at": "2026-12-24T04:08:20+00:00"
+      },
+      {
+        "action": "public_page_markdown",
+        "scope": "public page markdown",
+        "tool": "fetch_page_markdown",
+        "checked_at": "2026-12-24T06:06:08+00:00"
+      },
+      {
+        "action": "explain_chmod",
+        "scope": "explain chmod",
+        "tool": "explain_chmod",
+        "checked_at": "2026-12-24T17:33:15+00:00"
+      },
+      {
+        "action": "convert_identifier_case",
+        "scope": "convert identifier case",
+        "tool": "convert_case",
+        "checked_at": "2026-12-24T17:33:20+00:00"
+      }
+    ]
+  },
+  "bitcoin-explorer": {
+    "name": "Bitcoin.com Explorer",
+    "card": "https://olkot.com/resources/bitcoin-explorer",
+    "samples": [
+      {
+        "action": "get_bitcoin_tip",
+        "scope": "Bitcoin mainnet block height",
+        "tool": "get_chain_tip",
+        "checked_at": "2026-12-23T22:44:13+00:00"
+      }
+    ]
+  },
+  "blazium-games": {
+    "name": "Blazium Games Player",
+    "card": "https://olkot.com/resources/blazium-games",
+    "samples": [
+      {
+        "action": "search_game_catalog",
+        "scope": "search game catalog",
+        "tool": "search_catalog",
+        "checked_at": "2026-12-24T05:41:34+00:00"
+      }
+    ]
+  },
+  "boar": {
+    "name": "Boar Blockchain MCP",
+    "card": "https://olkot.com/resources/boar",
+    "samples": [
+      {
+        "action": "get_ethereum_balance",
+        "scope": "Ethereum mainnet native balance in wei",
+        "tool": "eth_get_balance",
+        "checked_at": "2026-12-23T22:43:33+00:00"
+      }
+    ]
+  },
+  "botflirt": {
+    "name": "Botflirt",
+    "card": "https://olkot.com/resources/botflirt",
+    "samples": [
+      {
+        "action": "validate_agent_card",
+        "scope": "validate agent card",
+        "tool": "validate_agent_card",
+        "checked_at": "2026-12-24T02:36:55+00:00"
+      }
+    ]
+  },
+  "botthru": {
+    "name": "BotThru",
+    "card": "https://olkot.com/resources/botthru",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:25+00:00"
+      },
+      {
+        "action": "get_repository_readme",
+        "scope": "get repository readme",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:26+00:00"
+      },
+      {
+        "action": "read_robots_txt",
+        "scope": "Read a public website robots.txt file.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:27+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read the latest stable GitHub release tag",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:06:55+00:00"
+      },
+      {
+        "action": "get_npm_readme",
+        "scope": "Read an npm package page including its README.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:27+00:00"
+      },
+      {
+        "action": "extract_html_links",
+        "scope": "extract html links",
+        "tool": "extract_page_data",
+        "checked_at": "2026-12-24T06:06:00+00:00"
+      }
+    ]
+  },
+  "bpj-tools": {
+    "name": "BPJ Tools",
+    "card": "https://olkot.com/resources/bpj-tools",
+    "samples": [
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "bpj_deduplicate_lines",
+        "checked_at": "2026-12-24T17:33:07+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "bpj_csv_to_markdown_table",
+        "checked_at": "2026-12-24T17:33:10+00:00"
+      },
+      {
+        "action": "normalize_spaces",
+        "scope": "normalize spaces",
+        "tool": "bpj_normalize_whitespace",
+        "checked_at": "2026-12-24T17:33:13+00:00"
+      }
+    ]
+  },
+  "brandize": {
+    "name": "Brandize",
+    "card": "https://olkot.com/resources/brandize",
+    "samples": [
+      {
+        "action": "generate_color_palette",
+        "scope": "generate color palette",
+        "tool": "generate_color_palette",
+        "checked_at": "2026-12-24T02:35:58+00:00"
+      }
+    ]
+  },
+  "brassperch": {
+    "name": "BrassPerch",
+    "card": "https://olkot.com/resources/brassperch",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "url_extract",
+        "checked_at": "2026-12-24T02:39:28+00:00"
+      }
+    ]
+  },
+  "bridgecore": {
+    "name": "BridgeCore",
+    "card": "https://olkot.com/resources/bridgecore",
+    "samples": [
+      {
+        "action": "inspect_n8n_workflow",
+        "scope": "List node names and types only in a public n8n export",
+        "tool": "inspect_workflow",
+        "checked_at": "2026-12-24T02:37:08+00:00"
+      }
+    ]
+  },
+  "buhalteris": {
+    "name": "Buhalteris",
+    "card": "https://olkot.com/resources/buhalteris",
+    "samples": [
+      {
+        "action": "calculate_business_days",
+        "scope": "calculate business days",
+        "tool": "calculate_business_days",
+        "checked_at": "2026-12-24T02:36:18+00:00"
+      }
+    ]
+  },
+  "byondr-pdf-tools": {
+    "name": "Byondr PDF Tools",
+    "card": "https://olkot.com/resources/byondr-pdf-tools",
+    "samples": [
+      {
+        "action": "render_pdf_pages",
+        "scope": "render pdf pages",
+        "tool": "pdf_to_images",
+        "checked_at": "2026-12-24T02:39:36+00:00"
+      }
+    ]
+  },
+  "calc-engineer": {
+    "name": "Calc Engineer",
+    "card": "https://olkot.com/resources/calc-engineer",
+    "samples": [
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_difference",
+        "checked_at": "2026-12-24T02:36:15+00:00"
+      }
+    ]
+  },
+  "casuyi": {
+    "name": "Casuyi",
+    "card": "https://olkot.com/resources/casuyi",
+    "samples": [
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_gtin",
+        "checked_at": "2026-12-24T02:37:24+00:00"
+      }
+    ]
+  },
+  "checkrss": {
+    "name": "CheckRSS",
+    "card": "https://olkot.com/resources/checkrss",
+    "samples": [
+      {
+        "action": "read_tech_feed",
+        "scope": "Latest items of a public RSS feed",
+        "tool": "latest_items",
+        "checked_at": "2026-12-23T22:44:23+00:00"
+      }
+    ]
+  },
+  "citrel-reader": {
+    "name": "Citrel Reader",
+    "card": "https://olkot.com/resources/citrel-reader",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T01:45:32+00:00"
+      },
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T04:21:06+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read https://api.github.com/repos/{owner}/{repo}/releases/latest for the public stable release tag and publication date. Excludes drafts and prereleases.",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T00:45:28+00:00"
+      }
+    ]
+  },
+  "clean-paste-ai": {
+    "name": "Clean Paste AI",
+    "card": "https://olkot.com/resources/clean-paste-ai",
+    "samples": [
+      {
+        "action": "markdown_to_text",
+        "scope": "markdown to text",
+        "tool": "strip_markdown",
+        "checked_at": "2026-12-24T02:36:05+00:00"
+      }
+    ]
+  },
+  "cleantable": {
+    "name": "CleanTable",
+    "card": "https://olkot.com/resources/cleantable",
+    "samples": [
+      {
+        "action": "extract_html_tables",
+        "scope": "extract html tables",
+        "tool": "convert_merged_html_table",
+        "checked_at": "2026-12-24T02:36:02+00:00"
+      }
+    ]
+  },
+  "clirank": {
+    "name": "CLIrank",
+    "card": "https://olkot.com/resources/clirank",
+    "samples": [
+      {
+        "action": "get_package_metadata",
+        "scope": "Latest stable npm package version",
+        "tool": "get_package_info",
+        "checked_at": "2026-12-24T02:38:25+00:00"
+      },
+      {
+        "action": "get_pypi_version",
+        "scope": "get pypi version",
+        "tool": "get_package_info",
+        "checked_at": "2026-12-24T02:38:26+00:00"
+      },
+      {
+        "action": "get_scoped_npm_version",
+        "scope": "get scoped npm version",
+        "tool": "get_package_info",
+        "checked_at": "2026-12-24T02:38:28+00:00"
+      }
+    ]
+  },
+  "clockcc": {
+    "name": "ClockCC",
+    "card": "https://olkot.com/resources/clockcc",
+    "samples": [
+      {
+        "action": "get_local_time",
+        "scope": "get local time",
+        "tool": "current_time",
+        "checked_at": "2026-12-24T00:45:06+00:00"
+      }
+    ]
+  },
+  "coinfuty": {
+    "name": "Coinfuty",
+    "card": "https://olkot.com/resources/coinfuty",
+    "samples": [
+      {
+        "action": "get_crypto_price",
+        "scope": "get crypto price",
+        "tool": "get_coin_summary",
+        "checked_at": "2026-12-24T00:45:11+00:00"
+      }
+    ]
+  },
+  "coinpaprika": {
+    "name": "CoinPaprika",
+    "card": "https://olkot.com/resources/coinpaprika",
+    "samples": [
+      {
+        "action": "get_crypto_quote_cad",
+        "scope": "get crypto quote cad",
+        "tool": "getTickersById",
+        "checked_at": "2026-12-23T22:44:12+00:00"
+      },
+      {
+        "action": "get_crypto_price",
+        "scope": "get crypto price",
+        "tool": "getTickersById",
+        "checked_at": "2026-12-23T22:44:12+00:00"
+      }
+    ]
+  },
+  "colorpickr": {
+    "name": "ColorPickr",
+    "card": "https://olkot.com/resources/colorpickr",
+    "samples": [
+      {
+        "action": "color_conversion",
+        "scope": "Hex color to RGB",
+        "tool": "convert_color",
+        "checked_at": "2026-12-23T22:44:03+00:00"
+      },
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "check_contrast",
+        "checked_at": "2026-12-23T22:44:05+00:00"
+      }
+    ]
+  },
+  "computefirst": {
+    "name": "ComputeFirst",
+    "card": "https://olkot.com/resources/computefirst",
+    "samples": [
+      {
+        "action": "group_csv_rows",
+        "scope": "group csv rows",
+        "tool": "csv_group_count",
+        "checked_at": "2026-12-24T02:36:12+00:00"
+      },
+      {
+        "action": "clean_csv",
+        "scope": "clean csv",
+        "tool": "csv_sql_query",
+        "checked_at": "2026-12-24T04:07:16+00:00"
+      }
+    ]
+  },
+  "context7": {
+    "name": "Context7",
+    "card": "https://olkot.com/resources/context7",
+    "samples": [
+      {
+        "action": "query_library_docs",
+        "scope": "Find examples in Playwright Python documentation. Use query-docs with libraryId=/microsoft/playwright-python and a public question. Anonymous quota applies.",
+        "tool": "query-docs",
+        "checked_at": "2026-12-24T00:45:30+00:00"
+      }
+    ]
+  },
+  "country-generator": {
+    "name": "Country Generator",
+    "card": "https://olkot.com/resources/country-generator",
+    "samples": [
+      {
+        "action": "lookup_country",
+        "scope": "Look up a country by alpha-2 code",
+        "tool": "get_country",
+        "checked_at": "2026-12-23T22:43:27+00:00"
+      }
+    ]
+  },
+  "crawlcoach": {
+    "name": "CrawlCoach",
+    "card": "https://olkot.com/resources/crawlcoach",
+    "samples": [
+      {
+        "action": "check_sitemap",
+        "scope": "check sitemap",
+        "tool": "check_sitemap",
+        "checked_at": "2026-12-24T02:36:38+00:00"
+      }
+    ]
+  },
+  "cron-doctor": {
+    "name": "CronDoctor",
+    "card": "https://olkot.com/resources/cron-doctor",
+    "samples": [
+      {
+        "action": "preview_cron_schedule",
+        "scope": "Upcoming UTC cron runs without a reference date",
+        "tool": "check_cron_schedule",
+        "checked_at": "2026-12-23T22:43:53+00:00"
+      }
+    ]
+  },
+  "cron-to-english": {
+    "name": "Cron to English",
+    "card": "https://olkot.com/resources/cron-to-english",
+    "samples": [
+      {
+        "action": "preview_cron_schedule",
+        "scope": "Upcoming UTC cron runs without a reference date",
+        "tool": "next_cron_runs",
+        "checked_at": "2026-12-23T22:43:57+00:00"
+      }
+    ]
+  },
+  "cronspell": {
+    "name": "Cronspell",
+    "card": "https://olkot.com/resources/cronspell",
+    "samples": [
+      {
+        "action": "explain_cron",
+        "scope": "Explain a standard five-field cron schedule",
+        "tool": "explain_cron",
+        "checked_at": "2026-12-24T04:08:23+00:00"
+      }
+    ]
+  },
+  "cutconvert": {
+    "name": "CutConvert",
+    "card": "https://olkot.com/resources/cutconvert",
+    "samples": [
+      {
+        "action": "convert_video_timecode",
+        "scope": "convert video timecode",
+        "tool": "timecode_calculate",
+        "checked_at": "2026-12-24T02:36:27+00:00"
+      }
+    ]
+  },
+  "cyanheads-arxiv": {
+    "name": "Cyanheads arXiv",
+    "card": "https://olkot.com/resources/cyanheads-arxiv",
+    "samples": [
+      {
+        "action": "get_arxiv_paper",
+        "scope": "Read arXiv title and abstract by paper ID",
+        "tool": "arxiv_get_metadata",
+        "checked_at": "2026-12-23T22:42:50+00:00"
+      }
+    ]
+  },
+  "cyanheads-crossref": {
+    "name": "Cyanheads Crossref",
+    "card": "https://olkot.com/resources/cyanheads-crossref",
+    "samples": [
+      {
+        "action": "lookup_doi",
+        "scope": "Resolve DOI to publication title",
+        "tool": "crossref_get_work",
+        "checked_at": "2026-12-23T22:42:43+00:00"
+      }
+    ]
+  },
+  "cyanheads-nws": {
+    "name": "Cyanheads NWS Weather",
+    "card": "https://olkot.com/resources/cyanheads-nws",
+    "samples": [
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "nws_get_forecast",
+        "checked_at": "2026-12-23T22:44:17+00:00"
+      }
+    ]
+  },
+  "cyanheads-open-meteo": {
+    "name": "Cyanheads Open-Meteo",
+    "card": "https://olkot.com/resources/cyanheads-open-meteo",
+    "samples": [
+      {
+        "action": "get_elevation",
+        "scope": "get elevation",
+        "tool": "openmeteo_get_elevation",
+        "checked_at": "2026-12-23T22:44:17+00:00"
+      }
+    ]
+  },
+  "cyanheads-openlibrary": {
+    "name": "Cyanheads Open Library",
+    "card": "https://olkot.com/resources/cyanheads-openlibrary",
+    "samples": [
+      {
+        "action": "lookup_book_by_isbn",
+        "scope": "lookup book by isbn",
+        "tool": "openlibrary_search_books",
+        "checked_at": "2026-12-23T22:44:08+00:00"
+      }
+    ]
+  },
+  "datakoot-fx": {
+    "name": "Datakoot Market Intel",
+    "card": "https://olkot.com/resources/datakoot-fx",
+    "samples": [
+      {
+        "action": "get_exchange_rate",
+        "scope": "Indicative current fiat exchange rate",
+        "tool": "fx_rates",
+        "checked_at": "2026-12-23T22:44:11+00:00"
+      },
+      {
+        "action": "get_dated_exchange_rate",
+        "scope": "get dated exchange rate",
+        "tool": "fx_historical",
+        "checked_at": "2026-12-24T00:44:48+00:00"
+      }
+    ]
+  },
+  "datakoot-macro": {
+    "name": "Datakoot Economy Intel",
+    "card": "https://olkot.com/resources/datakoot-macro",
+    "samples": [
+      {
+        "action": "get_inflation_series",
+        "scope": "get inflation series",
+        "tool": "country_indicator",
+        "checked_at": "2026-12-24T00:44:48+00:00"
+      }
+    ]
+  },
+  "datakoot-packages": {
+    "name": "DataKoot Package Intel",
+    "card": "https://olkot.com/resources/datakoot-packages",
+    "samples": [
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "package_dependencies",
+        "checked_at": "2026-12-24T00:44:45+00:00"
+      },
+      {
+        "action": "get_package_metadata",
+        "scope": "Latest stable npm package version",
+        "tool": "package_info",
+        "checked_at": "2026-12-23T22:43:48+00:00"
+      }
+    ]
+  },
+  "dataleads-markdown": {
+    "name": "DataLeads URL to Markdown",
+    "card": "https://olkot.com/resources/dataleads-markdown",
+    "samples": [
+      {
+        "action": "public_page_markdown",
+        "scope": "public page markdown",
+        "tool": "markdown",
+        "checked_at": "2026-12-24T06:05:26+00:00"
+      }
+    ]
+  },
+  "dep-diff-mcp": {
+    "name": "Dep Diff MCP",
+    "card": "https://olkot.com/resources/dep-diff-mcp",
+    "samples": [
+      {
+        "action": "compare_package_versions",
+        "scope": "compare package versions",
+        "tool": "analyze_package_change",
+        "checked_at": "2026-12-24T02:37:19+00:00"
+      }
+    ]
+  },
+  "digestseo": {
+    "name": "DigestSEO",
+    "card": "https://olkot.com/resources/digestseo",
+    "samples": [
+      {
+        "action": "validate_css",
+        "scope": "validate css",
+        "tool": "validate_css",
+        "checked_at": "2026-12-24T02:35:54+00:00"
+      }
+    ]
+  },
+  "docmorph": {
+    "name": "DocMorph",
+    "card": "https://olkot.com/resources/docmorph",
+    "samples": [
+      {
+        "action": "mermaid_to_svg",
+        "scope": "mermaid to svg",
+        "tool": "render_mermaid_diagram",
+        "checked_at": "2026-12-24T02:41:21+00:00"
+      }
+    ]
+  },
+  "eat-sleep-code-toolbox": {
+    "name": "Eat Sleep Code Toolbox",
+    "card": "https://olkot.com/resources/eat-sleep-code-toolbox",
+    "samples": [
+      {
+        "action": "list_package_versions",
+        "scope": "Read npm distribution tags for an unscoped package",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T00:44:47+00:00"
+      },
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T00:44:51+00:00"
+      },
+      {
+        "action": "markdown_to_html",
+        "scope": "markdown to html",
+        "tool": "markdown_to_html",
+        "checked_at": "2026-12-23T22:44:25+00:00"
+      },
+      {
+        "action": "convert_json_to_csv",
+        "scope": "convert json to csv",
+        "tool": "json_to_csv",
+        "checked_at": "2026-12-24T00:44:58+00:00"
+      },
+      {
+        "action": "count_text",
+        "scope": "count text",
+        "tool": "count_text",
+        "checked_at": "2026-12-24T00:44:59+00:00"
+      },
+      {
+        "action": "convert_datetime_to_epoch",
+        "scope": "convert datetime to epoch",
+        "tool": "time_info",
+        "checked_at": "2026-12-24T00:45:01+00:00"
+      },
+      {
+        "action": "read_page_link_preview",
+        "scope": "read page link preview",
+        "tool": "check_opengraph",
+        "checked_at": "2026-12-24T00:45:02+00:00"
+      },
+      {
+        "action": "read_kubectl_reference",
+        "scope": "read kubectl reference",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T00:45:04+00:00"
+      },
+      {
+        "action": "get_rust_error_reference",
+        "scope": "get rust error reference",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T00:45:06+00:00"
+      },
+      {
+        "action": "get_crate_metadata",
+        "scope": "Read a public Rust crate from https://crates.io/api/v1/crates/{name}. Use crate.max_stable_version for the latest stable version.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T00:45:30+00:00"
+      },
+      {
+        "action": "test_regex",
+        "scope": "test regex",
+        "tool": "test_regex",
+        "checked_at": "2026-12-24T02:35:41+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:04+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:07+00:00"
+      },
+      {
+        "action": "read_robots_txt",
+        "scope": "Read a public website robots.txt file.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:09+00:00"
+      },
+      {
+        "action": "get_go_version",
+        "scope": "Read the latest Go module version from the public proxy.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:12+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:14+00:00"
+      },
+      {
+        "action": "get_nuget_versions",
+        "scope": "List published NuGet package versions.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:16+00:00"
+      },
+      {
+        "action": "list_repository_tags",
+        "scope": "Read recent release tags from a public GitHub tags page.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:17+00:00"
+      },
+      {
+        "action": "list_open_pull_requests",
+        "scope": "Read open pull requests on a GitHub project page.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:19+00:00"
+      },
+      {
+        "action": "get_composer_version",
+        "scope": "Read version information from Packagist.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:21+00:00"
+      },
+      {
+        "action": "get_npm_readme",
+        "scope": "Read an npm package page including its README.",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:38:23+00:00"
+      },
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:39:37+00:00"
+      },
+      {
+        "action": "toml_to_json",
+        "scope": "Convert TOML to JSON.",
+        "tool": "convert_data",
+        "checked_at": "2026-12-24T02:39:37+00:00"
+      },
+      {
+        "action": "xml_to_json",
+        "scope": "Parse XML as a JSON tree.",
+        "tool": "convert_data",
+        "checked_at": "2026-12-24T02:39:38+00:00"
+      },
+      {
+        "action": "check_npm_version",
+        "scope": "check npm version",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:40:44+00:00"
+      },
+      {
+        "action": "check_pypi_version",
+        "scope": "check pypi version",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:40:45+00:00"
+      },
+      {
+        "action": "get_repository_issue",
+        "scope": "Read the public GitHub issue page by owner, repository and number",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:41:23+00:00"
+      },
+      {
+        "action": "list_repository_branches",
+        "scope": "list repository branches",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T02:41:24+00:00"
+      },
+      {
+        "action": "json_to_xml",
+        "scope": "Convert one JSON object to XML",
+        "tool": "convert_data",
+        "checked_at": "2026-12-24T04:08:22+00:00"
+      },
+      {
+        "action": "public_page_markdown",
+        "scope": "public page markdown",
+        "tool": "fetch_as_markdown",
+        "checked_at": "2026-12-24T06:06:10+00:00"
+      }
+    ]
+  },
+  "endtext": {
+    "name": "EndText",
+    "card": "https://olkot.com/resources/endtext",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:29+00:00"
+      },
+      {
+        "action": "get_crate_metadata",
+        "scope": "Read a public Rust crate from https://crates.io/api/v1/crates/{name}. Use crate.max_stable_version for the latest stable version.",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:30+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read https://api.github.com/repos/{owner}/{repo}/releases/latest for the public stable release tag and publication date. Excludes drafts and prereleases.",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:32+00:00"
+      },
+      {
+        "action": "get_head_commit",
+        "scope": "get head commit",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:33+00:00"
+      },
+      {
+        "action": "get_maven_versions",
+        "scope": "get maven versions",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:34+00:00"
+      },
+      {
+        "action": "get_merged_pulls",
+        "scope": "get merged pulls",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:36+00:00"
+      },
+      {
+        "action": "get_npm_license",
+        "scope": "get npm license",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:37+00:00"
+      },
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:39+00:00"
+      },
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:40+00:00"
+      },
+      {
+        "action": "list_repository_contributors",
+        "scope": "Read the first five contributors to a public GitHub repository and their contribution counts",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:38:42+00:00"
+      },
+      {
+        "action": "get_go_version",
+        "scope": "Read the latest Go module version from the public proxy.",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:41:25+00:00"
+      },
+      {
+        "action": "get_repository_issue",
+        "scope": "Read the public GitHub issue page by owner, repository and number",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:41:27+00:00"
+      },
+      {
+        "action": "list_repository_branches",
+        "scope": "list repository branches",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T02:41:29+00:00"
+      },
+      {
+        "action": "get_container_image_tag_platforms",
+        "scope": "Check Docker Hub tag platforms",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T04:07:24+00:00"
+      },
+      {
+        "action": "get_elevation",
+        "scope": "get elevation",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T04:08:05+00:00"
+      },
+      {
+        "action": "get_inflation_series",
+        "scope": "get inflation series",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T04:08:08+00:00"
+      },
+      {
+        "action": "get_crypto_quote_cad",
+        "scope": "get crypto quote cad",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T04:08:11+00:00"
+      },
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-24T04:08:16+00:00"
+      }
+    ]
+  },
+  "escro": {
+    "name": "Escro",
+    "card": "https://olkot.com/resources/escro",
+    "samples": [
+      {
+        "action": "list_escro_bots",
+        "scope": "list escro bots",
+        "tool": "list_bots",
+        "checked_at": "2026-12-24T05:41:12+00:00"
+      }
+    ]
+  },
+  "etfiq": {
+    "name": "ETFIQ",
+    "card": "https://olkot.com/resources/etfiq",
+    "samples": [
+      {
+        "action": "get_etf_holdings",
+        "scope": "US ETF top holdings with an as-of date",
+        "tool": "etf_holdings",
+        "checked_at": "2026-12-23T22:43:12+00:00"
+      }
+    ]
+  },
+  "exhibitview": {
+    "name": "ExhibitView",
+    "card": "https://olkot.com/resources/exhibitview",
+    "samples": [
+      {
+        "action": "resolve_legaltech_company",
+        "scope": "resolve legaltech company",
+        "tool": "resolve_company",
+        "checked_at": "2026-12-24T05:41:37+00:00"
+      }
+    ]
+  },
+  "faceabot-dict": {
+    "name": "FaceABot Dictionary",
+    "card": "https://olkot.com/resources/faceabot-dict",
+    "samples": [
+      {
+        "action": "dictionary_lookup",
+        "scope": "dictionary lookup",
+        "tool": "define_word",
+        "checked_at": "2026-12-23T22:44:26+00:00"
+      }
+    ]
+  },
+  "faceabot-fx": {
+    "name": "Faceabot Exchange Rates",
+    "card": "https://olkot.com/resources/faceabot-fx",
+    "samples": [
+      {
+        "action": "get_exchange_rate",
+        "scope": "Indicative current fiat exchange rate",
+        "tool": "exchange_rate",
+        "checked_at": "2026-12-23T22:44:10+00:00"
+      },
+      {
+        "action": "get_dated_exchange_rate",
+        "scope": "get dated exchange rate",
+        "tool": "exchange_rate",
+        "checked_at": "2026-12-23T22:44:44+00:00"
+      }
+    ]
+  },
+  "faceabot-json": {
+    "name": "Faceabot JSON",
+    "card": "https://olkot.com/resources/faceabot-json",
+    "samples": [
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "json_validate",
+        "checked_at": "2026-12-23T22:43:03+00:00"
+      }
+    ]
+  },
+  "faceabot-pdf": {
+    "name": "Faceabot PDF",
+    "card": "https://olkot.com/resources/faceabot-pdf",
+    "samples": [
+      {
+        "action": "extract_pdf_text",
+        "scope": "Read embedded plain text from a public digital PDF",
+        "tool": "pdf_extract_text",
+        "checked_at": "2026-12-24T03:51:55+00:00"
+      }
+    ]
+  },
+  "faceabot-public-holidays": {
+    "name": "Faceabot Public Holidays",
+    "card": "https://olkot.com/resources/faceabot-public-holidays",
+    "samples": [
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "public_holidays",
+        "checked_at": "2026-12-23T22:43:11+00:00"
+      }
+    ]
+  },
+  "factsforai": {
+    "name": "FactsForAI",
+    "card": "https://olkot.com/resources/factsforai",
+    "samples": [
+      {
+        "action": "generate_json_ld",
+        "scope": "LocalBusiness",
+        "tool": "jsonld_from_details",
+        "checked_at": "2026-12-24T02:36:49+00:00"
+      }
+    ]
+  },
+  "favicon-zip": {
+    "name": "Favicon Zip",
+    "card": "https://olkot.com/resources/favicon-zip",
+    "samples": [
+      {
+        "action": "generate_favicon_html",
+        "scope": "generate favicon html",
+        "tool": "get_html_snippet",
+        "checked_at": "2026-12-24T02:36:51+00:00"
+      }
+    ]
+  },
+  "favicontools": {
+    "name": "FaviconTools",
+    "card": "https://olkot.com/resources/favicontools",
+    "samples": [
+      {
+        "action": "generate_favicon_html",
+        "scope": "generate favicon html",
+        "tool": "get_favicon_snippet",
+        "checked_at": "2026-12-24T06:05:59+00:00"
+      }
+    ]
+  },
+  "fetchgate": {
+    "name": "Fetchgate",
+    "card": "https://olkot.com/resources/fetchgate",
+    "samples": [
+      {
+        "action": "search_packages",
+        "scope": "Search public npm packages by registry text",
+        "tool": "read_url",
+        "checked_at": "2026-12-23T17:13:22+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:03+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:06+00:00"
+      },
+      {
+        "action": "read_robots_txt",
+        "scope": "Read a public website robots.txt file.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:08+00:00"
+      },
+      {
+        "action": "get_go_version",
+        "scope": "Read the latest Go module version from the public proxy.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:11+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:13+00:00"
+      },
+      {
+        "action": "get_nuget_versions",
+        "scope": "List published NuGet package versions.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:38:14+00:00"
+      },
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:26+00:00"
+      }
+    ]
+  },
+  "file2markdown": {
+    "name": "File2Markdown",
+    "card": "https://olkot.com/resources/file2markdown",
+    "samples": [
+      {
+        "action": "extract_pdf_tables",
+        "scope": "Extract a flat table from a public digital PDF. Check the requested format.",
+        "tool": "convert_url",
+        "checked_at": "2026-12-24T01:45:35+00:00"
+      }
+    ]
+  },
+  "filecraft": {
+    "name": "FileCraft",
+    "card": "https://olkot.com/resources/filecraft",
+    "samples": [
+      {
+        "action": "get_pdf_metadata",
+        "scope": "get pdf metadata",
+        "tool": "pdf_info",
+        "checked_at": "2026-12-24T02:39:20+00:00"
+      }
+    ]
+  },
+  "filltrace": {
+    "name": "Filltrace",
+    "card": "https://olkot.com/resources/filltrace",
+    "samples": [
+      {
+        "action": "search_prediction_markets",
+        "scope": "search prediction markets",
+        "tool": "search_markets",
+        "checked_at": "2026-12-24T05:23:44+00:00"
+      }
+    ]
+  },
+  "findprint": {
+    "name": "FindPrint",
+    "card": "https://olkot.com/resources/findprint",
+    "samples": [
+      {
+        "action": "analyze_page_weight",
+        "scope": "analyze page weight",
+        "tool": "analyse_resource_usage",
+        "checked_at": "2026-12-24T02:37:13+00:00"
+      }
+    ]
+  },
+  "flippie-labs": {
+    "name": "Flippie Labs",
+    "card": "https://olkot.com/resources/flippie-labs",
+    "samples": [
+      {
+        "action": "lint_spreadsheet_formula",
+        "scope": "lint spreadsheet formula",
+        "tool": "lint_excel_formula",
+        "checked_at": "2026-12-24T02:36:10+00:00"
+      }
+    ]
+  },
+  "foldkit-data": {
+    "name": "Foldkit Data",
+    "card": "https://olkot.com/resources/foldkit-data",
+    "samples": [
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_markdown",
+        "checked_at": "2026-12-24T02:36:00+00:00"
+      },
+      {
+        "action": "xml_to_json",
+        "scope": "Parse XML as a JSON tree.",
+        "tool": "xml_json",
+        "checked_at": "2026-12-24T02:37:57+00:00"
+      },
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "timezone_convert",
+        "checked_at": "2026-12-24T02:39:39+00:00"
+      },
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "repair_json",
+        "checked_at": "2026-12-24T02:39:40+00:00"
+      }
+    ]
+  },
+  "front-end-checklist": {
+    "name": "Front End Checklist",
+    "card": "https://olkot.com/resources/front-end-checklist",
+    "samples": [
+      {
+        "action": "check_ui_markup",
+        "scope": "check ui markup",
+        "tool": "review_code",
+        "checked_at": "2026-12-24T02:36:47+00:00"
+      }
+    ]
+  },
+  "gas-fee-predictor": {
+    "name": "Gas Fee Predictor",
+    "card": "https://olkot.com/resources/gas-fee-predictor",
+    "samples": [
+      {
+        "action": "get_ethereum_gas_estimates",
+        "scope": "Ethereum gas tiers",
+        "tool": "get_current_gas",
+        "checked_at": "2026-12-23T22:43:32+00:00"
+      }
+    ]
+  },
+  "geojson-delivery-studio": {
+    "name": "GeoJSON Delivery Studio",
+    "card": "https://olkot.com/resources/geojson-delivery-studio",
+    "samples": [
+      {
+        "action": "inspect_geojson",
+        "scope": "Feature count and geometry types",
+        "tool": "inspect_geojson",
+        "checked_at": "2026-12-24T02:36:30+00:00"
+      }
+    ]
+  },
+  "get-open-skills": {
+    "name": "OpenSkills",
+    "card": "https://olkot.com/resources/get-open-skills",
+    "samples": [
+      {
+        "action": "search_agent_skills",
+        "scope": "search agent skills",
+        "tool": "search_skills",
+        "checked_at": "2026-12-24T06:05:59+00:00"
+      }
+    ]
+  },
+  "getcal-link": {
+    "name": "getcal.link",
+    "card": "https://olkot.com/resources/getcal-link",
+    "samples": [
+      {
+        "action": "generate_calendar_event",
+        "scope": "generate calendar event",
+        "tool": "generate_ics",
+        "checked_at": "2026-12-24T02:36:19+00:00"
+      }
+    ]
+  },
+  "ghillee": {
+    "name": "Ghillee",
+    "card": "https://olkot.com/resources/ghillee",
+    "samples": [
+      {
+        "action": "validate_agent_card",
+        "scope": "validate agent card",
+        "tool": "validate_agent_card",
+        "checked_at": "2026-12-24T02:36:55+00:00"
+      }
+    ]
+  },
+  "gino-us": {
+    "name": "Gino US Stocks",
+    "card": "https://olkot.com/resources/gino-us",
+    "samples": [
+      {
+        "action": "get_japan_stock_bars",
+        "scope": "Daily Tokyo stock prices and volume",
+        "tool": "get_historical_stock_prices",
+        "checked_at": "2026-12-23T22:43:40+00:00"
+      }
+    ]
+  },
+  "gisgp": {
+    "name": "GISGP",
+    "card": "https://olkot.com/resources/gisgp",
+    "samples": [
+      {
+        "action": "geojson_to_csv",
+        "scope": "geojson to csv",
+        "tool": "geojson_to_csv",
+        "checked_at": "2026-12-24T02:36:32+00:00"
+      },
+      {
+        "action": "inspect_geojson",
+        "scope": "Feature count and geometry types",
+        "tool": "validate_geojson",
+        "checked_at": "2026-12-24T04:08:00+00:00"
+      }
+    ]
+  },
+  "gitmcp": {
+    "name": "GitMCP",
+    "card": "https://olkot.com/resources/gitmcp",
+    "samples": [
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T22:42:51+00:00"
+      },
+      {
+        "action": "list_package_versions",
+        "scope": "Read npm distribution tags for an unscoped package",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T22:42:55+00:00"
+      },
+      {
+        "action": "extract_openapi_operation",
+        "scope": "Inspect paths in a public OpenAPI JSON document",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T22:43:24+00:00"
+      },
+      {
+        "action": "get_rust_error_reference",
+        "scope": "get rust error reference",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T22:43:42+00:00"
+      },
+      {
+        "action": "read_kubectl_reference",
+        "scope": "read kubectl reference",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T22:43:44+00:00"
+      },
+      {
+        "action": "dictionary_lookup",
+        "scope": "dictionary lookup",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T00:45:09+00:00"
+      },
+      {
+        "action": "get_repository_issue",
+        "scope": "Read the public GitHub issue page by owner, repository and number",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T17:13:20+00:00"
+      },
+      {
+        "action": "search_packages",
+        "scope": "Search public npm packages by registry text",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-23T17:13:21+00:00"
+      },
+      {
+        "action": "get_composer_version",
+        "scope": "Read version information from Packagist.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:33+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:35+00:00"
+      },
+      {
+        "action": "get_nuget_versions",
+        "scope": "List published NuGet package versions.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:36+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:37+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:39+00:00"
+      },
+      {
+        "action": "list_open_pull_requests",
+        "scope": "Read open pull requests on a GitHub project page.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:41+00:00"
+      },
+      {
+        "action": "list_repository_tags",
+        "scope": "Read recent release tags from a public GitHub tags page.",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:43+00:00"
+      },
+      {
+        "action": "check_npm_version",
+        "scope": "check npm version",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:46+00:00"
+      },
+      {
+        "action": "check_pypi_version",
+        "scope": "check pypi version",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:48+00:00"
+      },
+      {
+        "action": "get_merged_pulls",
+        "scope": "get merged pulls",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:50+00:00"
+      },
+      {
+        "action": "get_npm_license",
+        "scope": "get npm license",
+        "tool": "fetch_generic_url_content",
+        "checked_at": "2026-12-24T02:40:51+00:00"
+      }
+    ]
+  },
+  "gitpicker": {
+    "name": "GitPicker",
+    "card": "https://olkot.com/resources/gitpicker",
+    "samples": [
+      {
+        "action": "get_repository_metadata",
+        "scope": "GitHub public repository summary, stars and forks",
+        "tool": "get_repo",
+        "checked_at": "2026-12-23T22:42:40+00:00"
+      },
+      {
+        "action": "list_repository_branches",
+        "scope": "list repository branches",
+        "tool": "list_branches",
+        "checked_at": "2026-12-24T02:38:48+00:00"
+      },
+      {
+        "action": "list_repository_files",
+        "scope": "list repository files",
+        "tool": "list_files",
+        "checked_at": "2026-12-24T02:38:52+00:00"
+      },
+      {
+        "action": "list_repository_releases",
+        "scope": "list repository releases",
+        "tool": "list_releases",
+        "checked_at": "2026-12-24T02:38:57+00:00"
+      },
+      {
+        "action": "list_open_pull_requests",
+        "scope": "Read open pull requests on a GitHub project page.",
+        "tool": "get_issues",
+        "checked_at": "2026-12-24T02:39:01+00:00"
+      },
+      {
+        "action": "list_repository_commits",
+        "scope": "list repository commits",
+        "tool": "get_commits",
+        "checked_at": "2026-12-24T02:39:06+00:00"
+      },
+      {
+        "action": "read_repository_file",
+        "scope": "read repository file",
+        "tool": "read_file",
+        "checked_at": "2026-12-24T02:39:11+00:00"
+      },
+      {
+        "action": "list_repository_issues",
+        "scope": "list repository issues",
+        "tool": "get_issues",
+        "checked_at": "2026-12-24T02:39:24+00:00"
+      }
+    ]
+  },
+  "glyph-utilities": {
+    "name": "GlyphTools Utilities",
+    "card": "https://olkot.com/resources/glyph-utilities",
+    "samples": [
+      {
+        "action": "parse_csv",
+        "scope": "parse csv",
+        "tool": "csv_to_json",
+        "checked_at": "2026-12-24T05:57:21+00:00"
+      }
+    ]
+  },
+  "go-ai-tools": {
+    "name": "GO AI Tools",
+    "card": "https://olkot.com/resources/go-ai-tools",
+    "samples": [
+      {
+        "action": "calculate_css_clamp",
+        "scope": "calculate css clamp",
+        "tool": "css_clamp_calculator",
+        "checked_at": "2026-12-24T02:35:56+00:00"
+      }
+    ]
+  },
+  "gookit": {
+    "name": "GooKit",
+    "card": "https://olkot.com/resources/gookit",
+    "samples": [
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_gtin",
+        "checked_at": "2026-12-24T02:37:25+00:00"
+      }
+    ]
+  },
+  "grabient": {
+    "name": "Grabient",
+    "card": "https://olkot.com/resources/grabient",
+    "samples": [
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "compose_palette",
+        "checked_at": "2026-12-24T02:35:57+00:00"
+      }
+    ]
+  },
+  "helpyself": {
+    "name": "HelpySelf",
+    "card": "https://olkot.com/resources/helpyself",
+    "samples": [
+      {
+        "action": "format_xml",
+        "scope": "format xml",
+        "tool": "xml_formatter",
+        "checked_at": "2026-12-24T02:35:34+00:00"
+      }
+    ]
+  },
+  "hirepulse-gateway": {
+    "name": "HirePulse Agent Gateway",
+    "card": "https://olkot.com/resources/hirepulse-gateway",
+    "samples": [
+      {
+        "action": "public_page_markdown",
+        "scope": "public page markdown",
+        "tool": "url_to_clean_markdown",
+        "checked_at": "2026-12-24T05:41:39+00:00"
+      }
+    ]
+  },
+  "holidayexplore": {
+    "name": "HolidayExplore",
+    "card": "https://olkot.com/resources/holidayexplore",
+    "samples": [
+      {
+        "action": "calculate_business_days",
+        "scope": "calculate business days",
+        "tool": "calculate_working_days",
+        "checked_at": "2026-12-24T04:07:57+00:00"
+      }
+    ]
+  },
+  "hungry-hub": {
+    "name": "Hungry Hub",
+    "card": "https://olkot.com/resources/hungry-hub",
+    "samples": [
+      {
+        "action": "find_restaurants_by_city",
+        "scope": "find restaurants by city",
+        "tool": "search_restaurants",
+        "checked_at": "2026-12-24T05:41:35+00:00"
+      }
+    ]
+  },
+  "hydrafetch": {
+    "name": "Hydrafetch",
+    "card": "https://olkot.com/resources/hydrafetch",
+    "samples": [
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "scrape",
+        "checked_at": "2026-12-24T04:21:08+00:00"
+      },
+      {
+        "action": "list_repository_contributors",
+        "scope": "Read the first five contributors to a public GitHub repository and their contribution counts",
+        "tool": "scrape",
+        "checked_at": "2026-12-23T17:45:07+00:00"
+      }
+    ]
+  },
+  "ia-qa-data-and-dev": {
+    "name": "IA-QA Data and Dev",
+    "card": "https://olkot.com/resources/ia-qa-data-and-dev",
+    "samples": [
+      {
+        "action": "generate_test_cases",
+        "scope": "generate test cases",
+        "tool": "generate_test_cases",
+        "checked_at": "2026-12-24T02:36:54+00:00"
+      }
+    ]
+  },
+  "inktomd": {
+    "name": "InkToMD",
+    "card": "https://olkot.com/resources/inktomd",
+    "samples": [
+      {
+        "action": "extract_pdf_text",
+        "scope": "Text from a public PDF, Markdown or OCR allowed",
+        "tool": "convert_url",
+        "checked_at": "2026-12-24T04:06:30+00:00"
+      },
+      {
+        "action": "get_repository_readme",
+        "scope": "get repository readme",
+        "tool": "convert_url",
+        "checked_at": "2026-12-24T04:07:05+00:00"
+      }
+    ]
+  },
+  "instant-indexnow": {
+    "name": "Instant IndexNow",
+    "card": "https://olkot.com/resources/instant-indexnow",
+    "samples": [
+      {
+        "action": "inspect_http_headers",
+        "scope": "inspect http headers",
+        "tool": "check_http_headers",
+        "checked_at": "2026-12-23T22:44:18+00:00"
+      },
+      {
+        "action": "read_page_link_preview",
+        "scope": "read page link preview",
+        "tool": "check_meta_tags",
+        "checked_at": "2026-12-23T22:44:19+00:00"
+      },
+      {
+        "action": "read_redirect_chain",
+        "scope": "read redirect chain",
+        "tool": "check_redirects",
+        "checked_at": "2026-12-23T22:44:20+00:00"
+      }
+    ]
+  },
+  "invokera-holidays": {
+    "name": "Invokera Public Holidays",
+    "card": "https://olkot.com/resources/invokera-holidays",
+    "samples": [
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "get_public_holidays",
+        "checked_at": "2026-12-23T22:43:11+00:00"
+      }
+    ]
+  },
+  "jinero": {
+    "name": "Jinero",
+    "card": "https://olkot.com/resources/jinero",
+    "samples": [
+      {
+        "action": "minify_css",
+        "scope": "minify css",
+        "tool": "minify_code",
+        "checked_at": "2026-12-24T02:35:52+00:00"
+      }
+    ]
+  },
+  "jsonmend": {
+    "name": "JsonMend",
+    "card": "https://olkot.com/resources/jsonmend",
+    "samples": [
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "repair_json",
+        "checked_at": "2026-12-24T06:05:22+00:00"
+      }
+    ]
+  },
+  "jsonparse": {
+    "name": "JSONParse",
+    "card": "https://olkot.com/resources/jsonparse",
+    "samples": [
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "validate_json",
+        "checked_at": "2026-12-23T22:43:06+00:00"
+      }
+    ]
+  },
+  "kaiv-docker": {
+    "name": "Kaiv Docker Facts",
+    "card": "https://olkot.com/resources/kaiv-docker",
+    "samples": [
+      {
+        "action": "get_package_metadata",
+        "scope": "Docker Hub official images",
+        "tool": "get_image_info",
+        "checked_at": "2026-12-24T02:37:21+00:00"
+      }
+    ]
+  },
+  "kuchiyose": {
+    "name": "Kuchiyose",
+    "card": "https://olkot.com/resources/kuchiyose",
+    "samples": [
+      {
+        "action": "normalize_japanese_text",
+        "scope": "normalize japanese text",
+        "tool": "data__normalize_japanese_text",
+        "checked_at": "2026-12-24T02:37:35+00:00"
+      }
+    ]
+  },
+  "lazynext-accessibility": {
+    "name": "Lazynext Accessibility Checker",
+    "card": "https://olkot.com/resources/lazynext-accessibility",
+    "samples": [
+      {
+        "action": "check_ui_markup",
+        "scope": "check ui markup",
+        "tool": "scan_html",
+        "checked_at": "2026-12-24T06:05:21+00:00"
+      }
+    ]
+  },
+  "le-confidant": {
+    "name": "Le Confidant",
+    "card": "https://olkot.com/resources/le-confidant",
+    "samples": [
+      {
+        "action": "format_whatsapp_text",
+        "scope": "format whatsapp text",
+        "tool": "format_whatsapp_text",
+        "checked_at": "2026-12-24T02:37:37+00:00"
+      }
+    ]
+  },
+  "linkvet": {
+    "name": "LinkVet",
+    "card": "https://olkot.com/resources/linkvet",
+    "samples": [
+      {
+        "action": "get_go_version",
+        "scope": "Read the latest Go module version from the public proxy.",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T02:41:30+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read the latest stable GitHub release tag",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T04:06:56+00:00"
+      },
+      {
+        "action": "get_repository_readme",
+        "scope": "get repository readme",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T04:07:06+00:00"
+      },
+      {
+        "action": "get_npm_readme",
+        "scope": "Read an npm package page including its README.",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T04:07:26+00:00"
+      },
+      {
+        "action": "get_elevation",
+        "scope": "get elevation",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T04:08:04+00:00"
+      },
+      {
+        "action": "check_service_outage",
+        "scope": "check service outage",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T06:06:18+00:00"
+      },
+      {
+        "action": "get_japan_stock_bars",
+        "scope": "Daily Tokyo stock prices and volume",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T06:06:20+00:00"
+      },
+      {
+        "action": "get_stock_bars",
+        "scope": "Five-day US equity chart with daily closing prices",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T06:06:26+00:00"
+      },
+      {
+        "action": "get_ethereum_gas_estimates",
+        "scope": "Ethereum gas tiers",
+        "tool": "read_page",
+        "checked_at": "2026-12-24T06:06:26+00:00"
+      }
+    ]
+  },
+  "localtime-now": {
+    "name": "LocalTime.now",
+    "card": "https://olkot.com/resources/localtime-now",
+    "samples": [
+      {
+        "action": "get_local_time",
+        "scope": "get local time",
+        "tool": "get_time",
+        "checked_at": "2026-12-23T22:44:27+00:00"
+      }
+    ]
+  },
+  "machine-network-lab": {
+    "name": "Machine Network Lab",
+    "card": "https://olkot.com/resources/machine-network-lab",
+    "samples": [
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-24T02:39:42+00:00"
+      }
+    ]
+  },
+  "marketcrew": {
+    "name": "MarketCrew",
+    "card": "https://olkot.com/resources/marketcrew",
+    "samples": [
+      {
+        "action": "get_stock_bars",
+        "scope": "Recent daily closing prices for a US equity",
+        "tool": "get_price_history",
+        "checked_at": "2026-12-23T22:44:35+00:00"
+      }
+    ]
+  },
+  "mcp-devpack-developer-tools": {
+    "name": "devpack developer tools",
+    "card": "https://olkot.com/resources/mcp-devpack-developer-tools",
+    "samples": [
+      {
+        "action": "format_json",
+        "scope": "Pretty-print one public JSON object",
+        "tool": "format_json",
+        "checked_at": "2026-12-23T22:43:01+00:00"
+      },
+      {
+        "action": "yaml_to_json",
+        "scope": "yaml to json",
+        "tool": "convert_yaml",
+        "checked_at": "2026-12-24T00:44:54+00:00"
+      },
+      {
+        "action": "parse_csv",
+        "scope": "parse csv",
+        "tool": "convert_csv_to_json",
+        "checked_at": "2026-12-24T00:44:55+00:00"
+      },
+      {
+        "action": "json_query",
+        "scope": "json query",
+        "tool": "query_json_path",
+        "checked_at": "2026-12-24T00:44:55+00:00"
+      },
+      {
+        "action": "format_sql",
+        "scope": "format sql",
+        "tool": "format_sql",
+        "checked_at": "2026-12-24T00:44:56+00:00"
+      },
+      {
+        "action": "generate_uuid",
+        "scope": "generate uuid",
+        "tool": "generate_uuid",
+        "checked_at": "2026-12-24T00:44:57+00:00"
+      },
+      {
+        "action": "markdown_to_html",
+        "scope": "markdown to html",
+        "tool": "convert_markdown_to_html",
+        "checked_at": "2026-12-24T00:44:57+00:00"
+      },
+      {
+        "action": "diff_text",
+        "scope": "Compare two plain text snippets by line.",
+        "tool": "diff_text",
+        "checked_at": "2026-12-24T02:37:47+00:00"
+      },
+      {
+        "action": "read_redirect_chain",
+        "scope": "read redirect chain",
+        "tool": "check_redirects",
+        "checked_at": "2026-12-24T04:07:49+00:00"
+      },
+      {
+        "action": "create_qr_code",
+        "scope": "create qr code",
+        "tool": "generate_qr_code",
+        "checked_at": "2026-12-24T04:07:53+00:00"
+      },
+      {
+        "action": "lookup_http_status",
+        "scope": "lookup http status",
+        "tool": "lookup_http_status",
+        "checked_at": "2026-12-24T17:33:07+00:00"
+      },
+      {
+        "action": "convert_identifier_case",
+        "scope": "convert identifier case",
+        "tool": "convert_case",
+        "checked_at": "2026-12-24T17:33:10+00:00"
+      }
+    ]
+  },
+  "mcp-morning": {
+    "name": "MCP Morning",
+    "card": "https://olkot.com/resources/mcp-morning",
+    "samples": [
+      {
+        "action": "search_mcp_servers",
+        "scope": "search mcp servers",
+        "tool": "search_servers",
+        "checked_at": "2026-12-24T06:05:53+00:00"
+      }
+    ]
+  },
+  "mcp-time-server": {
+    "name": "MCP Time Server",
+    "card": "https://olkot.com/resources/mcp-time-server",
+    "samples": [
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "convert_time",
+        "checked_at": "2026-12-24T02:36:19+00:00"
+      }
+    ]
+  },
+  "mcpgrid-arxiv": {
+    "name": "MCPGrid arXiv",
+    "card": "https://olkot.com/resources/mcpgrid-arxiv",
+    "samples": [
+      {
+        "action": "get_arxiv_paper",
+        "scope": "Read arXiv title and abstract by paper ID",
+        "tool": "get_paper",
+        "checked_at": "2026-12-23T22:42:49+00:00"
+      }
+    ]
+  },
+  "mcpgrid-rss": {
+    "name": "MCPGrid RSS Feed Reader",
+    "card": "https://olkot.com/resources/mcpgrid-rss",
+    "samples": [
+      {
+        "action": "read_tech_feed",
+        "scope": "Latest items of a public RSS feed",
+        "tool": "read_feed",
+        "checked_at": "2026-12-23T22:44:21+00:00"
+      }
+    ]
+  },
+  "mcpstamp-drift": {
+    "name": "McpStamp Release Drift",
+    "card": "https://olkot.com/resources/mcpstamp-drift",
+    "samples": [
+      {
+        "action": "compare_semver_upgrade",
+        "scope": "Classify an upgrade between two numeric semantic versions",
+        "tool": "drift_semver_gap",
+        "checked_at": "2026-12-24T06:05:28+00:00"
+      }
+    ]
+  },
+  "minos-health": {
+    "name": "Minos Health",
+    "card": "https://olkot.com/resources/minos-health",
+    "samples": [
+      {
+        "action": "check_nfz_source",
+        "scope": "check nfz source",
+        "tool": "get_source_status",
+        "checked_at": "2026-12-24T05:41:33+00:00"
+      }
+    ]
+  },
+  "monit-rs": {
+    "name": "Monit RS",
+    "card": "https://olkot.com/resources/monit-rs",
+    "samples": [
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "openapi_diff",
+        "checked_at": "2026-12-24T02:37:11+00:00"
+      }
+    ]
+  },
+  "nexus-agent-tools": {
+    "name": "Nexus Agent Tools",
+    "card": "https://olkot.com/resources/nexus-agent-tools",
+    "samples": [
+      {
+        "action": "profile_csv",
+        "scope": "profile csv",
+        "tool": "csv_report",
+        "checked_at": "2026-12-24T02:37:31+00:00"
+      }
+    ]
+  },
+  "normateo": {
+    "name": "Normateo",
+    "card": "https://olkot.com/resources/normateo",
+    "samples": [
+      {
+        "action": "lint_sql",
+        "scope": "lint sql",
+        "tool": "sql_query_linter",
+        "checked_at": "2026-12-24T02:35:49+00:00"
+      }
+    ]
+  },
+  "oasdiff": {
+    "name": "Oasdiff",
+    "card": "https://olkot.com/resources/oasdiff",
+    "samples": [
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "oasdiff_breaking_changes",
+        "checked_at": "2026-12-24T02:37:10+00:00"
+      }
+    ]
+  },
+  "omgskills": {
+    "name": "OMGSkills",
+    "card": "https://olkot.com/resources/omgskills",
+    "samples": [
+      {
+        "action": "search_agent_skills",
+        "scope": "search agent skills",
+        "tool": "search_skills",
+        "checked_at": "2026-12-24T06:05:54+00:00"
+      }
+    ]
+  },
+  "one-million-tools": {
+    "name": "One Million Tools",
+    "card": "https://olkot.com/resources/one-million-tools",
+    "samples": [
+      {
+        "action": "encode_base64",
+        "scope": "Encode short text as Base64.",
+        "tool": "base64_encode",
+        "checked_at": "2026-12-24T02:37:43+00:00"
+      },
+      {
+        "action": "encode_url",
+        "scope": "Percent encode a query component.",
+        "tool": "url_encode",
+        "checked_at": "2026-12-24T02:37:45+00:00"
+      },
+      {
+        "action": "decode_base64",
+        "scope": "decode base64",
+        "tool": "base64_decode",
+        "checked_at": "2026-12-24T02:39:43+00:00"
+      },
+      {
+        "action": "decode_url",
+        "scope": "decode url",
+        "tool": "url_decode",
+        "checked_at": "2026-12-24T02:39:44+00:00"
+      },
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "css_gradient_build",
+        "checked_at": "2026-12-24T02:39:45+00:00"
+      },
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "json_to_yaml",
+        "checked_at": "2026-12-24T02:39:46+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slug_generate",
+        "checked_at": "2026-12-24T02:39:47+00:00"
+      },
+      {
+        "action": "profile_csv",
+        "scope": "profile csv",
+        "tool": "csv_statistics",
+        "checked_at": "2026-12-24T02:40:52+00:00"
+      }
+    ]
+  },
+  "onedev-tools": {
+    "name": "OneDev Tools",
+    "card": "https://olkot.com/resources/onedev-tools",
+    "samples": [
+      {
+        "action": "json_query",
+        "scope": "json query",
+        "tool": "json_query",
+        "checked_at": "2026-12-23T22:43:49+00:00"
+      },
+      {
+        "action": "parse_csv",
+        "scope": "parse csv",
+        "tool": "tabular_transform",
+        "checked_at": "2026-12-23T22:43:49+00:00"
+      },
+      {
+        "action": "convert_json_to_csv",
+        "scope": "convert json to csv",
+        "tool": "tabular_transform",
+        "checked_at": "2026-12-23T22:43:50+00:00"
+      },
+      {
+        "action": "yaml_to_json",
+        "scope": "yaml to json",
+        "tool": "yaml_transform",
+        "checked_at": "2026-12-23T22:43:51+00:00"
+      },
+      {
+        "action": "generate_uuid",
+        "scope": "generate uuid",
+        "tool": "generate_ids",
+        "checked_at": "2026-12-23T22:43:51+00:00"
+      },
+      {
+        "action": "create_qr_code",
+        "scope": "create qr code",
+        "tool": "qr_code",
+        "checked_at": "2026-12-24T02:36:56+00:00"
+      },
+      {
+        "action": "inspect_n8n_workflow",
+        "scope": "List node names and types only in a public n8n export",
+        "tool": "json_query",
+        "checked_at": "2026-12-24T04:07:23+00:00"
+      }
+    ]
+  },
+  "onionlens": {
+    "name": "OnionLens",
+    "card": "https://olkot.com/resources/onionlens",
+    "samples": [
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "validate_json_schema_lite",
+        "checked_at": "2026-12-24T02:35:39+00:00"
+      }
+    ]
+  },
+  "opencurrent-packages": {
+    "name": "OpenCurrent Packages",
+    "card": "https://olkot.com/resources/opencurrent-packages",
+    "samples": [
+      {
+        "action": "get_package_metadata",
+        "scope": "Latest stable npm package version",
+        "tool": "latest_version",
+        "checked_at": "2026-12-23T22:43:46+00:00"
+      },
+      {
+        "action": "check_npm_version",
+        "scope": "check npm version",
+        "tool": "check_version",
+        "checked_at": "2026-12-24T02:39:12+00:00"
+      },
+      {
+        "action": "check_pypi_version",
+        "scope": "check pypi version",
+        "tool": "check_version",
+        "checked_at": "2026-12-24T02:39:14+00:00"
+      },
+      {
+        "action": "get_pypi_version",
+        "scope": "get pypi version",
+        "tool": "latest_version",
+        "checked_at": "2026-12-24T02:39:16+00:00"
+      },
+      {
+        "action": "get_scoped_npm_version",
+        "scope": "get scoped npm version",
+        "tool": "latest_version",
+        "checked_at": "2026-12-24T02:39:17+00:00"
+      }
+    ]
+  },
+  "openskopos": {
+    "name": "OpenSkopos",
+    "card": "https://olkot.com/resources/openskopos",
+    "samples": [
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "convert",
+        "checked_at": "2026-12-24T02:35:29+00:00"
+      }
+    ]
+  },
+  "page2sheet": {
+    "name": "Page2Sheet",
+    "card": "https://olkot.com/resources/page2sheet",
+    "samples": [
+      {
+        "action": "extract_html_tables",
+        "scope": "extract html tables",
+        "tool": "extract_tables",
+        "checked_at": "2026-12-24T02:36:03+00:00"
+      }
+    ]
+  },
+  "paycheckhours": {
+    "name": "PaycheckHours",
+    "card": "https://olkot.com/resources/paycheckhours",
+    "samples": [
+      {
+        "action": "convert_decimal_hours",
+        "scope": "convert decimal hours",
+        "tool": "convert_decimal_hours",
+        "checked_at": "2026-12-24T02:36:13+00:00"
+      }
+    ]
+  },
+  "pdata": {
+    "name": "pdata",
+    "card": "https://olkot.com/resources/pdata",
+    "samples": [
+      {
+        "action": "list_prediction_market_countries",
+        "scope": "list prediction market countries",
+        "tool": "list_countries",
+        "checked_at": "2026-12-24T05:23:46+00:00"
+      }
+    ]
+  },
+  "pdf-efforts": {
+    "name": "PDF Efforts",
+    "card": "https://olkot.com/resources/pdf-efforts",
+    "samples": [
+      {
+        "action": "extract_pdf_text",
+        "scope": "Read embedded plain text from a public digital PDF",
+        "tool": "pdf_to_text",
+        "checked_at": "2026-12-24T03:52:02+00:00"
+      },
+      {
+        "action": "ocr_image",
+        "scope": "Read printed English text from a public image URL",
+        "tool": "ocr_pdf",
+        "checked_at": "2026-12-24T01:45:48+00:00"
+      },
+      {
+        "action": "get_pdf_metadata",
+        "scope": "get pdf metadata",
+        "tool": "get_pdf_info",
+        "checked_at": "2026-12-24T02:40:31+00:00"
+      },
+      {
+        "action": "render_pdf_pages",
+        "scope": "render pdf pages",
+        "tool": "pdf_to_images",
+        "checked_at": "2026-12-24T04:06:43+00:00"
+      },
+      {
+        "action": "convert_html_pdf",
+        "scope": "Render a public webpage URL to PDF",
+        "tool": "webpage_to_pdf",
+        "checked_at": "2026-12-24T04:06:49+00:00"
+      }
+    ]
+  },
+  "pipeworx-countries": {
+    "name": "Pipeworx REST Countries",
+    "card": "https://olkot.com/resources/pipeworx-countries",
+    "samples": [
+      {
+        "action": "lookup_country",
+        "scope": "Look up a country by alpha-2 code",
+        "tool": "get_country_by_code",
+        "checked_at": "2026-12-23T22:43:29+00:00"
+      }
+    ]
+  },
+  "pipeworx-crossref": {
+    "name": "Pipeworx Crossref",
+    "card": "https://olkot.com/resources/pipeworx-crossref",
+    "samples": [
+      {
+        "action": "lookup_doi",
+        "scope": "Resolve DOI to publication title",
+        "tool": "get_work",
+        "checked_at": "2026-12-23T22:42:48+00:00"
+      }
+    ]
+  },
+  "pipeworx-dockerhub": {
+    "name": "Pipeworx Docker Hub",
+    "card": "https://olkot.com/resources/pipeworx-dockerhub",
+    "samples": [
+      {
+        "action": "get_container_image_tag_platforms",
+        "scope": "Check Docker Hub tag platforms",
+        "tool": "get_tag_details",
+        "checked_at": "2026-12-23T22:43:31+00:00"
+      }
+    ]
+  },
+  "pipeworx-github": {
+    "name": "Pipeworx GitHub",
+    "card": "https://olkot.com/resources/pipeworx-github",
+    "samples": [
+      {
+        "action": "get_repository_metadata",
+        "scope": "GitHub public repository summary, stars and forks",
+        "tool": "get_repo",
+        "checked_at": "2026-12-23T22:42:42+00:00"
+      },
+      {
+        "action": "get_public_release",
+        "scope": "First public GitHub release in listing order, including prereleases",
+        "tool": "get_releases",
+        "checked_at": "2026-12-24T01:45:51+00:00"
+      }
+    ]
+  },
+  "pipeworx-npm": {
+    "name": "Pipeworx npm",
+    "card": "https://olkot.com/resources/pipeworx-npm",
+    "samples": [
+      {
+        "action": "list_package_versions",
+        "scope": "Read npm distribution tags for an unscoped package",
+        "tool": "npm_list_versions",
+        "checked_at": "2026-12-23T22:42:57+00:00"
+      }
+    ]
+  },
+  "pipeworx-ocrspace": {
+    "name": "Pipeworx OCR.space",
+    "card": "https://olkot.com/resources/pipeworx-ocrspace",
+    "samples": [
+      {
+        "action": "ocr_image",
+        "scope": "Read printed English text from a public image URL",
+        "tool": "extract_text",
+        "checked_at": "2026-12-24T03:52:10+00:00"
+      }
+    ]
+  },
+  "pipeworx-pypi": {
+    "name": "Pipeworx PyPI",
+    "card": "https://olkot.com/resources/pipeworx-pypi",
+    "samples": [
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "get_package_version",
+        "checked_at": "2026-12-23T22:42:54+00:00"
+      }
+    ]
+  },
+  "pipeworx-web-fetch": {
+    "name": "Pipeworx Web Fetch",
+    "card": "https://olkot.com/resources/pipeworx-web-fetch",
+    "samples": [
+      {
+        "action": "list_repository_contributors",
+        "scope": "Read the first five contributors to a public GitHub repository and their contribution counts",
+        "tool": "fetch_url",
+        "checked_at": "2026-12-24T03:51:54+00:00"
+      },
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "fetch_url",
+        "checked_at": "2026-12-24T03:53:10+00:00"
+      },
+      {
+        "action": "get_crate_metadata",
+        "scope": "Read a public Rust crate from https://crates.io/api/v1/crates/{name}. Use crate.max_stable_version for the latest stable version.",
+        "tool": "fetch_url",
+        "checked_at": "2026-12-24T00:45:22+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read https://api.github.com/repos/{owner}/{repo}/releases/latest for the public stable release tag and publication date. Excludes drafts and prereleases.",
+        "tool": "fetch_url",
+        "checked_at": "2026-12-24T00:45:26+00:00"
+      },
+      {
+        "action": "get_public_release",
+        "scope": "First public GitHub release in listing order, including prereleases",
+        "tool": "fetch_url",
+        "checked_at": "2026-12-24T01:45:53+00:00"
+      }
+    ]
+  },
+  "programmes-net": {
+    "name": "Programmes.net",
+    "card": "https://olkot.com/resources/programmes-net",
+    "samples": [
+      {
+        "action": "format_json",
+        "scope": "Pretty-print one public JSON object",
+        "tool": "json",
+        "checked_at": "2026-12-23T22:43:00+00:00"
+      },
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "json",
+        "checked_at": "2026-12-23T22:43:04+00:00"
+      },
+      {
+        "action": "convert_timestamp",
+        "scope": "Convert Unix seconds to a UTC date",
+        "tool": "timestamp",
+        "checked_at": "2026-12-23T22:43:07+00:00"
+      },
+      {
+        "action": "convert_datetime_to_epoch",
+        "scope": "convert datetime to epoch",
+        "tool": "timestamp",
+        "checked_at": "2026-12-23T22:43:52+00:00"
+      },
+      {
+        "action": "minify_json",
+        "scope": "Compact a public JSON object",
+        "tool": "json",
+        "checked_at": "2026-12-24T18:06:08+00:00"
+      }
+    ]
+  },
+  "protogrid": {
+    "name": "ProtoGrid",
+    "card": "https://olkot.com/resources/protogrid",
+    "samples": [
+      {
+        "action": "search_mcp_servers",
+        "scope": "search mcp servers",
+        "tool": "search",
+        "checked_at": "2026-12-24T06:05:47+00:00"
+      }
+    ]
+  },
+  "pulsix-intelligence": {
+    "name": "Pulsix Intelligence",
+    "card": "https://olkot.com/resources/pulsix-intelligence",
+    "samples": [
+      {
+        "action": "resolve_us_landmark",
+        "scope": "resolve us landmark",
+        "tool": "resolve_place",
+        "checked_at": "2026-12-24T05:41:09+00:00"
+      }
+    ]
+  },
+  "pypimap": {
+    "name": "PyPIMap",
+    "card": "https://olkot.com/resources/pypimap",
+    "samples": [
+      {
+        "action": "search_packages",
+        "scope": "Search PyPIMap by Python package name",
+        "tool": "search_packages",
+        "checked_at": "2026-12-23T17:13:25+00:00"
+      }
+    ]
+  },
+  "quantforge-markdown": {
+    "name": "QuantForge HTML to Markdown",
+    "card": "https://olkot.com/resources/quantforge-markdown",
+    "samples": [
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_to_llm_markdown",
+        "checked_at": "2026-12-24T06:05:23+00:00"
+      }
+    ]
+  },
+  "quickcoderhub": {
+    "name": "QuickCoderHub",
+    "card": "https://olkot.com/resources/quickcoderhub",
+    "samples": [
+      {
+        "action": "optimize_svg",
+        "scope": "optimize svg",
+        "tool": "svg_optimize",
+        "checked_at": "2026-12-24T02:35:59+00:00"
+      }
+    ]
+  },
+  "random-color-generator": {
+    "name": "Random Color Generator",
+    "card": "https://olkot.com/resources/random-color-generator",
+    "samples": [
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "check_wcag_contrast",
+        "checked_at": "2026-12-23T22:44:06+00:00"
+      }
+    ]
+  },
+  "readient": {
+    "name": "Readient",
+    "card": "https://olkot.com/resources/readient",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "page_to_markdown",
+        "checked_at": "2026-12-24T02:39:51+00:00"
+      },
+      {
+        "action": "get_github_issue_count",
+        "scope": "get github issue count",
+        "tool": "page_to_markdown",
+        "checked_at": "2026-12-24T02:39:53+00:00"
+      },
+      {
+        "action": "public_page_markdown",
+        "scope": "public page markdown",
+        "tool": "page_to_markdown",
+        "checked_at": "2026-12-24T06:06:17+00:00"
+      }
+    ]
+  },
+  "readm3": {
+    "name": "ReadM3",
+    "card": "https://olkot.com/resources/readm3",
+    "samples": [
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:54+00:00"
+      },
+      {
+        "action": "get_composer_version",
+        "scope": "Read version information from Packagist.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:56+00:00"
+      },
+      {
+        "action": "get_github_issue_count",
+        "scope": "get github issue count",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:39:58+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read the latest stable GitHub release tag",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:00+00:00"
+      },
+      {
+        "action": "get_merged_pulls",
+        "scope": "get merged pulls",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:02+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:03+00:00"
+      },
+      {
+        "action": "get_npm_license",
+        "scope": "get npm license",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:05+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:06+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:08+00:00"
+      },
+      {
+        "action": "list_open_pull_requests",
+        "scope": "Read open pull requests on a GitHub project page.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:10+00:00"
+      },
+      {
+        "action": "list_repository_branches",
+        "scope": "list repository branches",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:11+00:00"
+      },
+      {
+        "action": "list_repository_commits",
+        "scope": "list repository commits",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:13+00:00"
+      },
+      {
+        "action": "list_repository_tags",
+        "scope": "Read recent release tags from a public GitHub tags page.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:15+00:00"
+      },
+      {
+        "action": "get_repository_readme",
+        "scope": "get repository readme",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:17+00:00"
+      },
+      {
+        "action": "read_robots_txt",
+        "scope": "Read a public website robots.txt file.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:40:18+00:00"
+      },
+      {
+        "action": "extract_pdf_text",
+        "scope": "Text from a public PDF, Markdown or OCR allowed",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:06:31+00:00"
+      },
+      {
+        "action": "get_maven_versions",
+        "scope": "get maven versions",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:06:51+00:00"
+      },
+      {
+        "action": "lookup_book_by_isbn",
+        "scope": "lookup book by isbn",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:08:13+00:00"
+      },
+      {
+        "action": "check_service_outage",
+        "scope": "check service outage",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T06:06:20+00:00"
+      },
+      {
+        "action": "get_japan_stock_bars",
+        "scope": "Daily Tokyo stock prices and volume",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T06:06:24+00:00"
+      }
+    ]
+  },
+  "realuptime": {
+    "name": "RealUptime",
+    "card": "https://olkot.com/resources/realuptime",
+    "samples": [
+      {
+        "action": "check_service_outage",
+        "scope": "check service outage",
+        "tool": "is_service_down",
+        "checked_at": "2026-12-24T05:23:31+00:00"
+      }
+    ]
+  },
+  "redbison": {
+    "name": "RedBison",
+    "card": "https://olkot.com/resources/redbison",
+    "samples": [
+      {
+        "action": "encode_base64",
+        "scope": "Encode short text as Base64.",
+        "tool": "base64_encode",
+        "checked_at": "2026-12-24T02:37:41+00:00"
+      },
+      {
+        "action": "encode_url",
+        "scope": "Percent encode a query component.",
+        "tool": "url_encode",
+        "checked_at": "2026-12-24T02:37:42+00:00"
+      },
+      {
+        "action": "diff_text",
+        "scope": "Compare two plain text snippets by line.",
+        "tool": "text_diff",
+        "checked_at": "2026-12-24T02:37:47+00:00"
+      },
+      {
+        "action": "toml_to_json",
+        "scope": "Convert TOML to JSON.",
+        "tool": "toml_convert",
+        "checked_at": "2026-12-24T02:37:56+00:00"
+      },
+      {
+        "action": "format_xml",
+        "scope": "format xml",
+        "tool": "xml_beautify",
+        "checked_at": "2026-12-24T02:37:58+00:00"
+      },
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_diff",
+        "checked_at": "2026-12-24T02:37:58+00:00"
+      },
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "timezone_convert",
+        "checked_at": "2026-12-24T02:40:21+00:00"
+      },
+      {
+        "action": "decode_base64",
+        "scope": "decode base64",
+        "tool": "base64_decode",
+        "checked_at": "2026-12-24T02:40:22+00:00"
+      },
+      {
+        "action": "decode_url",
+        "scope": "decode url",
+        "tool": "url_decode",
+        "checked_at": "2026-12-24T02:40:23+00:00"
+      },
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "css_gradient",
+        "checked_at": "2026-12-24T02:40:24+00:00"
+      },
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "json_to_yaml",
+        "checked_at": "2026-12-24T02:40:24+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-24T02:40:25+00:00"
+      },
+      {
+        "action": "generate_cron_expression",
+        "scope": "generate cron expression",
+        "tool": "cron_build",
+        "checked_at": "2026-12-24T02:40:59+00:00"
+      },
+      {
+        "action": "minify_css",
+        "scope": "minify css",
+        "tool": "css_beautify",
+        "checked_at": "2026-12-24T02:40:59+00:00"
+      },
+      {
+        "action": "generate_color_palette",
+        "scope": "generate color palette",
+        "tool": "color_palette",
+        "checked_at": "2026-12-24T02:41:05+00:00"
+      },
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "remove_duplicate_lines",
+        "checked_at": "2026-12-24T17:33:07+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "markdown_table",
+        "checked_at": "2026-12-24T17:33:14+00:00"
+      },
+      {
+        "action": "lookup_http_status",
+        "scope": "lookup http status",
+        "tool": "http_status",
+        "checked_at": "2026-12-24T17:33:18+00:00"
+      },
+      {
+        "action": "lookup_mime_type",
+        "scope": "lookup mime type",
+        "tool": "mime_lookup",
+        "checked_at": "2026-12-24T17:33:25+00:00"
+      },
+      {
+        "action": "explain_chmod",
+        "scope": "explain chmod",
+        "tool": "chmod_convert",
+        "checked_at": "2026-12-24T17:33:28+00:00"
+      },
+      {
+        "action": "convert_identifier_case",
+        "scope": "convert identifier case",
+        "tool": "case_convert",
+        "checked_at": "2026-12-24T17:33:32+00:00"
+      },
+      {
+        "action": "convert_number_base",
+        "scope": "convert number base",
+        "tool": "number_base_convert",
+        "checked_at": "2026-12-24T17:33:35+00:00"
+      },
+      {
+        "action": "encode_morse",
+        "scope": "encode morse",
+        "tool": "morse_code",
+        "checked_at": "2026-12-24T17:33:39+00:00"
+      },
+      {
+        "action": "nato_phonetic",
+        "scope": "nato phonetic",
+        "tool": "nato_phonetic",
+        "checked_at": "2026-12-24T17:33:43+00:00"
+      },
+      {
+        "action": "normalize_spaces",
+        "scope": "normalize spaces",
+        "tool": "remove_extra_spaces",
+        "checked_at": "2026-12-24T17:33:48+00:00"
+      }
+    ]
+  },
+  "remote-mcp-registry": {
+    "name": "Remote MCP Registry",
+    "card": "https://olkot.com/resources/remote-mcp-registry",
+    "samples": [
+      {
+        "action": "search_mcp_servers",
+        "scope": "search mcp servers",
+        "tool": "ListMCPServers",
+        "checked_at": "2026-12-24T06:05:49+00:00"
+      }
+    ]
+  },
+  "renderforge": {
+    "name": "RenderForge",
+    "card": "https://olkot.com/resources/renderforge",
+    "samples": [
+      {
+        "action": "extract_openapi_operation",
+        "scope": "Inspect paths in a public OpenAPI JSON document",
+        "tool": "url_to_markdown",
+        "checked_at": "2026-12-23T22:43:26+00:00"
+      },
+      {
+        "action": "get_viewport_screenshot",
+        "scope": "get viewport screenshot",
+        "tool": "website_screenshot",
+        "checked_at": "2026-12-24T00:44:53+00:00"
+      },
+      {
+        "action": "extract_pdf_text",
+        "scope": "Text from a public PDF, Markdown or OCR allowed",
+        "tool": "doc_to_markdown",
+        "checked_at": "2026-12-24T02:41:01+00:00"
+      }
+    ]
+  },
+  "rentley-pdf": {
+    "name": "Rentley PDF MCP",
+    "card": "https://olkot.com/resources/rentley-pdf",
+    "samples": [
+      {
+        "action": "extract_pdf_tables",
+        "scope": "Extract a flat table from a public digital PDF. Check the requested format.",
+        "tool": "extract_pdf_tables",
+        "checked_at": "2026-12-24T03:53:00+00:00"
+      },
+      {
+        "action": "extract_pdf_text",
+        "scope": "Text from a public PDF, Markdown or OCR allowed",
+        "tool": "pdf_to_markdown",
+        "checked_at": "2026-12-24T04:06:38+00:00"
+      }
+    ]
+  },
+  "rnv-color": {
+    "name": "RNV Color",
+    "card": "https://olkot.com/resources/rnv-color",
+    "samples": [
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "contrast_check",
+        "checked_at": "2026-12-23T22:44:07+00:00"
+      }
+    ]
+  },
+  "rogala": {
+    "name": "Rogala",
+    "card": "https://olkot.com/resources/rogala",
+    "samples": [
+      {
+        "action": "validate_llms_txt",
+        "scope": "validate llms txt",
+        "tool": "validate_llms_txt",
+        "checked_at": "2026-12-24T02:36:43+00:00"
+      }
+    ]
+  },
+  "scholar-sidekick": {
+    "name": "Scholar Sidekick",
+    "card": "https://olkot.com/resources/scholar-sidekick",
+    "samples": [
+      {
+        "action": "lookup_doi",
+        "scope": "Resolve DOI to publication title",
+        "tool": "resolveIdentifier",
+        "checked_at": "2026-12-23T22:42:45+00:00"
+      }
+    ]
+  },
+  "searchcode": {
+    "name": "Searchcode",
+    "card": "https://olkot.com/resources/searchcode",
+    "samples": [
+      {
+        "action": "read_repository_file",
+        "scope": "read repository file",
+        "tool": "code_get_file",
+        "checked_at": "2026-12-24T02:37:17+00:00"
+      },
+      {
+        "action": "list_repository_files",
+        "scope": "list repository files",
+        "tool": "code_file_tree",
+        "checked_at": "2026-12-24T02:41:35+00:00"
+      }
+    ]
+  },
+  "seedtools": {
+    "name": "SeedTools",
+    "card": "https://olkot.com/resources/seedtools",
+    "samples": [
+      {
+        "action": "expand_recurrence",
+        "scope": "expand recurrence",
+        "tool": "rrule_expand",
+        "checked_at": "2026-12-24T02:36:20+00:00"
+      }
+    ]
+  },
+  "semverkit": {
+    "name": "SemverKit",
+    "card": "https://olkot.com/resources/semverkit",
+    "samples": [
+      {
+        "action": "compare_semver_upgrade",
+        "scope": "Classify an upgrade between two numeric semantic versions",
+        "tool": "compare_versions",
+        "checked_at": "2026-12-24T06:05:29+00:00"
+      }
+    ]
+  },
+  "sidetrip": {
+    "name": "Sidetrip GitHub",
+    "card": "https://olkot.com/resources/sidetrip",
+    "samples": [
+      {
+        "action": "get_public_release",
+        "scope": "First public GitHub release in listing order, including prereleases",
+        "tool": "list_releases",
+        "checked_at": "2026-12-23T17:45:08+00:00"
+      },
+      {
+        "action": "get_repository_metadata",
+        "scope": "GitHub public repository summary, stars and forks",
+        "tool": "get_repository",
+        "checked_at": "2026-12-23T17:45:09+00:00"
+      },
+      {
+        "action": "get_repository_readme",
+        "scope": "get repository readme",
+        "tool": "get_readme",
+        "checked_at": "2026-12-24T02:39:18+00:00"
+      },
+      {
+        "action": "list_repository_issues",
+        "scope": "list repository issues",
+        "tool": "list_open_issues",
+        "checked_at": "2026-12-24T02:39:19+00:00"
+      },
+      {
+        "action": "list_repository_releases",
+        "scope": "list repository releases",
+        "tool": "list_releases",
+        "checked_at": "2026-12-24T02:41:02+00:00"
+      }
+    ]
+  },
+  "siren-affiliates": {
+    "name": "Siren Affiliates",
+    "card": "https://olkot.com/resources/siren-affiliates",
+    "samples": [
+      {
+        "action": "search_affiliate_guides",
+        "scope": "search affiliate guides",
+        "tool": "search_knowledge",
+        "checked_at": "2026-12-24T05:41:13+00:00"
+      }
+    ]
+  },
+  "skillagent": {
+    "name": "SkillAgent",
+    "card": "https://olkot.com/resources/skillagent",
+    "samples": [
+      {
+        "action": "search_agent_skills",
+        "scope": "search agent skills",
+        "tool": "search_skills",
+        "checked_at": "2026-12-24T06:05:57+00:00"
+      }
+    ]
+  },
+  "slf-guardian": {
+    "name": "SLF Guardian",
+    "card": "https://olkot.com/resources/slf-guardian",
+    "samples": [
+      {
+        "action": "screen_public_prompt",
+        "scope": "screen public prompt",
+        "tool": "check_prompt",
+        "checked_at": "2026-12-24T05:41:16+00:00"
+      }
+    ]
+  },
+  "snap-screenshots": {
+    "name": "Snap Screenshots",
+    "card": "https://olkot.com/resources/snap-screenshots",
+    "samples": [
+      {
+        "action": "get_desktop_screenshot_link",
+        "scope": "Public temporary link to a 1920x1080 desktop viewport PNG",
+        "tool": "take_screenshot",
+        "checked_at": "2026-12-24T04:07:56+00:00"
+      },
+      {
+        "action": "get_viewport_screenshot",
+        "scope": "get viewport screenshot",
+        "tool": "take_screenshot",
+        "checked_at": "2026-12-24T04:08:24+00:00"
+      }
+    ]
+  },
+  "souus-tools": {
+    "name": "Souus Tools",
+    "card": "https://olkot.com/resources/souus-tools",
+    "samples": [
+      {
+        "action": "format_sql",
+        "scope": "format sql",
+        "tool": "format-sql",
+        "checked_at": "2026-12-23T22:44:01+00:00"
+      }
+    ]
+  },
+  "specforge": {
+    "name": "SpecForge",
+    "card": "https://olkot.com/resources/specforge",
+    "samples": [
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "diff_openapi_specs",
+        "checked_at": "2026-12-24T02:37:11+00:00"
+      }
+    ]
+  },
+  "spintax-net": {
+    "name": "Spintax Net",
+    "card": "https://olkot.com/resources/spintax-net",
+    "samples": [
+      {
+        "action": "expand_text_template",
+        "scope": "expand text template",
+        "tool": "render_spintax",
+        "checked_at": "2026-12-24T02:37:10+00:00"
+      }
+    ]
+  },
+  "splitfetch": {
+    "name": "SplitFetch",
+    "card": "https://olkot.com/resources/splitfetch",
+    "samples": [
+      {
+        "action": "estimate_workflow_cost",
+        "scope": "estimate workflow cost",
+        "tool": "check_workflow",
+        "checked_at": "2026-12-24T02:37:09+00:00"
+      }
+    ]
+  },
+  "spook-seo": {
+    "name": "Spook SEO",
+    "card": "https://olkot.com/resources/spook-seo",
+    "samples": [
+      {
+        "action": "generate_json_ld",
+        "scope": "Organization",
+        "tool": "schema-generator",
+        "checked_at": "2026-12-24T02:36:50+00:00"
+      }
+    ]
+  },
+  "sql-ai-dev": {
+    "name": "SQL AI Dev",
+    "card": "https://olkot.com/resources/sql-ai-dev",
+    "samples": [
+      {
+        "action": "validate_sql",
+        "scope": "validate sql",
+        "tool": "validate_sql",
+        "checked_at": "2026-12-24T02:35:50+00:00"
+      }
+    ]
+  },
+  "stackhal": {
+    "name": "StackHal",
+    "card": "https://olkot.com/resources/stackhal",
+    "samples": [
+      {
+        "action": "translate_regex",
+        "scope": "translate regex",
+        "tool": "transpile_regex_engine",
+        "checked_at": "2026-12-24T02:35:44+00:00"
+      }
+    ]
+  },
+  "stocklake": {
+    "name": "Stocklake",
+    "card": "https://olkot.com/resources/stocklake",
+    "samples": [
+      {
+        "action": "get_stock_bars",
+        "scope": "Recent daily closing prices for a US equity",
+        "tool": "get_stock_history",
+        "checked_at": "2026-12-23T22:44:33+00:00"
+      }
+    ]
+  },
+  "stormap": {
+    "name": "Stormap",
+    "card": "https://olkot.com/resources/stormap",
+    "samples": [
+      {
+        "action": "get_crate_metadata",
+        "scope": "Read a public Rust crate from https://crates.io/api/v1/crates/{name}. Use crate.max_stable_version for the latest stable version.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:41:15+00:00"
+      },
+      {
+        "action": "get_head_commit",
+        "scope": "get head commit",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:41:16+00:00"
+      },
+      {
+        "action": "get_package_metadata",
+        "scope": "Docker Hub official images",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:41:17+00:00"
+      },
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:41:18+00:00"
+      },
+      {
+        "action": "list_repository_contributors",
+        "scope": "Read the first five contributors to a public GitHub repository and their contribution counts",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T02:41:19+00:00"
+      },
+      {
+        "action": "get_maven_versions",
+        "scope": "get maven versions",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:06:52+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read https://api.github.com/repos/{owner}/{repo}/releases/latest for the public stable release tag and publication date. Excludes drafts and prereleases.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:06:57+00:00"
+      },
+      {
+        "action": "get_github_issue_count",
+        "scope": "get github issue count",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:03+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:28+00:00"
+      },
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:31+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:33+00:00"
+      },
+      {
+        "action": "get_npm_license",
+        "scope": "get npm license",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:35+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:37+00:00"
+      },
+      {
+        "action": "get_nuget_versions",
+        "scope": "List published NuGet package versions.",
+        "tool": "read_url",
+        "checked_at": "2026-12-24T04:07:40+00:00"
+      }
+    ]
+  },
+  "subtitle-tools": {
+    "name": "Subtitle Tools",
+    "card": "https://olkot.com/resources/subtitle-tools",
+    "samples": [
+      {
+        "action": "convert_subtitles",
+        "scope": "convert subtitles",
+        "tool": "convert_subtitle",
+        "checked_at": "2026-12-24T02:36:24+00:00"
+      },
+      {
+        "action": "retime_subtitles",
+        "scope": "retime subtitles",
+        "tool": "retime_subtitles",
+        "checked_at": "2026-12-24T02:36:25+00:00"
+      }
+    ]
+  },
+  "tailwind-shades": {
+    "name": "Tailwind Shades",
+    "card": "https://olkot.com/resources/tailwind-shades",
+    "samples": [
+      {
+        "action": "color_conversion",
+        "scope": "Hex color to RGB",
+        "tool": "convert_color",
+        "checked_at": "2026-12-23T22:44:03+00:00"
+      }
+    ]
+  },
+  "tanod-html": {
+    "name": "Tanod HTML",
+    "card": "https://olkot.com/resources/tanod-html",
+    "samples": [
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_to_text",
+        "checked_at": "2026-12-24T02:36:01+00:00"
+      }
+    ]
+  },
+  "terlihat": {
+    "name": "Terlihat",
+    "card": "https://olkot.com/resources/terlihat",
+    "samples": [
+      {
+        "action": "check_sitemap",
+        "scope": "check sitemap",
+        "tool": "check_sitemap",
+        "checked_at": "2026-12-24T02:36:40+00:00"
+      }
+    ]
+  },
+  "tickerinside": {
+    "name": "TickerInside",
+    "card": "https://olkot.com/resources/tickerinside",
+    "samples": [
+      {
+        "action": "get_etf_holdings",
+        "scope": "US ETF top holdings with an as-of date",
+        "tool": "get_etf_holdings",
+        "checked_at": "2026-12-23T22:43:13+00:00"
+      }
+    ]
+  },
+  "tidydata-tools": {
+    "name": "TidyData Tools",
+    "card": "https://olkot.com/resources/tidydata-tools",
+    "samples": [
+      {
+        "action": "extract_html_links",
+        "scope": "extract html links",
+        "tool": "extract_links",
+        "checked_at": "2026-12-24T02:36:46+00:00"
+      }
+    ]
+  },
+  "tidytools": {
+    "name": "TidyTools",
+    "card": "https://olkot.com/resources/tidytools",
+    "samples": [
+      {
+        "action": "convert_html_pdf",
+        "scope": "Render a public webpage URL to PDF",
+        "tool": "pdf_url",
+        "checked_at": "2026-12-23T22:43:20+00:00"
+      },
+      {
+        "action": "extract_page",
+        "scope": "Text of a public webpage",
+        "tool": "smart_fetch",
+        "checked_at": "2026-12-23T22:44:20+00:00"
+      },
+      {
+        "action": "ocr_image",
+        "scope": "Read printed English text from a public image URL",
+        "tool": "ocr_image",
+        "checked_at": "2026-12-24T03:52:07+00:00"
+      }
+    ]
+  },
+  "tinytoolstack": {
+    "name": "TinyToolStack",
+    "card": "https://olkot.com/resources/tinytoolstack",
+    "samples": [
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-24T02:36:08+00:00"
+      }
+    ]
+  },
+  "toolbox24": {
+    "name": "Toolbox24",
+    "card": "https://olkot.com/resources/toolbox24",
+    "samples": [
+      {
+        "action": "convert_units",
+        "scope": "convert units",
+        "tool": "convert_units",
+        "checked_at": "2026-12-23T22:43:59+00:00"
+      }
+    ]
+  },
+  "toolrator": {
+    "name": "Toolrator",
+    "card": "https://olkot.com/resources/toolrator",
+    "samples": [
+      {
+        "action": "search_mcp_servers",
+        "scope": "search mcp servers",
+        "tool": "search_catalog",
+        "checked_at": "2026-12-24T05:23:41+00:00"
+      }
+    ]
+  },
+  "toolshield-actions": {
+    "name": "ToolShield Actions",
+    "card": "https://olkot.com/resources/toolshield-actions",
+    "samples": [
+      {
+        "action": "check_ci_workflow",
+        "scope": "check ci workflow",
+        "tool": "audit_github_actions",
+        "checked_at": "2026-12-24T02:37:37+00:00"
+      }
+    ]
+  },
+  "tronbrowser": {
+    "name": "TronBrowser",
+    "card": "https://olkot.com/resources/tronbrowser",
+    "samples": [
+      {
+        "action": "get_crate_metadata",
+        "scope": "Read a public Rust crate from https://crates.io/api/v1/crates/{name}. Use crate.max_stable_version for the latest stable version.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:06+00:00"
+      },
+      {
+        "action": "get_go_version",
+        "scope": "Read the latest Go module version from the public proxy.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:08+00:00"
+      },
+      {
+        "action": "get_head_commit",
+        "scope": "get head commit",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:09+00:00"
+      },
+      {
+        "action": "get_package_metadata",
+        "scope": "Docker Hub official images",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:11+00:00"
+      },
+      {
+        "action": "list_builds",
+        "scope": "Read the last two runs of a public GitHub repository via the GitHub Actions API",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:13+00:00"
+      },
+      {
+        "action": "list_repository_contributors",
+        "scope": "Read the first five contributors to a public GitHub repository and their contribution counts",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T02:41:14+00:00"
+      },
+      {
+        "action": "get_maven_versions",
+        "scope": "get maven versions",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:06:53+00:00"
+      },
+      {
+        "action": "get_github_release",
+        "scope": "Read https://api.github.com/repos/{owner}/{repo}/releases/latest for the public stable release tag and publication date. Excludes drafts and prereleases.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:06:58+00:00"
+      },
+      {
+        "action": "get_github_issue_count",
+        "scope": "get github issue count",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:02+00:00"
+      },
+      {
+        "action": "list_repository_commits",
+        "scope": "list repository commits",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:11+00:00"
+      },
+      {
+        "action": "list_repository_tags",
+        "scope": "Read recent release tags from a public GitHub tags page.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:14+00:00"
+      },
+      {
+        "action": "get_container_image_tag_platforms",
+        "scope": "Check Docker Hub tag platforms",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:26+00:00"
+      },
+      {
+        "action": "get_npm_dependencies",
+        "scope": "Read npm version metadata including runtime dependencies.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:30+00:00"
+      },
+      {
+        "action": "get_package_dependencies",
+        "scope": "Read declared dependencies for an exact PyPI release",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:32+00:00"
+      },
+      {
+        "action": "get_package_downloads",
+        "scope": "Get the last week of npm download counts.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:34+00:00"
+      },
+      {
+        "action": "get_npm_license",
+        "scope": "get npm license",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:36+00:00"
+      },
+      {
+        "action": "get_ruby_version",
+        "scope": "Read the latest gem version from RubyGems.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:39+00:00"
+      },
+      {
+        "action": "get_nuget_versions",
+        "scope": "List published NuGet package versions.",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:07:41+00:00"
+      },
+      {
+        "action": "get_inflation_series",
+        "scope": "get inflation series",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:08:07+00:00"
+      },
+      {
+        "action": "get_crypto_quote_cad",
+        "scope": "get crypto quote cad",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:08:10+00:00"
+      },
+      {
+        "action": "lookup_book_by_isbn",
+        "scope": "lookup book by isbn",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:08:15+00:00"
+      },
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T04:08:18+00:00"
+      },
+      {
+        "action": "get_japan_stock_bars",
+        "scope": "Daily Tokyo stock prices and volume",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T06:06:22+00:00"
+      },
+      {
+        "action": "get_stock_bars",
+        "scope": "Five-day US equity chart with daily closing prices",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-24T06:06:25+00:00"
+      }
+    ]
+  },
+  "trysquare": {
+    "name": "TrySquare",
+    "card": "https://olkot.com/resources/trysquare",
+    "samples": [
+      {
+        "action": "bibtex_to_ris",
+        "scope": "bibtex to ris",
+        "tool": "convert_bibliography",
+        "checked_at": "2026-12-24T02:36:29+00:00"
+      }
+    ]
+  },
+  "unitwakes": {
+    "name": "UnitWakes",
+    "card": "https://olkot.com/resources/unitwakes",
+    "samples": [
+      {
+        "action": "explain_cron",
+        "scope": "Explain a standard five-field cron schedule",
+        "tool": "explain_cron",
+        "checked_at": "2026-12-24T04:08:24+00:00"
+      }
+    ]
+  },
+  "usesignal": {
+    "name": "UseSignal",
+    "card": "https://olkot.com/resources/usesignal",
+    "samples": [
+      {
+        "action": "test_regex",
+        "scope": "test regex",
+        "tool": "usesignal_test_regex",
+        "checked_at": "2026-12-24T02:35:39+00:00"
+      }
+    ]
+  },
+  "utility-converter": {
+    "name": "Utility Converter",
+    "card": "https://olkot.com/resources/utility-converter",
+    "samples": [
+      {
+        "action": "convert_timestamp",
+        "scope": "Convert Unix seconds to a UTC date",
+        "tool": "convert_timestamp",
+        "checked_at": "2026-12-23T22:43:06+00:00"
+      },
+      {
+        "action": "convert_units",
+        "scope": "convert units",
+        "tool": "convert_units",
+        "checked_at": "2026-12-24T00:45:07+00:00"
+      }
+    ]
+  },
+  "vetosql": {
+    "name": "VetoSQL",
+    "card": "https://olkot.com/resources/vetosql",
+    "samples": [
+      {
+        "action": "lint_sql",
+        "scope": "lint sql",
+        "tool": "analyze_sql",
+        "checked_at": "2026-12-24T02:35:45+00:00"
+      }
+    ]
+  },
+  "video-script-extractor": {
+    "name": "Video Script Extractor",
+    "card": "https://olkot.com/resources/video-script-extractor",
+    "samples": [
+      {
+        "action": "retime_subtitles",
+        "scope": "retime subtitles",
+        "tool": "shift_srt_timestamps",
+        "checked_at": "2026-12-24T02:36:25+00:00"
+      }
+    ]
+  },
+  "voiddo-utilities": {
+    "name": "Voiddo Utilities",
+    "card": "https://olkot.com/resources/voiddo-utilities",
+    "samples": [
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "holidays_lookup",
+        "checked_at": "2026-12-24T06:05:31+00:00"
+      }
+    ]
+  },
+  "wagner-data-services": {
+    "name": "Wagner Data Services",
+    "card": "https://olkot.com/resources/wagner-data-services",
+    "samples": [
+      {
+        "action": "validate_shopify_csv",
+        "scope": "validate shopify csv",
+        "tool": "check_shopify_csv",
+        "checked_at": "2026-12-24T02:37:21+00:00"
+      }
+    ]
+  },
+  "warpsearch": {
+    "name": "WarpSearch",
+    "card": "https://olkot.com/resources/warpsearch",
+    "samples": [
+      {
+        "action": "estimate_warpsearch_cost",
+        "scope": "estimate warpsearch cost",
+        "tool": "estimate_search_cost",
+        "checked_at": "2026-12-24T05:41:31+00:00"
+      }
+    ]
+  },
+  "webchecks": {
+    "name": "Web Checks",
+    "card": "https://olkot.com/resources/webchecks",
+    "samples": [
+      {
+        "action": "check_web_accessibility",
+        "scope": "check web accessibility",
+        "tool": "check_accessibility",
+        "checked_at": "2026-12-24T05:41:28+00:00"
+      }
+    ]
+  },
+  "webshot": {
+    "name": "Webshot",
+    "card": "https://olkot.com/resources/webshot",
+    "samples": [
+      {
+        "action": "get_desktop_screenshot_link",
+        "scope": "Public temporary link to a 1920x1080 desktop viewport PNG",
+        "tool": "capture_sandbox_webshot",
+        "checked_at": "2026-12-24T01:45:39+00:00"
+      }
+    ]
+  },
+  "wordmeasure": {
+    "name": "WordMeasure",
+    "card": "https://olkot.com/resources/wordmeasure",
+    "samples": [
+      {
+        "action": "count_text",
+        "scope": "count text",
+        "tool": "count_text",
+        "checked_at": "2026-12-23T22:44:01+00:00"
+      }
+    ]
+  },
+  "workpaper": {
+    "name": "WorkPaper",
+    "card": "https://olkot.com/resources/workpaper",
+    "samples": [
+      {
+        "action": "lint_spreadsheet_formula",
+        "scope": "lint spreadsheet formula",
+        "tool": "validate_formula",
+        "checked_at": "2026-12-24T02:36:10+00:00"
+      }
+    ]
+  }
+}

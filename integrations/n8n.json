@@ -1,0 +1,68 @@
+{
+  "name": "Check a public PyPI release with OLKOT",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Start manually",
+      "position": [
+        0,
+        0
+      ],
+      "id": "00560be8-4395-4c18-87c3-25c10dd9c2d2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"q\": \"What is the newest version of openpyxl on PyPI for our spreadsheet worker?\", \"mode\": \"call\"}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Get OLKOT plan",
+      "position": [
+        260,
+        0
+      ],
+      "id": "68936a19-5e89-4b56-9c81-b636874d7270"
+    }
+  ],
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Get OLKOT plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
