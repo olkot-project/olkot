@@ -341,6 +341,16 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                     # A second reader cannot change a missing or forbidden document.
                     # Do not disable this endpoint for unrelated sites.
                     raise ReadFailure(upstream)
+            # A provider can wrap a truncated upstream 429 in a JSON parser error.
+            # Never classify arbitrary code snippets containing that string.
+            if (action=="search_code" and entry["id"]=="grep-app" and entry["tool"]=="searchGitHub"
+                    and entry["endpoint"]=="https://mcp.grep.app" and isinstance(value,dict)):
+                blocks=value.get("content")
+                if isinstance(blocks,list) and len(blocks)==1 and isinstance(blocks[0],dict):
+                    message=blocks[0].get("text")
+                    if isinstance(message,str) and re.fullmatch(
+                            r"""Unexpected token 'T', "Too Many R(?:equests)?"\.\.\. is not valid JSON""",message.strip()):
+                        raise ReadFailure("rate_limited")
             reason = response_failure(
                 value, public_fetch="url" in entry["arguments"],
                 require_complete=action in ("get_repository_readme", "list_repository_files", "extract_pdf_text"),

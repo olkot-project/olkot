@@ -41,5 +41,15 @@
       "package": "crewai",
       "check": "python -m integrations.check crewai"
     }
+  },
+  "remote_mcp": {
+    "url": "https://olkot.com/mcp",
+    "transport": "streamable-http",
+    "example": "remote-task.json",
+    "configurations": {
+      "vscode": "vscode-mcp.json",
+      "claude_code": "claude-mcp.json"
+    },
+    "automatic_execution": false
   }
 }

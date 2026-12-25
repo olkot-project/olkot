@@ -6,6 +6,10 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
+**Connect your coding agent directly.** [VS Code configuration](integrations/vscode-mcp.json) · [Claude Code setup](integrations/README.md#connect-a-coding-agent) · [Example tool arguments](integrations/remote-task.json)
+
+If a dependency lookup fails, ask your agent to find a replacement for one public package. Review the provider and its arguments before approving any call.
+
 **Try a workflow without a model or API key.** [Import an n8n workflow](integrations/README.md#start-with-a-manual-n8n-workflow) to review a PyPI upgrade or check CSV backup coverage. [Run an OpenAI Agents SDK, LangChain or CrewAI example](integrations/README.md#test-an-agent-integration) · [Integration index for agents](integrations/index.json)
 
 **Start with a task** · [Task collections](guides/collections.md) · [50 public examples](guides/README.md) · [Compare backup tools](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)

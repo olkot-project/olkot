@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "olkot": {
+      "type": "http",
+      "url": "https://olkot.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "search_resources",
+  "arguments": {
+    "q": "List dependencies of the npm package express@4.21.2",
+    "mode": "call",
+    "protocol": "MCP",
+    "ready_only": true
+  }
+}

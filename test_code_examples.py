@@ -61,3 +61,16 @@ class CodeExamples(unittest.TestCase):
         self.assertFalse(self.urls)
         self.assertEqual(explicit("useCallback(")[0],"sourcegraph")
         self.assertEqual(len(self.urls),1)
+
+    def test_upstream_limit_stops_retries(self):
+        from execution_feedback import ReadSession
+        calls=[]
+        session=ReadSession()
+        def call(entry):
+            calls.append(entry["id"])
+            return dict(content=[dict(type="text",text="""Unexpected token 'T', "Too Many R"... is not valid JSON""")])
+        for _ in range(2):
+            with self.assertRaises(ReadFailure) as error:
+                session.run_read(self.plan,call,approve=lambda *a:True,validate=lambda *a:True)
+            self.assertEqual(error.exception.reason,"rate_limited")
+        self.assertEqual(calls,["grep-app"])

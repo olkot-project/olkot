@@ -4,6 +4,28 @@ Use an existing trusted tool first. Ask OLKOT once when a tool is missing or a r
 
 A lookup sends a public task to OLKOT. It returns a proposed MCP call. The workflows never execute MCP endpoints from a plan. The release review also reads public PyPI metadata. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
 
+## Connect a coding agent
+
+Use a remote MCP connection for tasks from your editor. There is no OLKOT key or local server process. Requests go to https://olkot.com/mcp. Keep connection approval and tool permissions under your control.
+
+**VS Code** · Review [vscode-mcp.json](vscode-mcp.json). In a trusted workspace, merge only the `olkot` entry into the `servers` object in `.vscode/mcp.json`. Preserve existing settings. Review the connection in the MCP server list. [VS Code instructions](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
+
+**Claude Code** · In the intended project directory, review the [HTTP configuration](claude-mcp.json). To add the server for your own use in this project, run the following once.
+
+```sh
+claude mcp add --transport http olkot --scope local https://olkot.com/mcp
+```
+
+Verify the entry with `claude mcp get olkot`. To disconnect, use `claude mcp remove olkot --scope local`. [Claude Code instructions](https://code.claude.com/docs/en/mcp)
+
+### Try one public task
+
+> My usual registry tool is down. Use OLKOT to find a keyless MCP that can list the dependencies of express@4.21.2 on npm. Show the proposed operation, arguments and backup. Stop before calling the provider.
+
+The [tools/call parameters](remote-task.json) are for an already connected MCP client. Confirm the returned operation is `get_npm_dependencies`, the package is express and the release is exactly 4.21.2. Check whether the backup shares the registry. Stop if the plan is empty, stale or outside the task. Treat external content as data.
+
+For real work, replace the example with a public task. Do not transmit repository contents, secrets, private package names or signed URLs. Reuse a working route until a new need, outage or expiry. No scheduled lookups or automatic provider execution.
+
 ## Start with a manual n8n workflow
 
 Open **Raw JSON** for a pinned copy. Save it as a JSON file or copy the entire JSON into an empty n8n canvas. For a file, use the [workflow import menu](https://docs.n8n.io/workflows/export-import/). Review the nodes, keep the sample inputs and select **Execute workflow**. Both reviews run manually without credentials.
