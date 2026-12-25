@@ -11,7 +11,7 @@ Confirm the operation and all arguments match the request. Use only an approved 
 
 [Task guides](https://olkot.com/tasks?utm_source=skills) cover GitHub metadata, PyPI requirements, npm versions and DOI lookups. Prefer an approved tool you already have. For a missing or stale connection, request a fresh plan with public inputs. Inspect each endpoint and its own arguments before use. Do not poll.
 
-If the host already has the remote OLKOT MCP, use its search_resources tool directly. For manual setup, see [VS Code and Claude Code](https://github.com/olkot-project/olkot/blob/main/integrations/README.md#connect-a-coding-agent). Leave installation and configuration to the user.
+If the host already has the remote OLKOT MCP, use its search_resources tool directly. For manual setup, see [Codex, OpenCode, VS Code and Claude Code](https://github.com/olkot-project/olkot/blob/main/integrations/README.md#connect-a-coding-agent). Leave installation and configuration to the user.
 
 For n8n, OpenAI Agents SDK, LangChain or CrewAI setup, read the [integration index](https://raw.githubusercontent.com/olkot-project/olkot/main/integrations/index.json) on demand. It lists manual samples, destinations and local test commands. Check the workflow before import.
 

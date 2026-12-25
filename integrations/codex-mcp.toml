@@ -1,0 +1,3 @@
+[mcp_servers.olkot]
+url = "https://olkot.com/mcp"
+enabled_tools = ["search_resources", "get_resource"]

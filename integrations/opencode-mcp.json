@@ -1,0 +1,8 @@
+{
+  "mcp": {
+    "olkot": {
+      "type": "remote",
+      "url": "https://olkot.com/mcp"
+    }
+  }
+}

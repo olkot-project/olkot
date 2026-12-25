@@ -48,7 +48,9 @@
     "example": "remote-task.json",
     "configurations": {
       "vscode": "vscode-mcp.json",
-      "claude_code": "claude-mcp.json"
+      "claude_code": "claude-mcp.json",
+      "codex": "codex-mcp.toml",
+      "opencode": "opencode-mcp.json"
     },
     "automatic_execution": false
   }

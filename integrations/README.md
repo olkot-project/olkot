@@ -18,6 +18,14 @@ claude mcp add --transport http olkot --scope local https://olkot.com/mcp
 
 Verify the entry with `claude mcp get olkot`. To disconnect, use `claude mcp remove olkot --scope local`. [Claude Code instructions](https://code.claude.com/docs/en/mcp)
 
+### Codex
+
+To limit the connection to discovery and details, merge [this snippet](codex-mcp.toml) into the trusted project's `.codex/config.toml`. Keep a single `[mcp_servers.olkot]` section. Check `codex mcp get olkot` in that project. Remove the section to disconnect. [Codex MCP settings](https://developers.openai.com/codex/mcp/)
+
+### OpenCode
+
+Merge the `olkot` entry from [this example](opencode-mcp.json) into the `mcp` object of your project's `opencode.json`. Keep the other entries. Check the connection with `opencode mcp list`. Remove the entry to disconnect. [OpenCode remote MCP guide](https://opencode.ai/docs/mcp-servers/)
+
 ### Try one public task
 
 > My usual registry tool is down. Use OLKOT to find a keyless MCP that can list the dependencies of express@4.21.2 on npm. Show the proposed operation, arguments and backup. Stop before calling the provider.
