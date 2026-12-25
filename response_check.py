@@ -741,6 +741,45 @@ def document_status(entry,value):
                 return "issue_converted"
 
 
+def _census_point(entry, value, target):
+    from us_places import place_url, STATES
+    url=place_url(target["city"],target["state"])
+    if (not url or entry.get("id")!="readm3" or entry.get("tool")!="read_url"
+            or entry.get("arguments")!={"url":url} or not isinstance(value,dict)
+            or value.get("isError") or value.get("error")):
+        return False
+    blocks=value.get("content")
+    if not isinstance(blocks,list) or len(blocks)!=1 or not isinstance(blocks[0],dict):
+        return False
+    raw=blocks[0].get("text")
+    if not isinstance(raw,str) or len(raw)>16384:
+        return False
+    doc=raw.rsplit("\n\n",1)[-1]
+    info=value.get("structuredContent")
+    if (not isinstance(info,dict) or info.get("text")!=doc or info.get("url")!=url
+            or info.get("finalUrl")!=url or info.get("truncated") is not False
+            or info.get("kind")!="text" or info.get("mime")!="application/json"
+            or info.get("chars")!=len(doc) or info.get("bytes")!=len(doc.encode("utf-8","replace"))):
+        return False
+    if raw!=f"# query\n\nSource: {url} (text, {len(doc):,} characters)\n\n{doc}":
+        return False
+    try:
+        data=json.loads(doc)
+        if not isinstance(data,dict) or data.get("exceededTransferLimit") or data.get("error"):
+            return False
+        rows=data["features"]
+        if not isinstance(rows,list) or len(rows)!=1:
+            return False
+        attrs=rows[0]["attributes"]
+        lat,lon=attrs["INTPTLAT"],attrs["INTPTLON"]
+        return (attrs["STATE"]==STATES[target["state"].lower()]
+                and attrs["BASENAME"].casefold()==target["city"].casefold()
+                and all(isinstance(v,str) and re.fullmatch(r"[+-]?[0-9]{1,3}\.[0-9]{1,9}",v) for v in (lat,lon))
+                and -90<=float(lat)<=90 and -180<=float(lon)<=180)
+    except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
+        return False
+
+
 def meets_requirements(plan,entry,value):
     """Check task evidence before running the caller's additional validator."""
     requirements=plan.get("checks",[])
@@ -848,6 +887,10 @@ def meets_requirements(plan,entry,value):
             target=plan.get("location")
             if not isinstance(target,dict) or not all(isinstance(target.get(k),str) and target[k] for k in ("city","state")):
                 return False
+            if str(entry.get("arguments",{}).get("url","")).startswith("https://tigerweb.geo.census.gov/"):
+                if not _census_point(entry,value,target):
+                    return False
+                continue
             def matches_city(row):
                 return (isinstance(row,dict) and row.get("country_code")=="US"
                         and str(row.get("admin1","")).casefold()==target["state"].casefold()

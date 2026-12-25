@@ -381,6 +381,14 @@ passing that document to the host validator. Both readers still rely on GitHub.
 [Run the offline example](test_bound_documents.py) with
 `python -m unittest test_bound_documents.ReadmeFallback`.
 
+For city-level queries with an explicit US state, the client also understands
+a [Census incorporated-place record](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4)
+as an optional backup to [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api).
+Accept a Census internal point only for an approximate city location. Its
+coordinates can differ from the GeoNames point by several kilometres.
+Check the state, place and purpose before use. Never use this for street
+addresses or exact positions. The hosted service may omit this route.
+
 For each route, `approved_binding(action, entry)` must independently allow the
 exact endpoint, tool and arguments for the original public, side-effect-free task.
 Check disclosure to each provider, input URLs, free quota and output constraints.
