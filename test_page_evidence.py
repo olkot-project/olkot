@@ -19,6 +19,16 @@ class PageEvidence(unittest.TestCase):
         self.assertEqual(result["content"][0]["text"],"Documentation\nRead manual for usage.")
         self.assertFalse(self.check("markdown_body","A title and some body text."))
 
+    def test_numeric_footnotes(self):
+        source="Unit price [[ 12 ]](https://example.org/docs#f1) and quantity [[3]](#second)."
+        out=plain_body(page(source))["content"][0]["text"]
+        self.assertEqual(out, "Unit price [12] and quantity [3].")
+        self.assertTrue(self.check("plain_body",out))
+        broken=plain_body(page("Article [[ 2 ]](https://example.org"))["content"][0]["text"]
+        self.assertFalse(self.check("plain_body",broken))
+        truncated={"content":[dict(type="text",text=json.dumps(dict(text=source,truncated=True)))]}
+        self.assertEqual(plain_body(truncated)["content"][0]["text"],"")
+
     def test_not_just_navigation(self):
         url="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sort/"
         self.assertFalse(self.check("node_manual","- [Sort](/sort/)\n## Other nodes",url))

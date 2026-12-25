@@ -614,6 +614,9 @@ def plain_body(value):
                     for o in _objects([value["content"][0]["text"]])):
         return {"content":[{"type":"text","text":text.strip()}]}
     text=re.sub(r"(?m)^[ \t]*\x60{3,}[a-zA-Z0-9_+-]*[ \t]*$","",text)
+    # A numeric citation can have a bracketed label inside a Markdown link.
+    # Keep its number, and leave incomplete links for the format check to reject.
+    text=re.sub(r"\[\[[ \t]*([0-9]{1,6})[ \t]*\]\]\((?:https?://|/|#)[^\s()]{1,2048}\)",r"[\1]",text)
     text=re.sub(r"!?\[([^\]\n]{0,1024})\]\([^\n)]{1,4096}\)",r"\1",text)
     text=re.sub(r"(?m)^[ \t]{0,3}(?:#{1,6}|[-*+]|>)[ \t]+","",text)
     text=re.sub(r"(\*\*|__|\x60)([^\n]{1,512}?)\1",r"\2",text)
