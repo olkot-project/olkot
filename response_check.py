@@ -115,6 +115,8 @@ def response_failure(value, *, public_fetch=False, require_complete=False):
             re.I,
         ):
             return None
+    if error and re.match(r"""^Unexpected token .{1,8}, "Too Many R\.\.\." is not valid JSON$""",message.strip()):
+        return "rate_limited"
     if error and re.match(r"^invalid (?:arguments|params)\b", message, re.I):
         return "bad_arguments"
     quota = body.get("error")
@@ -449,14 +451,28 @@ def pdf_page_count(value):
     blocks=value.get("content")
     parts=[b["text"] for b in blocks if isinstance(b,dict) and isinstance(b.get("text"),str)] if isinstance(blocks,list) else []
     counts=set()
-    for obj in (value.get("structuredContent"),*_objects(parts)):
+    # Some PDF readers expose both an Info envelope and structuredContent.info.
+    # Require agreement when both declare a count. Never infer from page sizes.
+    extra=[]
+    for part in parts:
+        if part.startswith("Info: "):
+            if len(part)>100000:return
+            try:
+                data=json.loads(part[6:])
+            except (ValueError,RecursionError):
+                return
+            if not isinstance(data,dict):return
+            extra.append(data)
+    for obj in (value.get("structuredContent"),*_objects(parts),*extra):
         if not isinstance(obj,dict):
             continue
         if obj.get("error") or obj.get("ok") is False:
             return
-        for row in (obj,obj.get("metadata"),obj.get("result")):
+        for row in (obj,obj.get("metadata"),obj.get("result"),obj.get("info")):
             if not isinstance(row,dict):
                 continue
+            if row.get("error") or row.get("ok") is False:
+                return
             for key in ("pageCount","pages","page_count","numPages","totalPages"):
                 if key not in row or isinstance(row[key],list):
                     continue
@@ -538,6 +554,28 @@ def github_document(action, entry, value):
     except (ValueError,RecursionError):
         return None
     return {"content":[{"type":"text","text":text}]}
+
+
+def rfc_text(entry,value):
+    """Accept a literal RFC with the reader's native-text footer and the correct number."""
+    url=entry["arguments"].get("url")
+    id_match=re.fullmatch(r"https://www\.(?:ietf|rfc-editor)\.org/rfc/rfc([1-9]\d{2,3})\.txt",str(url))
+    if (not id_match or entry.get("tool")!="page_to_markdown" or not isinstance(value,dict)
+            or value.get("isError") or value.get("error") or value.get("truncated")):
+        return
+    blocks=value.get("content")
+    if not isinstance(blocks,list) or len(blocks)!=1 or not isinstance(blocks[0],dict):
+        return
+    raw=blocks[0].get("text")
+    footer="\n\n> This address already answers in clean text: nothing had to be converted.\n"
+    if not isinstance(raw,str) or len(raw)>500000 or not raw.endswith(footer):
+        return
+    text=raw[:-len(footer)]
+    if not re.search(r"(?im)^\s*(?:Request for Comments:|RFC)\s*"+id_match[1]+r"\b",text[:1500]):
+        return
+    if not re.search(r"\[Page [1-9]\d*\]\s*$",text):
+        return
+    return {"content":[{"type":"text","text":json.dumps(dict(url=url,text=text,content_type="text/plain"))}]}
 
 
 def native_text(entry,value):
@@ -678,7 +716,7 @@ def _page_check(rule,value,url):
         prose=re.sub(r"!?\[[^\]\n]{0,512}\]\([^\n)]{1,4096}\)", " ", body)
         lines=[line.strip() for line in prose.splitlines() if not line.lstrip().startswith(("#",">"))]
         return any(len(re.findall(r"\b\w+\b",line))>= (7 if len(body)>2048 else 3) for line in lines)
-    return not re.search(r"(?m)\]\(|^#{1,6} |<(?:/?(?:html|head|body|div|p|a|img|span|script|style|h[1-6]|ul|li|table|section|pre|code)\b|!DOCTYPE)[^>]{0,256}>|\*\*|^ *\x60\x60\x60",body)
+    return not re.search(r"(?m)\]\(|^#{1,6} |<(?:/?(?:html|head|body|div|p|a|img|span|script|style|h[1-6]|ul|li|table|section|pre|code)\b|!DOCTYPE)[^>]{0,256}>|\*\*(?=\S)[^\n]{1,512}?(?<!\s)\*\*|^ *\x60\x60\x60",body)
 
 
 def document_status(entry,value):
@@ -702,6 +740,12 @@ def document_status(entry,value):
     if not isinstance(url,str) or not url.startswith("https://"):
         return
     if value.get("isError"):
+        error=value.get("structuredContent")
+        if (entry.get("id")=="endtext" and entry.get("tool")=="fetch_text"
+                and re.fullmatch(r"https://api\.github\.com/repos/[\w.-]+/[\w.-]+/releases/latest",url)
+                and isinstance(error,dict) and error.get("ok") is False and error.get("error")=="http_status"
+                and error.get("url")==url==error.get("final_url") and error.get("status")==404):
+            return "source_not_found"
         return
     blocks=value.get("content")
     raw=[b["text"] for b in blocks if isinstance(b,dict) and isinstance(b.get("text"),str)] if isinstance(blocks,list) else []
@@ -744,7 +788,8 @@ def document_status(entry,value):
 def _census_point(entry, value, target):
     from us_places import place_url, STATES
     url=place_url(target["city"],target["state"])
-    if (not url or entry.get("id")!="readm3" or entry.get("tool")!="read_url"
+    if (not url or (entry.get("id"),entry.get("tool")) not in
+            {("readm3","read_url"),("eat-sleep-code-toolbox","fetch_as_markdown")}
             or entry.get("arguments")!={"url":url} or not isinstance(value,dict)
             or value.get("isError") or value.get("error")):
         return False
@@ -754,15 +799,25 @@ def _census_point(entry, value, target):
     raw=blocks[0].get("text")
     if not isinstance(raw,str) or len(raw)>16384:
         return False
-    doc=raw.rsplit("\n\n",1)[-1]
-    info=value.get("structuredContent")
-    if (not isinstance(info,dict) or info.get("text")!=doc or info.get("url")!=url
-            or info.get("finalUrl")!=url or info.get("truncated") is not False
-            or info.get("kind")!="text" or info.get("mime")!="application/json"
-            or info.get("chars")!=len(doc) or info.get("bytes")!=len(doc.encode("utf-8","replace"))):
-        return False
-    if raw!=f"# query\n\nSource: {url} (text, {len(doc):,} characters)\n\n{doc}":
-        return False
+    if entry["id"]=="eat-sleep-code-toolbox":
+        try:
+            env=json.loads(raw)
+            if (env["url"]!=url or env["status"]!=200 or env.get("error") or env.get("truncated")
+                    or env.get("final_url",url)!=url or env.get("rendered") is not False):
+                return False
+            doc=env["markdown"]
+        except (ValueError,KeyError,TypeError,RecursionError):
+            return False
+    else:
+        doc=raw.rsplit("\n\n",1)[-1]
+        info=value.get("structuredContent")
+        if (not isinstance(info,dict) or info.get("text")!=doc or info.get("url")!=url
+                or info.get("finalUrl")!=url or info.get("truncated") is not False
+                or info.get("kind")!="text" or info.get("mime")!="application/json"
+                or info.get("chars")!=len(doc) or info.get("bytes")!=len(doc.encode("utf-8","replace"))):
+            return False
+        if raw!=f"# query\n\nSource: {url} (text, {len(doc):,} characters)\n\n{doc}":
+            return False
     try:
         data=json.loads(doc)
         if not isinstance(data,dict) or data.get("exceededTransferLimit") or data.get("error"):
@@ -778,6 +833,60 @@ def _census_point(entry, value, target):
                 and -90<=float(lat)<=90 and -180<=float(lon)<=180)
     except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
         return False
+
+
+def world_bank_capital(plan,entry,value):
+    """Verify the original country and the exact public World Bank response."""
+    try:
+        code=plan["arguments"]["query"]
+        if (plan["id"]!="country-generator" or plan["action"]!="lookup_country"
+                or not re.fullmatch("[A-Z]{2}",code) or plan.get("checks")
+                or entry["tool"]!="fetch_as_markdown" or entry["id"]!="eat-sleep-code-toolbox"
+                or value.get("isError") or value.get("error") or len(value["content"])!=1):
+            return
+        url="https://api.worldbank.org/v2/country/"+code+"?format=json"
+        doc=json.loads(value["content"][0]["text"])
+        if (entry["arguments"]!={"url":url} or doc["url"]!=url or doc.get("final_url",url)!=url
+                or doc["status"]!=200 or doc.get("truncated") or doc.get("error") or doc.get("ok") is False):
+            return
+        meta,rows=json.loads(doc["markdown"])
+        row,=rows
+        if (meta["total"]!=1 or row["iso2Code"]!=code or not isinstance(row["capitalCity"],str)
+                or not row["capitalCity"].strip()):
+            return
+        return {"content":[{"type":"text","text":json.dumps(dict(iso=code,capital=row["capitalCity"],source=url))}]}
+    except (KeyError,TypeError,ValueError,IndexError,AttributeError,RecursionError):
+        return
+
+
+def commune_point(plan,entry,value):
+    """Convert an unambiguous GeoJSON centre to latitude and longitude."""
+    from urllib.parse import urlencode,unquote_plus
+    try:
+        src=plan["arguments"]["url"]
+        match=re.fullmatch(r"https://geocoding-api\.open-meteo\.com/v1/search\?name=([^&]+)&countryCode=FR&count=1",src)
+        if not match or entry["id"]!="eat-sleep-code-toolbox" or entry["tool"]!="fetch_as_markdown":
+            return
+        city=unquote_plus(match[1])
+        url="https://geo.api.gouv.fr/communes?"+urlencode(dict(nom=city,fields="nom,centre,code",limit=5),safe=",")
+        if (entry["arguments"]!={"url":url} or value.get("isError") or value.get("error") or len(value["content"])!=1):
+            return
+        box=json.loads(value["content"][0]["text"])
+        if (box.get("url")!=url or box.get("final_url",url)!=url or box["status"]!=200
+                or box.get("error") or box.get("truncated") or box.get("ok") is False):
+            return
+        rows=json.loads(box["markdown"].replace(r'"\_score":','"_score":'))
+        if not isinstance(rows,list) or not 1<=len(rows)<=5:
+            return
+        row,=[r for r in rows if r["nom"].casefold()==city.casefold()]
+        lon,lat=row["centre"]["coordinates"]
+        if (row["centre"]["type"]!="Point" or not re.fullmatch(r"[0-9AB]{5}",row["code"])
+                or any(type(n) not in (float,int) for n in (lat,lon)) or not (-90<=lat<=90 and -180<=lon<=180)):
+            return
+        point=dict(name=row["nom"],country_code="FR",latitude=lat,longitude=lon,source=url)
+        return {"content":[{"type":"text","text":json.dumps(point)}]}
+    except (KeyError,TypeError,ValueError,IndexError,AttributeError,RecursionError):
+        return
 
 
 def meets_requirements(plan,entry,value):

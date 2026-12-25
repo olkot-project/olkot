@@ -237,7 +237,12 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
         if index:
             if not _distinct_public_hosts(plan.get("endpoint"), item.get("endpoint")):
                 break
-            if failure.reason == "source_unavailable" and item.get("dependency") != "independent":
+            from package_index import BASE, bound_index
+            args=item.get("arguments")
+            indexed=isinstance(args,dict) and str(args.get("url","")).startswith(BASE)
+            if indexed and not bound_index(plan,item):
+                break
+            if failure.reason == "source_unavailable" and item.get("dependency") != "independent" and not indexed:
                 break
         entry = {key: deepcopy(item.get(key)) for key in
                  ("id", "endpoint", "tool", "arguments", "checked_at")}
@@ -251,7 +256,16 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             age = (datetime.now(timezone.utc) - checked).total_seconds()
         except (ValueError, TypeError, AttributeError, OverflowError):
             break
-        if not 0 <= age < 36 * 3600 or approve(action, deepcopy(entry)) is not True:
+        approval_action=action
+        if action=="lookup_country" and index and "url" in entry["arguments"]:
+            code=plan["arguments"].get("query")
+            if (plan["id"]!="country-generator" or plan.get("checks") or not isinstance(code,str)
+                    or not re.fullmatch("[A-Z]{2}",code) or entry["id"]!="eat-sleep-code-toolbox"
+                    or entry["tool"]!="fetch_as_markdown" or entry["endpoint"]!="https://toolbox.eat-sleep-code.com/mcp"
+                    or entry["arguments"]!={"url":"https://api.worldbank.org/v2/country/"+code+"?format=json"}):
+                break
+            approval_action="extract_page"
+        if not 0 <= age < 36 * 3600 or approve(approval_action, deepcopy(entry)) is not True:
             break
         if index and failure.reason == "rate_limited" and not _distinct_public_hosts(plan["endpoint"], entry["endpoint"]):
             raise failure
@@ -282,6 +296,17 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                         r" \(text, [0-9,]+ characters\)\r?\n\r?\n(.+)",raw,re.S) if isinstance(raw,str) else None
                     if header:
                         value=dict(value,content=[dict(type="text",text=header[1])])
+            if action=="get_repository_metadata" and entry["id"] in ("gitpicker","sidetrip") and isinstance(value,dict):
+                blocks=value.get("content")
+                if isinstance(blocks,list) and len(blocks)==1 and isinstance(blocks[0],dict):
+                    msg=blocks[0].get("text")
+                    if isinstance(msg,str) and re.fullmatch(r"仓库不存在|No public repository [\w.-]+/[\w.-]+ was found\.",msg.strip()):
+                        raise ReadFailure("source_not_found")
+            if (action=="extract_page" and entry["id"]=="readient" and plan.get("checks")==["plain_body"]):
+                from response_check import rfc_text
+                value=rfc_text(entry,value)
+                if value is None:
+                    raise ReadFailure("bad_result")
             # Drop only a known provider credit after a complete, URL-bound
             # result. Never concatenate prose, instructions or partial results.
             if (entry.get("id")=="botthru" and entry.get("tool")=="read_url"
@@ -308,7 +333,7 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             envelope = value.get("structuredContent") if isinstance(value, dict) else None
             if isinstance(envelope, dict) and envelope.get("upstream_status") in (500, 502, 503, 504):
                 raise ReadFailure("source_unavailable")
-            if action in ("read_page_link_preview","extract_page","check_sitemap","get_repository_issue","get_repository_readme",
+            if action in ("get_github_release","read_page_link_preview","extract_page","check_sitemap","get_repository_issue","get_repository_readme",
                           "read_redirect_chain","extract_pdf_text","extract_pdf_tables"):
                 from response_check import document_status
                 upstream = document_status(entry,value)
@@ -362,6 +387,19 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                 continue
             if not native:
                 value=plain_body(value)
+        if (action=="extract_page" and plan.get("checks")==["coordinates"] and index
+                and str(entry["arguments"].get("url","")).startswith("https://geo.api.gouv.fr/communes?")):
+            from response_check import commune_point
+            value=commune_point(plan,entry,value)
+            if value is None:
+                failure=ReadFailure("bad_result")
+                continue
+        if approval_action!=action:
+            from response_check import world_bank_capital
+            value=world_bank_capital(plan,entry,value)
+            if value is None:
+                failure=ReadFailure("bad_result")
+                continue
         check_entry=entry
         if (action=="extract_page" and plan.get("checks")==["paper_matches"]
                 and isinstance(plan.get("result_filter"),dict)
@@ -372,6 +410,11 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
                 failure=ReadFailure("bad_result")
                 continue
             check_entry=plan
+        if index and indexed:
+            from package_index import read_index
+            if read_index(action,entry["arguments"]["url"],value) is None:
+                failure=ReadFailure("bad_result")
+                continue
         if not meets_requirements(plan, check_entry, value):
             failure = ReadFailure("bad_result")
             continue
