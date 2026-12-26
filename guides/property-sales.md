@@ -24,6 +24,6 @@ The rows are unordered examples with positive prices. They do not establish the 
 
 ## More public data
 
-[Find other tools with the OLKOT API](https://olkot.com/api?utm_source=github&utm_medium=guide&utm_campaign=property_sales) · [Connect an agent](../integrations/README.md) · [Feature layer query reference](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/)
+[Find other tools with the OLKOT API](https://olkot.com/api?utm_source=github) · [Connect an agent](../integrations/README.md) · [Feature layer query reference](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/)
 
 These direct examples work independently of OLKOT search. The client license covers the code only. The source data stays with its publishers.
