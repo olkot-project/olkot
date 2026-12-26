@@ -62,5 +62,17 @@
     "examples": "recovery/recipes.json",
     "calls_suggested_mcp": false,
     "count": 20
+  },
+  "batch_review": {
+    "file": "n8n-release-review-v2.json",
+    "sha256": "2026220e3cabfc53c67f638972e162d31b109292556c67838055885bae88bde1",
+    "action": "get_package_dependencies",
+    "sends_to": [
+      "pypi.org",
+      "olkot.com"
+    ],
+    "trigger": "manual",
+    "max_pins": 12,
+    "calls_suggested_mcp": false
   }
 }

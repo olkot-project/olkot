@@ -58,3 +58,28 @@ class IntegrationExamples(TestCase):
         for name,row in index["adapters"].items():
             self.assertEqual(row["check"],"python -m integrations.check "+name)
             self.assertIn(row["check"],(HERE/"README.md").read_text())
+
+
+class BatchReview(TestCase):
+    def test_manual_review_integrity(self):
+        import hashlib
+        manifest = json.loads((HERE / "index.json").read_text())["batch_review"]
+        raw = (HERE / manifest["file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), manifest["sha256"])
+        workflow = json.loads(raw)
+        self.assertFalse(workflow["active"])
+        nodes = {n["name"]: n for n in workflow["nodes"]}
+        self.assertTrue(all("credentials" not in node for node in nodes.values()))
+        self.assertEqual(nodes["Run once"]["type"], "n8n-nodes-base.manualTrigger")
+        self.assertEqual(len(workflow["connections"]["Needs dependency review"]["main"]), 2)
+        for n in nodes.values():
+            p = n["parameters"]
+            if n["type"].endswith("httpRequest"):
+                self.assertFalse(p["options"]["redirect"]["redirect"]["followRedirects"])
+                self.assertTrue(p["headerParameters"]["parameters"][0]["value"].startswith("OLKOT test "))
+                if p["method"] == "GET":
+                    self.assertTrue(p["url"].startswith("=https://pypi.org/pypi/"))
+                else:
+                    self.assertEqual(p["url"], "https://olkot.com/api/v1/search")
+            if n["type"].endswith(".code"):
+                self.assertNotRegex(p["jsCode"], r"fetch\(|require\(|\$env|process\.")

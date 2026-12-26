@@ -49,6 +49,16 @@ For real work, replace the example with a public task. Do not transmit repositor
 
 ## Start with a manual n8n workflow
 
+### Review a batch of pinned Python dependencies
+
+[Import the batch workflow](n8n-release-review-v2.json) into a new canvas. It uses four public examples including a deliberately missing release. Run once, then open **Release review**. Two changed versions, one matching version and one missing pin were observed in the sample on December 26, 2026. The registry changes over time.
+
+Use 1–12 public numeric pins, one per line, such as `openpyxl==3.1.2`. The workflow rejects unsupported syntax, normalizes names and deduplicates pins. It reads pinned and current metadata from PyPI, separates missing or yanked releases, and reports the added and removed requirement strings and changes to Python constraints. Optional extras and markers need manual review.
+
+Only differing stable pins request a plan from OLKOT. Review the exact project and release before trusting a candidate. Registry errors stay in the exception list. This workflow never installs packages, upgrades code or calls a suggested provider. Review the JavaScript nodes before import. No credentials are included.
+
+### Smaller examples
+
 Open **Raw JSON** for a pinned copy. Save it as a JSON file or copy the entire JSON into an empty n8n canvas. For a file, use the [workflow import menu](https://docs.n8n.io/workflows/export-import/). Review the nodes, keep the sample inputs and select **Execute workflow**. Both reviews run manually without credentials.
 
 [Integration index](index.json) lists the destinations, file hashes, expected operations and three framework checks. The sample requests identify themselves as tests. Do not treat them as production traffic.

@@ -1,0 +1,480 @@
+{
+  "name": "Review pinned Python package versions with PyPI and OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "1fca3836-3765-5595-8129-bfd962267730",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        250
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Public pins",
+      "id": "915b9286-13e2-5273-a03b-c4af9213557c",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        210,
+        250
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "pins",
+              "value": "openpyxl==3.1.2\nJinja2==3.1.4\nitsdangerous==2.2.0\nopenpyxl==0.0.999",
+              "type": "string",
+              "id": "0e01133b-3329-5221-96dc-0c6fa75fe0ca"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const lines = String($input.first().json.pins || '').split(/\\r?\\n/).map(s=>s.trim()).filter(s=>s && !s.startsWith('#'));\nif (!lines.length || lines.length > 12) throw new Error('Supply 1 to 12 public pins');\nconst unique = new Map();\nfor (const [i,line] of lines.entries()) {\n  const match = /^([a-z0-9](?:[a-z0-9._-]{0,77}[a-z0-9])?)==([0-9]{1,6}(?:\\.[0-9]{1,6}){1,3})$/i.exec(line);\n  if (!match) throw new Error('Use only public package==version on line '+(i+1));\n  const name = match[1].toLowerCase().replace(/[._-]+/g,'-');\n  unique.set(name+'=='+match[2],{json:{name,pin:match[2]},pairedItem:{item:0}});\n}\nreturn [...unique.values()];"
+      },
+      "name": "Validate and deduplicate",
+      "id": "8b3e0070-f4b6-58e4-96a5-a190ad37930d",
+      "position": [
+        430,
+        250
+      ]
+    },
+    {
+      "name": "Fetch pinned releases",
+      "id": "c6085dfc-90ce-5192-9541-f4e61e8a5289",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        690,
+        250
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://pypi.org/pypi/{{ $json.name }}/{{ $json.pin }}/json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow pypi-review"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1100
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Fetch current releases",
+      "id": "bd5717e3-f363-5fef-903e-f84d885aec1c",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        250
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://pypi.org/pypi/{{ $('Validate and deduplicate').item.json.name }}/json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow pypi-review"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1100
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const pins = $('Validate and deduplicate').all();\nconst old = $('Fetch pinned releases').all();\nconst normalize = s=>String(s).toLowerCase().replace(/[._-]+/g,'-');\nreturn $input.all().map((cur,i)=>{\n  const {name,pin}=pins[i].json;\n  const a=old[i].json, b=cur.json, x=a.body?.info, y=b.body?.info;\n  const row={name,pin,status:'registry_error',pinned_http:a.statusCode||null,current_http:b.statusCode||null,lookup:'skipped'};\n  if (a.statusCode===404 && b.statusCode===200) row.status='missing_pin';\n  else if (b.statusCode===404) row.status='unknown_package';\n  else if (a.statusCode===200 && b.statusCode===200 && x && y && normalize(x.name)===name && normalize(y.name)===name && x.version===pin && typeof y.version==='string') {\n    const before=x.requires_dist||[], after=y.requires_dist||[];\n    const latest=y.version;\n    const retired=x.yanked===true || y.yanked===true;\n    const stable=/^\\d+(\\.\\d+){1,3}$/.test(latest);\n    const status=retired?'yanked':!stable?'check_version':pin===latest?'matches':'different';\n    Object.assign(row,{status,latest,python_before:x.requires_python,python_after:y.requires_python,\n      added:after.filter(s=>!before.includes(s)),removed:before.filter(s=>!after.includes(s)),\n      review_python:x.requires_python!==y.requires_python});\n  }\n  return {json:row,pairedItem:{item:i}};\n});"
+      },
+      "name": "Assess each change",
+      "id": "c676b3f5-a369-5b83-9918-a104bf424134",
+      "position": [
+        1170,
+        250
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6449689b-fc0d-5493-8a21-279a3cded051",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "different",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Needs dependency review",
+      "id": "ba5422a7-b647-5edf-b70c-cb8fb1902984",
+      "position": [
+        1420,
+        250
+      ]
+    },
+    {
+      "name": "Find a public second check",
+      "id": "afba7eac-4f6b-58b5-a37f-43f249a5e652",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow pypi-review"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: 'List the dependencies of ' + $json.name + '==' + $json.latest + ' on PyPI.', mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1100
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map((item,i)=>{\n const row=$('Needs dependency review').itemMatching(i).json;\n const p=item.json.body||{};\n const args=JSON.stringify(p.arguments||{}).toLowerCase();\n const usable=item.json.statusCode===200 && p.action==='get_package_dependencies' && p.id && p.tool &&\n    /^https:\\/\\//i.test(p.endpoint||'') && args.includes(row.name) && args.includes(row.latest);\n return {json:{...row,lookup:usable?'review_plan':'no_confirmed_plan',plan:usable?p:null},pairedItem:{item:i}};\n});"
+      },
+      "name": "Validate the proposed lookup",
+      "id": "a61f4326-dcbe-5ebd-b254-733aa7bd2b21",
+      "position": [
+        1900,
+        140
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "name": "Combine review and exceptions",
+      "id": "17045325-3a8e-5989-b3a5-1e51f7e85495",
+      "position": [
+        2140,
+        250
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst expected=$('Validate and deduplicate').all().length;\nif(rows.length!==expected || new Set(rows.map(r=>r.name+'=='+r.pin)).size!==expected) throw new Error('Incomplete review. Check item pairing.');\nconst totals={};\nfor(const r of rows) totals[r.status]=(totals[r.status]||0)+1;\nconst blockers=rows.filter(r=>!['matches','different'].includes(r.status));\nconst changes=rows.filter(r=>r.status==='different');\nreturn [{json:{checked:rows.length,totals,decision:blockers.length?'resolve_exceptions':changes.length?'review_changes':'no_version_drift',blockers,changes,unchanged:rows.filter(r=>r.status==='matches')}}];"
+      },
+      "name": "Release review",
+      "id": "6cc9d979-e9f1-568b-88be-34cdc459141d",
+      "position": [
+        2380,
+        250
+      ]
+    },
+    {
+      "name": "How it works",
+      "id": "e5672104-b319-5856-9585-20e08ce2639c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -70,
+        -510
+      ],
+      "parameters": {
+        "color": 1,
+        "content": "## How it works\nPaste 1–12 public Python pins in **Public pins**. The workflow checks exact releases and current metadata, then compares Python requirements and dependency strings. Only changed stable pins get a second lookup plan.\n\n### Setup\nRun manually. Allow pypi.org and olkot.com over HTTPS. No credentials required. The last sample pin is deliberately missing. Open **Release review** for the exception list, changes and unchanged versions.\n\n### Customize\nUse numeric releases only, one package==version per line. Keep test headers on examples. Do not share private package names, index URLs or credentials. Review results before changing any project. No package is installed and no suggested tool runs.",
+        "width": 875,
+        "height": 500
+      }
+    },
+    {
+      "name": "1 · Validate the list",
+      "id": "166d3452-65ca-5590-8045-3117bac0dd5c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -70,
+        60
+      ],
+      "parameters": {
+        "color": 7,
+        "content": "## 1 · Validate the list\nReject URLs and options before sending data. Normalize names and remove exact duplicates.",
+        "width": 720,
+        "height": 500
+      }
+    },
+    {
+      "name": "2 · Compare both releases",
+      "id": "d33c1743-60f0-5948-b07a-9643dc116c3f",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        60
+      ],
+      "parameters": {
+        "color": 7,
+        "content": "## 2 · Compare both releases\nKeep missing pins and unavailable packages separate. Added and removed requirements are literal string differences, including optional extras.",
+        "width": 700,
+        "height": 500
+      }
+    },
+    {
+      "name": "3 · Review changes only",
+      "id": "61d39da3-d672-5087-9882-41a0853b3a7e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1370,
+        -60
+      ],
+      "parameters": {
+        "color": 7,
+        "content": "## 3 · Review changes only\nSkip unavailable, yanked and unchanged versions. A lookup failure must not discard the registry comparison.",
+        "width": 710,
+        "height": 620
+      }
+    },
+    {
+      "name": "4 · Check the decision",
+      "id": "035e8145-00b5-5496-ae96-c739db19dbce",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2090,
+        60
+      ],
+      "parameters": {
+        "color": 7,
+        "content": "## 4 · Check the decision\nResolve exceptions first. A version difference alone does not establish incompatibility. Review the full plan before any provider call.",
+        "width": 570,
+        "height": 500
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Public pins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public pins": {
+      "main": [
+        [
+          {
+            "node": "Validate and deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and deduplicate": {
+      "main": [
+        [
+          {
+            "node": "Fetch pinned releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pinned releases": {
+      "main": [
+        [
+          {
+            "node": "Fetch current releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch current releases": {
+      "main": [
+        [
+          {
+            "node": "Assess each change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assess each change": {
+      "main": [
+        [
+          {
+            "node": "Needs dependency review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs dependency review": {
+      "main": [
+        [
+          {
+            "node": "Find a public second check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine review and exceptions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Find a public second check": {
+      "main": [
+        [
+          {
+            "node": "Validate the proposed lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate the proposed lookup": {
+      "main": [
+        [
+          {
+            "node": "Combine review and exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine review and exceptions": {
+      "main": [
+        [
+          {
+            "node": "Release review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
