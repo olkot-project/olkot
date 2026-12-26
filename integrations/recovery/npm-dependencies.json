@@ -1,0 +1,188 @@
+{
+  "name": "Recover a pinned npm dependency audit with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "5ef77ef2-5dca-5a85-b5a3-1ccee42ca43f",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Describe one public task",
+      "id": "e200ff47-6efd-52f4-8ee4-081c5114c056",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00c5d95e-797c-5745-9cf5-41902bd03fb9",
+              "name": "task",
+              "value": "I need the dependencies of npm module undici@5.28.4.",
+              "type": "string"
+            },
+            {
+              "id": "81ab59b9-927d-54a4-91e8-7c475ee4aed8",
+              "name": "expected_action",
+              "value": "get_npm_dependencies",
+              "type": "string"
+            },
+            {
+              "id": "44caac0a-b44f-539f-8ac4-6c79c89a567f",
+              "name": "failed_id",
+              "value": "readm3",
+              "type": "string"
+            },
+            {
+              "id": "1b002f7f-8092-509d-835a-3cafea5f330a",
+              "name": "failed_endpoint",
+              "value": "https://readm3.com/mcp",
+              "type": "string"
+            },
+            {
+              "id": "115f32cc-5ae8-5596-8455-e537cddb4259",
+              "name": "failure",
+              "value": "unavailable",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Ask OLKOT for a plan",
+      "id": "cbd315b6-351b-5a5a-be0d-02a78b7171a8",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow npm-dependencies"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: $json.task, mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Review backup coverage",
+      "id": "d08ca4b1-af81-54f8-ab61-2489dd9170d5",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d500249e-1eb1-5fa0-b128-643a2b0c3dad",
+              "name": "status",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().status }}",
+              "type": "string"
+            },
+            {
+              "id": "5fc23651-4983-5c3b-9dd1-e02f76802e23",
+              "name": "candidate",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().candidate }}",
+              "type": "object"
+            },
+            {
+              "id": "a2a93647-0385-50c7-ae27-80312ffe8929",
+              "name": "verify",
+              "value": "Check package and exact release. Compare runtime dependencies only. A stored index may lag the registry. Check the original plan in the previous node. Expected input includes undici.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "2878e4e1-ed81-569a-8f18-8d857aac0c24",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -128
+      ],
+      "parameters": {
+        "content": "## Recover a pinned npm dependency audit\nOne manual lookup on olkot.com using public data. No provider call. A provider timeout is simulated. Edit the task, action and failed provider together. Use source_unavailable for a source outage.\n\nCheck package and exact release. Compare runtime dependencies only. A stored index may lag the registry. Review the exact endpoint, tool, arguments and access before use. Keep sample runs tagged as tests.",
+        "height": 245,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Describe one public task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe one public task": {
+      "main": [
+        [
+          {
+            "node": "Ask OLKOT for a plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OLKOT for a plan": {
+      "main": [
+        [
+          {
+            "node": "Review backup coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

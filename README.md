@@ -8,6 +8,8 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **Connect your coding agent directly.** [Cursor](integrations/README.md#cursor) · [Gemini CLI](integrations/README.md#gemini-cli) · [Codex](integrations/README.md#codex) · [OpenCode](integrations/README.md#opencode) · [VS Code configuration](integrations/vscode-mcp.json) · [Claude Code setup](integrations/README.md#connect-a-coding-agent) · [Example tool arguments](integrations/remote-task.json)
 
+**Recover a failed read.** [20 free templates](integrations/recovery/README.md) include eight manual n8n workflows and examples for OpenAI Agents SDK, LangChain, LangGraph, Claude Code, Cursor and Python. [Host-side recovery](recovery.py) can execute one approved replacement using your transport and validator.
+
 If a dependency lookup fails, ask your agent to find a replacement for one public package. Review the provider and its arguments before approving any call.
 
 **Try a workflow without a model or API key.** [Import an n8n workflow](integrations/README.md#start-with-a-manual-n8n-workflow) to review a PyPI upgrade or check CSV backup coverage. [Run an OpenAI Agents SDK, LangChain or CrewAI example](integrations/README.md#test-an-agent-integration) · [Integration index for agents](integrations/index.json)

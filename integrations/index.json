@@ -55,5 +55,12 @@
       "gemini_cli": "gemini-cli-mcp.json"
     },
     "automatic_execution": false
+  },
+  "recovery": {
+    "guide": "recovery/README.md",
+    "n8n": "recovery/workflows.json",
+    "examples": "recovery/recipes.json",
+    "calls_suggested_mcp": false,
+    "count": 20
   }
 }

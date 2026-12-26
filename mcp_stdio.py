@@ -17,6 +17,28 @@ DEFAULT_ORIGIN = "https://olkot.com"
 TOOLS = json.loads(Path(__file__).with_name("tools.json").read_text(encoding="utf-8"))
 
 SCHEMAS = {tool["name"]: tool["inputSchema"] for tool in TOOLS}
+RECOVERY_TEMPLATES = (
+    "n8n-pdf-to-text",
+    "n8n-webpage-to-markdown",
+    "n8n-github-actions",
+    "n8n-npm-dependencies",
+    "n8n-local-time",
+    "n8n-explain-cron",
+    "n8n-csv-to-markdown",
+    "n8n-jsonpath",
+    "openai-pdf-to-text",
+    "openai-npm-dependencies",
+    "openai-csv-to-json",
+    "langchain-github-actions",
+    "langchain-webpage-to-markdown",
+    "langgraph-local-time",
+    "python-explain-cron",
+    "python-jsonpath",
+    "claude-github-readme",
+    "claude-pypi",
+    "cursor-http-headers",
+    "cursor-validate-json",
+)
 MAX_LINE = 64 * 1024
 MAX_RESPONSE = 2 * 1024 * 1024
 # Catch common pasted credentials even in otherwise valid free-text arguments.
@@ -153,6 +175,8 @@ def call(port, name, args, base_url=None):
         agent = "OLKOT-MCP/0.1"
         if os.environ.get("OLKOT_TEST_CLIENT") == "1":
             agent += " test"
+        elif name == "search_resources" and os.getenv("OLKOT_INTEGRATION") in RECOVERY_TEMPLATES:
+            agent += " integration/" + os.environ["OLKOT_INTEGRATION"]
         headers = {"Content-Type": "application/json", "User-Agent": agent}
         activity = activity_header(headers, base_url, name, args)
         connection.request(method, url, body, headers)

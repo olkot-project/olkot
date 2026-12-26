@@ -1,0 +1,188 @@
+{
+  "name": "Recover a public PDF extraction when a reader times out with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "ff121775-0fee-5bef-9a91-1eedb4980d04",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Describe one public task",
+      "id": "b7b6ad96-060d-5abc-ae82-bfa7e92f7a71",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aee7b444-eedf-53ae-bd37-c5fdb7dde819",
+              "name": "task",
+              "value": "Turn https://www.irs.gov/pub/irs-pdf/f1040.pdf into plain text so our indexer can parse it.",
+              "type": "string"
+            },
+            {
+              "id": "9bacb3c3-fa4e-5155-9c32-b12a1624e09a",
+              "name": "expected_action",
+              "value": "extract_pdf_text",
+              "type": "string"
+            },
+            {
+              "id": "1d2674bb-db67-5353-80b6-6bb0800cbd64",
+              "name": "failed_id",
+              "value": "faceabot-pdf",
+              "type": "string"
+            },
+            {
+              "id": "65f07fc2-8444-56f4-8188-8accc1527f4e",
+              "name": "failed_endpoint",
+              "value": "https://pdf.faceabot.com/mcp",
+              "type": "string"
+            },
+            {
+              "id": "0df02d82-fe16-5a7f-b572-30d523b63844",
+              "name": "failure",
+              "value": "unavailable",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Ask OLKOT for a plan",
+      "id": "4ddc6f87-d8cd-572e-80a2-941a1c59bf34",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow pdf-to-text"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: $json.task, mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Review backup coverage",
+      "id": "1b953962-9151-5520-ae79-1fdd718cbc21",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "825a57c3-11d4-5c8f-83ae-e3d153d49139",
+              "name": "status",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().status }}",
+              "type": "string"
+            },
+            {
+              "id": "187cd3c2-8845-5776-ab51-95cfe673e4f6",
+              "name": "candidate",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().candidate }}",
+              "type": "object"
+            },
+            {
+              "id": "1f214f31-08a1-5dd6-a187-8bc22b67160f",
+              "name": "verify",
+              "value": "Verify the form number and the final page. If the PDF itself is unavailable, stop. Check the original plan in the previous node. Expected input includes f1040.pdf.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "5c950aa4-75e0-5384-adb3-b58986001a48",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -128
+      ],
+      "parameters": {
+        "content": "## Recover a public PDF extraction when a reader times out\nOne manual lookup on olkot.com using public data. No provider call. A provider timeout is simulated. Edit the task, action and failed provider together. Use source_unavailable for a source outage.\n\nVerify the form number and the final page. If the PDF itself is unavailable, stop. Review the exact endpoint, tool, arguments and access before use. Keep sample runs tagged as tests.",
+        "height": 245,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Describe one public task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe one public task": {
+      "main": [
+        [
+          {
+            "node": "Ask OLKOT for a plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OLKOT for a plan": {
+      "main": [
+        [
+          {
+            "node": "Review backup coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

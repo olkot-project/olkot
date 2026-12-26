@@ -1,0 +1,90 @@
+{
+  "openai-pdf-to-text": {
+    "framework": "openai",
+    "task": "Turn https://www.irs.gov/pub/irs-pdf/f1040.pdf into plain text so our indexer can parse it.",
+    "action": "extract_pdf_text",
+    "failed_id": "faceabot-pdf",
+    "failed_endpoint": "https://pdf.faceabot.com/mcp"
+  },
+  "openai-npm-dependencies": {
+    "framework": "openai",
+    "task": "I need the dependencies of npm module undici@5.28.4.",
+    "action": "get_npm_dependencies",
+    "failed_id": "readm3",
+    "failed_endpoint": "https://readm3.com/mcp"
+  },
+  "openai-csv-to-json": {
+    "framework": "openai",
+    "task": "For a test import, convert CSV `route,fare\nA1,32\nA2,37` into JSON.",
+    "action": "parse_csv",
+    "failed_id": "onedev-tools",
+    "failed_endpoint": "https://mcp.onedev.tools/mcp"
+  },
+  "langchain-github-actions": {
+    "framework": "langchain",
+    "task": "Get the recent GitHub Actions workflow runs for pallets/jinja.",
+    "action": "list_builds",
+    "failed_id": "endtext",
+    "failed_endpoint": "https://endtext.io/mcp"
+  },
+  "langchain-webpage-to-markdown": {
+    "framework": "langchain",
+    "task": "I need https://docs.python.org/3/library/csv.html converted to Markdown with usage examples.",
+    "action": "extract_page",
+    "failed_id": "eat-sleep-code-toolbox",
+    "failed_endpoint": "https://toolbox.eat-sleep-code.com/mcp"
+  },
+  "langgraph-local-time": {
+    "framework": "langgraph",
+    "task": "Give me the current time in Indian/Mauritius for scheduling.",
+    "action": "get_local_time",
+    "failed_id": "localtime-now",
+    "failed_endpoint": "https://localtime.now/mcp"
+  },
+  "python-explain-cron": {
+    "framework": "python",
+    "task": "Read cron schedule `30 6 15 * *` and explain when it runs.",
+    "action": "explain_cron",
+    "failed_id": "cronspell",
+    "failed_endpoint": "https://cronspell.mike-tusa.workers.dev/mcp"
+  },
+  "python-jsonpath": {
+    "framework": "python",
+    "task": "Resolve JSONPath $.jobs[1].id on `{\"jobs\":[{\"id\":\"A17\"},{\"id\":\"D98\"}]}`.",
+    "action": "json_query",
+    "failed_id": "onedev-tools",
+    "failed_endpoint": "https://mcp.onedev.tools/mcp"
+  },
+  "claude-github-readme": {
+    "framework": "claude",
+    "task": "Get me the README for github.com/simonw/sqlite-utils to learn how to use the CLI.",
+    "action": "get_repository_readme",
+    "failed_id": "botthru",
+    "failed_endpoint": "https://botthru.com/mcp",
+    "file": "claude-github-readme.md"
+  },
+  "claude-pypi": {
+    "framework": "claude",
+    "task": "Which Python packages does jinja2==3.1.4 require?",
+    "action": "get_package_dependencies",
+    "failed_id": "gitmcp",
+    "failed_endpoint": "https://gitmcp.io/docs",
+    "file": "claude-pypi.md"
+  },
+  "cursor-http-headers": {
+    "framework": "cursor",
+    "task": "Check the HTTP status and response headers of https://www.sqlite.org/index.html for me.",
+    "action": "inspect_http_headers",
+    "failed_id": "instant-indexnow",
+    "failed_endpoint": "https://instantindexnow.com/mcp",
+    "file": "cursor-http-headers.mdc"
+  },
+  "cursor-validate-json": {
+    "framework": "cursor",
+    "task": "Can you validate the JSON `{\"job\":\"sync\",\"timeout\":6,}` and point out a syntax problem?",
+    "action": "validate_json",
+    "failed_id": "faceabot-json",
+    "failed_endpoint": "https://faceabot.com/tools-mcp/json",
+    "file": "cursor-validate-json.mdc"
+  }
+}

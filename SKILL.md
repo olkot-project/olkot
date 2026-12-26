@@ -46,3 +46,9 @@ Keep unknown, inferred and disputed conditions unresolved. Never send credential
 ## Handle budgets and errors
 
 Check `budget.tokens` and `budget.accuracy`. On `BUDGET_TOO_SMALL`, reduce the result count or fields, or use a larger authorized budget. Respect rate limits and HTTP `Retry-After` when available. For `SOURCE_NOT_ALLOWED`, explain the restriction and link to the original published document when available.
+
+## Recover one public read
+
+If a working tool exists, keep it. On a timeout or invalid result, search once with the public task only. Exclude the failed provider ID and host locally. If the origin is down, require a known pair with an independent source. Stop on access restrictions, payment, quota or an unknown scope. Never retry writes. Check the exact arguments and verify the returned content.
+
+[Review the recovery templates](https://github.com/olkot-project/olkot/tree/main/integrations/recovery) only when needed. Do not install or run them automatically.

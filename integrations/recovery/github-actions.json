@@ -1,0 +1,188 @@
+{
+  "name": "Troubleshoot a missing CI workflow reader with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "aeb75ad0-9243-5ac7-83d5-5c13dc9e752d",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Describe one public task",
+      "id": "6d5f0627-7f40-5950-bf3a-65de400b3439",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba4dcf61-328d-5033-bb59-43aafb482abe",
+              "name": "task",
+              "value": "Get the recent GitHub Actions workflow runs for pallets/jinja.",
+              "type": "string"
+            },
+            {
+              "id": "bf36b41b-8f4e-5cf3-90f7-63e5f5071b20",
+              "name": "expected_action",
+              "value": "list_builds",
+              "type": "string"
+            },
+            {
+              "id": "d239baac-0802-503a-9848-242153c2ca89",
+              "name": "failed_id",
+              "value": "endtext",
+              "type": "string"
+            },
+            {
+              "id": "2cb6c3ac-5b0d-5e0e-b296-1da4a313d710",
+              "name": "failed_endpoint",
+              "value": "https://endtext.io/mcp",
+              "type": "string"
+            },
+            {
+              "id": "64bab760-450b-521b-b1bc-b29c158fd818",
+              "name": "failure",
+              "value": "unavailable",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Ask OLKOT for a plan",
+      "id": "8ea93cb1-28ac-55c9-9b9f-a59332eae74f",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow github-actions"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: $json.task, mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Review backup coverage",
+      "id": "c320f64e-0060-51a7-b343-58be62eb2a27",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a478b5cb-2ed8-55ab-9028-48655c2794d7",
+              "name": "status",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().status }}",
+              "type": "string"
+            },
+            {
+              "id": "d51dd66f-7b3a-588a-b205-f76c8104faa8",
+              "name": "candidate",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().candidate }}",
+              "type": "object"
+            },
+            {
+              "id": "936bbee0-3feb-53d3-a82a-efa7afb1b44e",
+              "name": "verify",
+              "value": "Check the repository, workflow run IDs and conclusions. A pending conclusion does not mean a successful build. Check the original plan in the previous node. Expected input includes pallets/jinja.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "66081973-9e84-5108-b330-45dc7be83614",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -128
+      ],
+      "parameters": {
+        "content": "## Troubleshoot a missing CI workflow reader\nOne manual lookup on olkot.com using public data. No provider call. A provider timeout is simulated. Edit the task, action and failed provider together. Use source_unavailable for a source outage.\n\nCheck the repository, workflow run IDs and conclusions. A pending conclusion does not mean a successful build. Review the exact endpoint, tool, arguments and access before use. Keep sample runs tagged as tests.",
+        "height": 245,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Describe one public task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe one public task": {
+      "main": [
+        [
+          {
+            "node": "Ask OLKOT for a plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OLKOT for a plan": {
+      "main": [
+        [
+          {
+            "node": "Review backup coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

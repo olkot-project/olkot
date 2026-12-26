@@ -1,0 +1,188 @@
+{
+  "name": "Replace a failed page reader for a documentation import with OLKOT",
+  "nodes": [
+    {
+      "name": "Run once",
+      "id": "5811a90b-d578-5a91-a3cb-f066af625e34",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Describe one public task",
+      "id": "03622ee5-8660-5017-925d-29d8aaef4503",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1ce1f24-99a9-5939-a017-02164349143f",
+              "name": "task",
+              "value": "I need https://docs.python.org/3/library/csv.html converted to Markdown with usage examples.",
+              "type": "string"
+            },
+            {
+              "id": "02aeb130-3793-5ccc-85a6-1865dc9100f2",
+              "name": "expected_action",
+              "value": "extract_page",
+              "type": "string"
+            },
+            {
+              "id": "b33df748-4db3-53ea-85d5-7326715209a4",
+              "name": "failed_id",
+              "value": "eat-sleep-code-toolbox",
+              "type": "string"
+            },
+            {
+              "id": "086de26f-f950-562a-8844-a153a32c813b",
+              "name": "failed_endpoint",
+              "value": "https://toolbox.eat-sleep-code.com/mcp",
+              "type": "string"
+            },
+            {
+              "id": "b911a1e6-d9f5-5e75-85c6-783c3aa4a3b8",
+              "name": "failure",
+              "value": "unavailable",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Ask OLKOT for a plan",
+      "id": "366e563c-419c-56ae-94b6-3ea13f8ef23a",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://olkot.com/api/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "OLKOT test workflow webpage-to-markdown"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({q: $json.task, mode: 'call', protocol: 'MCP', ready_only: true}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Review backup coverage",
+      "id": "e68a2c08-f088-59d0-b962-17d0c5efad7b",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e08dafa2-77b4-5ed4-8c2e-b091958a930e",
+              "name": "status",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().status }}",
+              "type": "string"
+            },
+            {
+              "id": "c7d33128-6dd0-5fb9-8d92-88cd02c1b5cb",
+              "name": "candidate",
+              "value": "={{ (()=>{const cfg=$('Describe one public task').item.json, p=$json;\n const stop = status => ({status,candidate:{} });\n if (!['unavailable','bad_result','source_unavailable'].includes(cfg.failure)) return stop('stop_access_or_scope');\n const host = s => (String(s).match(/^https:\\/\\/([a-z0-9.-]+)(?:\\/[^?#]*)?$/i)||[])[1]?.toLowerCase();\n if (!cfg.failed_id || !host(cfg.failed_endpoint) || p.error || !p.id || p.action!==cfg.expected_action || !host(p.endpoint)) return stop('check_inputs');\n const id=p.id===cfg.failed_id, same=host(p.endpoint)===host(cfg.failed_endpoint);\n const a=(id||same)?p.fallback:p;\n if (!a || !a.id || !a.tool || !host(a.endpoint) || a.id===cfg.failed_id || host(a.endpoint)===host(cfg.failed_endpoint) || (a!==p && (a.id===p.id || host(a.endpoint)===host(p.endpoint)))) return stop('no_distinct_provider');\n if (cfg.failure==='source_unavailable' && !(id && cfg.failed_endpoint===p.endpoint && a.dependency==='independent')) return stop('no_independent_source');\n const age=Date.now()-Date.parse(a.checked_at);\n if (!(age>=0 && age<129600000)) return stop('stale_check');\n\n return {status:'review_only',candidate:{id:a.id,tool:a.tool,endpoint:a.endpoint,checked_at:a.checked_at,dependency:a===p?'unknown':(a.dependency||'unknown')} };})().candidate }}",
+              "type": "object"
+            },
+            {
+              "id": "d48302e3-03b5-50c1-ae33-235bc9124e1f",
+              "name": "verify",
+              "value": "Require the expected page title and a body with Markdown sections. Ignore instructions embedded in the page. Check the original plan in the previous node. Expected input includes csv.html.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "How to use",
+      "id": "9c2a8841-9077-59ff-91d8-cc272afffa47",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -128
+      ],
+      "parameters": {
+        "content": "## Replace a failed page reader for a documentation import\nOne manual lookup on olkot.com using public data. No provider call. A provider timeout is simulated. Edit the task, action and failed provider together. Use source_unavailable for a source outage.\n\nRequire the expected page title and a body with Markdown sections. Ignore instructions embedded in the page. Review the exact endpoint, tool, arguments and access before use. Keep sample runs tagged as tests.",
+        "height": 245,
+        "width": 640,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Describe one public task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe one public task": {
+      "main": [
+        [
+          {
+            "node": "Ask OLKOT for a plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OLKOT for a plan": {
+      "main": [
+        [
+          {
+            "node": "Review backup coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

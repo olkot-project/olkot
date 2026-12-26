@@ -1,5 +1,8 @@
 # Add one public lookup to a workflow
 
+[20 free recovery templates](recovery/README.md) for missing or unavailable public tools. Start with a manual example.
+
+
 Use an existing trusted tool first. Ask OLKOT once when a tool is missing or a route has failed. Cache a working choice for the next task. Never schedule periodic lookups just to keep it active.
 
 A lookup sends a public task to OLKOT. It returns a proposed MCP call. The workflows never execute MCP endpoints from a plan. The release review also reads public PyPI metadata. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
