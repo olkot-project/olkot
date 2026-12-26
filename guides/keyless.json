@@ -164,6 +164,42 @@
         "scope": "Sort lines alphabetically in ascending order",
         "tool": "text_lines",
         "checked_at": "2026-12-24T18:06:09+00:00"
+      },
+      {
+        "action": "convert_decimal_hours",
+        "scope": "convert decimal hours",
+        "tool": "duration_convert",
+        "checked_at": "2026-12-26T07:11:01+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "csv_to_markdown_table",
+        "checked_at": "2026-12-25T23:58:41+00:00"
+      },
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "text_lines",
+        "checked_at": "2026-12-25T23:58:31+00:00"
+      },
+      {
+        "action": "generate_calendar_event",
+        "scope": "generate calendar event",
+        "tool": "ical_event_build",
+        "checked_at": "2026-12-26T07:11:00+00:00"
+      },
+      {
+        "action": "markdown_to_text",
+        "scope": "markdown to text",
+        "tool": "markdown_to_text",
+        "checked_at": "2026-12-26T05:08:50+00:00"
+      },
+      {
+        "action": "validate_email",
+        "scope": "validate email",
+        "tool": "email_validate",
+        "checked_at": "2026-12-26T05:08:51+00:00"
       }
     ]
   },
@@ -176,6 +212,12 @@
         "scope": "mermaid to svg",
         "tool": "render_svg",
         "checked_at": "2026-12-24T02:37:34+00:00"
+      },
+      {
+        "action": "mermaid_to_svg",
+        "scope": "mermaid to svg",
+        "tool": "render_svg",
+        "checked_at": "2026-12-26T04:02:23+00:00"
       }
     ]
   },
@@ -200,6 +242,12 @@
         "scope": "validate json schema",
         "tool": "validate",
         "checked_at": "2026-12-24T02:35:35+00:00"
+      },
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "validate",
+        "checked_at": "2026-12-26T04:00:34+00:00"
       }
     ]
   },
@@ -248,6 +296,12 @@
         "scope": "validate json schema",
         "tool": "json_validate",
         "checked_at": "2026-12-24T02:35:36+00:00"
+      },
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "json_validate",
+        "checked_at": "2026-12-26T04:00:34+00:00"
       }
     ]
   },
@@ -260,6 +314,12 @@
         "scope": "repair json",
         "tool": "json_repair",
         "checked_at": "2026-12-24T02:35:35+00:00"
+      },
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "json_repair",
+        "checked_at": "2026-12-26T04:00:33+00:00"
       }
     ]
   },
@@ -272,6 +332,12 @@
         "scope": "validate email",
         "tool": "email_validate",
         "checked_at": "2026-12-23T22:44:30+00:00"
+      },
+      {
+        "action": "validate_email",
+        "scope": "validate email",
+        "tool": "email_validate",
+        "checked_at": "2026-12-25T23:58:23+00:00"
       }
     ]
   },
@@ -284,6 +350,12 @@
         "scope": "validate product code",
         "tool": "validate_barcode",
         "checked_at": "2026-12-24T02:37:27+00:00"
+      },
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_barcode",
+        "checked_at": "2026-12-26T04:02:16+00:00"
       }
     ]
   },
@@ -356,6 +428,18 @@
         "scope": "convert identifier case",
         "tool": "convert_case",
         "checked_at": "2026-12-24T17:33:20+00:00"
+      },
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_difference",
+        "checked_at": "2026-12-26T04:02:46+00:00"
+      },
+      {
+        "action": "optimize_svg",
+        "scope": "optimize svg",
+        "tool": "optimize_svg",
+        "checked_at": "2026-12-26T05:09:01+00:00"
       }
     ]
   },
@@ -404,6 +488,12 @@
         "scope": "validate agent card",
         "tool": "validate_agent_card",
         "checked_at": "2026-12-24T02:36:55+00:00"
+      },
+      {
+        "action": "validate_agent_card",
+        "scope": "validate agent card",
+        "tool": "validate_agent_card",
+        "checked_at": "2026-12-26T04:01:50+00:00"
       }
     ]
   },
@@ -470,6 +560,24 @@
         "scope": "normalize spaces",
         "tool": "bpj_normalize_whitespace",
         "checked_at": "2026-12-24T17:33:13+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "bpj_csv_to_markdown_table",
+        "checked_at": "2026-12-25T23:58:48+00:00"
+      },
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "bpj_deduplicate_lines",
+        "checked_at": "2026-12-25T23:58:39+00:00"
+      },
+      {
+        "action": "normalize_spaces",
+        "scope": "normalize spaces",
+        "tool": "bpj_normalize_whitespace",
+        "checked_at": "2026-12-25T23:59:17+00:00"
       }
     ]
   },
@@ -482,6 +590,12 @@
         "scope": "generate color palette",
         "tool": "generate_color_palette",
         "checked_at": "2026-12-24T02:35:58+00:00"
+      },
+      {
+        "action": "generate_color_palette",
+        "scope": "generate color palette",
+        "tool": "generate_color_palette",
+        "checked_at": "2026-12-26T04:00:58+00:00"
       }
     ]
   },
@@ -542,6 +656,12 @@
         "scope": "calculate date difference",
         "tool": "date_difference",
         "checked_at": "2026-12-24T02:36:15+00:00"
+      },
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_difference",
+        "checked_at": "2026-12-26T04:01:15+00:00"
       }
     ]
   },
@@ -554,6 +674,12 @@
         "scope": "validate product code",
         "tool": "validate_gtin",
         "checked_at": "2026-12-24T02:37:24+00:00"
+      },
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_gtin",
+        "checked_at": "2026-12-26T04:02:13+00:00"
       }
     ]
   },
@@ -602,6 +728,12 @@
         "scope": "markdown to text",
         "tool": "strip_markdown",
         "checked_at": "2026-12-24T02:36:05+00:00"
+      },
+      {
+        "action": "markdown_to_text",
+        "scope": "markdown to text",
+        "tool": "strip_markdown",
+        "checked_at": "2026-12-26T04:01:06+00:00"
       }
     ]
   },
@@ -614,6 +746,12 @@
         "scope": "extract html tables",
         "tool": "convert_merged_html_table",
         "checked_at": "2026-12-24T02:36:02+00:00"
+      },
+      {
+        "action": "extract_html_tables",
+        "scope": "extract html tables",
+        "tool": "convert_merged_html_table",
+        "checked_at": "2026-12-26T04:01:04+00:00"
       }
     ]
   },
@@ -698,6 +836,18 @@
         "scope": "WCAG contrast ratio of two solid sRGB colors",
         "tool": "check_contrast",
         "checked_at": "2026-12-23T22:44:05+00:00"
+      },
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "check_contrast",
+        "checked_at": "2026-12-25T23:57:56+00:00"
+      },
+      {
+        "action": "color_conversion",
+        "scope": "Hex color to RGB",
+        "tool": "convert_color",
+        "checked_at": "2026-12-25T23:57:53+00:00"
       }
     ]
   },
@@ -764,6 +914,12 @@
         "scope": "Upcoming UTC cron runs without a reference date",
         "tool": "check_cron_schedule",
         "checked_at": "2026-12-23T22:43:53+00:00"
+      },
+      {
+        "action": "preview_cron_schedule",
+        "scope": "Upcoming UTC cron runs without a reference date",
+        "tool": "check_cron_schedule",
+        "checked_at": "2026-12-25T23:57:46+00:00"
       }
     ]
   },
@@ -776,6 +932,12 @@
         "scope": "Upcoming UTC cron runs without a reference date",
         "tool": "next_cron_runs",
         "checked_at": "2026-12-23T22:43:57+00:00"
+      },
+      {
+        "action": "preview_cron_schedule",
+        "scope": "Upcoming UTC cron runs without a reference date",
+        "tool": "next_cron_runs",
+        "checked_at": "2026-12-25T23:57:47+00:00"
       }
     ]
   },
@@ -836,6 +998,12 @@
         "scope": "US point forecast for a coordinate pair",
         "tool": "nws_get_forecast",
         "checked_at": "2026-12-23T22:44:17+00:00"
+      },
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "nws_get_forecast",
+        "checked_at": "2026-12-25T23:58:11+00:00"
       }
     ]
   },
@@ -956,6 +1124,12 @@
         "scope": "mermaid to svg",
         "tool": "render_mermaid_diagram",
         "checked_at": "2026-12-24T02:41:21+00:00"
+      },
+      {
+        "action": "mermaid_to_svg",
+        "scope": "mermaid to svg",
+        "tool": "render_mermaid_diagram",
+        "checked_at": "2026-12-26T04:06:03+00:00"
       }
     ]
   },
@@ -1256,6 +1430,12 @@
         "scope": "US point forecast for a coordinate pair",
         "tool": "fetch_text",
         "checked_at": "2026-12-24T04:08:16+00:00"
+      },
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "fetch_text",
+        "checked_at": "2026-12-26T05:09:21+00:00"
       }
     ]
   },
@@ -1334,6 +1514,12 @@
         "scope": "Check the syntax of one JSON document",
         "tool": "json_validate",
         "checked_at": "2026-12-23T22:43:03+00:00"
+      },
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "json_validate",
+        "checked_at": "2026-12-25T23:56:59+00:00"
       }
     ]
   },
@@ -1358,6 +1544,12 @@
         "scope": "List national public holidays for a supported country and year",
         "tool": "public_holidays",
         "checked_at": "2026-12-23T22:43:11+00:00"
+      },
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "public_holidays",
+        "checked_at": "2026-12-25T23:57:05+00:00"
       }
     ]
   },
@@ -1382,6 +1574,12 @@
         "scope": "generate favicon html",
         "tool": "get_html_snippet",
         "checked_at": "2026-12-24T02:36:51+00:00"
+      },
+      {
+        "action": "generate_favicon_html",
+        "scope": "generate favicon html",
+        "tool": "get_html_snippet",
+        "checked_at": "2026-12-26T04:01:46+00:00"
       }
     ]
   },
@@ -1394,6 +1592,12 @@
         "scope": "generate favicon html",
         "tool": "get_favicon_snippet",
         "checked_at": "2026-12-24T06:05:59+00:00"
+      },
+      {
+        "action": "generate_favicon_html",
+        "scope": "generate favicon html",
+        "tool": "get_favicon_snippet",
+        "checked_at": "2026-12-26T07:10:57+00:00"
       }
     ]
   },
@@ -1508,6 +1712,12 @@
         "scope": "lint spreadsheet formula",
         "tool": "lint_excel_formula",
         "checked_at": "2026-12-24T02:36:10+00:00"
+      },
+      {
+        "action": "lint_spreadsheet_formula",
+        "scope": "lint spreadsheet formula",
+        "tool": "lint_excel_formula",
+        "checked_at": "2026-12-26T04:01:10+00:00"
       }
     ]
   },
@@ -1538,6 +1748,24 @@
         "scope": "repair json",
         "tool": "repair_json",
         "checked_at": "2026-12-24T02:39:40+00:00"
+      },
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "timezone_convert",
+        "checked_at": "2026-12-26T04:04:17+00:00"
+      },
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_markdown",
+        "checked_at": "2026-12-26T04:01:00+00:00"
+      },
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "repair_json",
+        "checked_at": "2026-12-26T04:04:18+00:00"
       }
     ]
   },
@@ -1550,6 +1778,12 @@
         "scope": "check ui markup",
         "tool": "review_code",
         "checked_at": "2026-12-24T02:36:47+00:00"
+      },
+      {
+        "action": "check_ui_markup",
+        "scope": "check ui markup",
+        "tool": "review_code",
+        "checked_at": "2026-12-26T04:01:42+00:00"
       }
     ]
   },
@@ -1574,6 +1808,12 @@
         "scope": "Feature count and geometry types",
         "tool": "inspect_geojson",
         "checked_at": "2026-12-24T02:36:30+00:00"
+      },
+      {
+        "action": "inspect_geojson",
+        "scope": "Feature count and geometry types",
+        "tool": "inspect_geojson",
+        "checked_at": "2026-12-26T04:01:29+00:00"
       }
     ]
   },
@@ -1598,6 +1838,12 @@
         "scope": "generate calendar event",
         "tool": "generate_ics",
         "checked_at": "2026-12-24T02:36:19+00:00"
+      },
+      {
+        "action": "generate_calendar_event",
+        "scope": "generate calendar event",
+        "tool": "generate_ics",
+        "checked_at": "2026-12-26T04:01:19+00:00"
       }
     ]
   },
@@ -1610,6 +1856,12 @@
         "scope": "validate agent card",
         "tool": "validate_agent_card",
         "checked_at": "2026-12-24T02:36:55+00:00"
+      },
+      {
+        "action": "validate_agent_card",
+        "scope": "validate agent card",
+        "tool": "validate_agent_card",
+        "checked_at": "2026-12-26T04:01:50+00:00"
       }
     ]
   },
@@ -1640,6 +1892,12 @@
         "scope": "Feature count and geometry types",
         "tool": "validate_geojson",
         "checked_at": "2026-12-24T04:08:00+00:00"
+      },
+      {
+        "action": "inspect_geojson",
+        "scope": "Feature count and geometry types",
+        "tool": "validate_geojson",
+        "checked_at": "2026-12-26T05:09:05+00:00"
       }
     ]
   },
@@ -1850,6 +2108,12 @@
         "scope": "validate product code",
         "tool": "validate_gtin",
         "checked_at": "2026-12-24T02:37:25+00:00"
+      },
+      {
+        "action": "validate_product_code",
+        "scope": "validate product code",
+        "tool": "validate_gtin",
+        "checked_at": "2026-12-26T04:02:13+00:00"
       }
     ]
   },
@@ -1862,6 +2126,12 @@
         "scope": "generate gradient",
         "tool": "compose_palette",
         "checked_at": "2026-12-24T02:35:57+00:00"
+      },
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "compose_palette",
+        "checked_at": "2026-12-26T04:00:55+00:00"
       }
     ]
   },
@@ -1874,6 +2144,12 @@
         "scope": "format xml",
         "tool": "xml_formatter",
         "checked_at": "2026-12-24T02:35:34+00:00"
+      },
+      {
+        "action": "format_xml",
+        "scope": "format xml",
+        "tool": "xml_formatter",
+        "checked_at": "2026-12-26T04:00:32+00:00"
       }
     ]
   },
@@ -1994,6 +2270,12 @@
         "scope": "List national public holidays for a supported country and year",
         "tool": "get_public_holidays",
         "checked_at": "2026-12-23T22:43:11+00:00"
+      },
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "get_public_holidays",
+        "checked_at": "2026-12-25T23:57:06+00:00"
       }
     ]
   },
@@ -2006,6 +2288,12 @@
         "scope": "minify css",
         "tool": "minify_code",
         "checked_at": "2026-12-24T02:35:52+00:00"
+      },
+      {
+        "action": "minify_css",
+        "scope": "minify css",
+        "tool": "minify_code",
+        "checked_at": "2026-12-26T04:00:51+00:00"
       }
     ]
   },
@@ -2018,6 +2306,12 @@
         "scope": "repair json",
         "tool": "repair_json",
         "checked_at": "2026-12-24T06:05:22+00:00"
+      },
+      {
+        "action": "repair_json",
+        "scope": "repair json",
+        "tool": "repair_json",
+        "checked_at": "2026-12-26T07:10:30+00:00"
       }
     ]
   },
@@ -2030,6 +2324,12 @@
         "scope": "Check the syntax of one JSON document",
         "tool": "validate_json",
         "checked_at": "2026-12-23T22:43:06+00:00"
+      },
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "validate_json",
+        "checked_at": "2026-12-25T23:57:01+00:00"
       }
     ]
   },
@@ -2066,6 +2366,12 @@
         "scope": "check ui markup",
         "tool": "scan_html",
         "checked_at": "2026-12-24T06:05:21+00:00"
+      },
+      {
+        "action": "check_ui_markup",
+        "scope": "check ui markup",
+        "tool": "scan_html",
+        "checked_at": "2026-12-26T07:10:29+00:00"
       }
     ]
   },
@@ -2162,6 +2468,12 @@
         "scope": "slugify text",
         "tool": "slugify",
         "checked_at": "2026-12-24T02:39:42+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-26T04:04:19+00:00"
       }
     ]
   },
@@ -2276,6 +2588,12 @@
         "scope": "convert timezone",
         "tool": "convert_time",
         "checked_at": "2026-12-24T02:36:19+00:00"
+      },
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "convert_time",
+        "checked_at": "2026-12-26T04:01:18+00:00"
       }
     ]
   },
@@ -2312,6 +2630,12 @@
         "scope": "Classify an upgrade between two numeric semantic versions",
         "tool": "drift_semver_gap",
         "checked_at": "2026-12-24T06:05:28+00:00"
+      },
+      {
+        "action": "compare_semver_upgrade",
+        "scope": "Classify an upgrade between two numeric semantic versions",
+        "tool": "drift_semver_gap",
+        "checked_at": "2026-12-26T07:10:35+00:00"
       }
     ]
   },
@@ -2336,6 +2660,12 @@
         "scope": "compare api specs",
         "tool": "openapi_diff",
         "checked_at": "2026-12-24T02:37:11+00:00"
+      },
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "openapi_diff",
+        "checked_at": "2026-12-26T04:02:01+00:00"
       }
     ]
   },
@@ -2348,6 +2678,12 @@
         "scope": "profile csv",
         "tool": "csv_report",
         "checked_at": "2026-12-24T02:37:31+00:00"
+      },
+      {
+        "action": "profile_csv",
+        "scope": "profile csv",
+        "tool": "csv_report",
+        "checked_at": "2026-12-26T04:02:19+00:00"
       }
     ]
   },
@@ -2360,6 +2696,12 @@
         "scope": "lint sql",
         "tool": "sql_query_linter",
         "checked_at": "2026-12-24T02:35:49+00:00"
+      },
+      {
+        "action": "lint_sql",
+        "scope": "lint sql",
+        "tool": "sql_query_linter",
+        "checked_at": "2026-12-26T04:00:48+00:00"
       }
     ]
   },
@@ -2372,6 +2714,12 @@
         "scope": "compare api specs",
         "tool": "oasdiff_breaking_changes",
         "checked_at": "2026-12-24T02:37:10+00:00"
+      },
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "oasdiff_breaking_changes",
+        "checked_at": "2026-12-26T04:02:00+00:00"
       }
     ]
   },
@@ -2438,6 +2786,30 @@
         "scope": "profile csv",
         "tool": "csv_statistics",
         "checked_at": "2026-12-24T02:40:52+00:00"
+      },
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "css_gradient_build",
+        "checked_at": "2026-12-26T04:04:22+00:00"
+      },
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "json_to_yaml",
+        "checked_at": "2026-12-26T04:04:23+00:00"
+      },
+      {
+        "action": "profile_csv",
+        "scope": "profile csv",
+        "tool": "csv_statistics",
+        "checked_at": "2026-12-26T04:05:34+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slug_generate",
+        "checked_at": "2026-12-26T04:04:23+00:00"
       }
     ]
   },
@@ -2498,6 +2870,12 @@
         "scope": "validate json schema",
         "tool": "validate_json_schema_lite",
         "checked_at": "2026-12-24T02:35:39+00:00"
+      },
+      {
+        "action": "validate_json_schema",
+        "scope": "validate json schema",
+        "tool": "validate_json_schema_lite",
+        "checked_at": "2026-12-26T04:00:37+00:00"
       }
     ]
   },
@@ -2546,6 +2924,12 @@
         "scope": "json to yaml",
         "tool": "convert",
         "checked_at": "2026-12-24T02:35:29+00:00"
+      },
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "convert",
+        "checked_at": "2026-12-26T04:00:26+00:00"
       }
     ]
   },
@@ -2558,6 +2942,12 @@
         "scope": "extract html tables",
         "tool": "extract_tables",
         "checked_at": "2026-12-24T02:36:03+00:00"
+      },
+      {
+        "action": "extract_html_tables",
+        "scope": "extract html tables",
+        "tool": "extract_tables",
+        "checked_at": "2026-12-26T04:01:04+00:00"
       }
     ]
   },
@@ -2570,6 +2960,12 @@
         "scope": "convert decimal hours",
         "tool": "convert_decimal_hours",
         "checked_at": "2026-12-24T02:36:13+00:00"
+      },
+      {
+        "action": "convert_decimal_hours",
+        "scope": "convert decimal hours",
+        "tool": "convert_decimal_hours",
+        "checked_at": "2026-12-26T04:01:13+00:00"
       }
     ]
   },
@@ -2780,6 +3176,18 @@
         "scope": "Compact a public JSON object",
         "tool": "json",
         "checked_at": "2026-12-24T18:06:08+00:00"
+      },
+      {
+        "action": "convert_timestamp",
+        "scope": "Convert Unix seconds to a UTC date",
+        "tool": "timestamp",
+        "checked_at": "2026-12-25T23:57:03+00:00"
+      },
+      {
+        "action": "validate_json",
+        "scope": "Check the syntax of one JSON document",
+        "tool": "json",
+        "checked_at": "2026-12-25T23:57:00+00:00"
       }
     ]
   },
@@ -2828,6 +3236,12 @@
         "scope": "html to markdown",
         "tool": "html_to_llm_markdown",
         "checked_at": "2026-12-24T06:05:23+00:00"
+      },
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_to_llm_markdown",
+        "checked_at": "2026-12-26T07:10:31+00:00"
       }
     ]
   },
@@ -2840,6 +3254,12 @@
         "scope": "optimize svg",
         "tool": "svg_optimize",
         "checked_at": "2026-12-24T02:35:59+00:00"
+      },
+      {
+        "action": "optimize_svg",
+        "scope": "optimize svg",
+        "tool": "svg_optimize",
+        "checked_at": "2026-12-26T04:01:00+00:00"
       }
     ]
   },
@@ -2852,6 +3272,12 @@
         "scope": "WCAG contrast ratio of two solid sRGB colors",
         "tool": "check_wcag_contrast",
         "checked_at": "2026-12-23T22:44:06+00:00"
+      },
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "check_wcag_contrast",
+        "checked_at": "2026-12-25T23:57:57+00:00"
       }
     ]
   },
@@ -3170,6 +3596,72 @@
         "scope": "normalize spaces",
         "tool": "remove_extra_spaces",
         "checked_at": "2026-12-24T17:33:48+00:00"
+      },
+      {
+        "action": "calculate_date_difference",
+        "scope": "calculate date difference",
+        "tool": "date_diff",
+        "checked_at": "2026-12-26T04:02:43+00:00"
+      },
+      {
+        "action": "convert_timezone",
+        "scope": "convert timezone",
+        "tool": "timezone_convert",
+        "checked_at": "2026-12-26T04:04:58+00:00"
+      },
+      {
+        "action": "csv_to_markdown",
+        "scope": "csv to markdown",
+        "tool": "markdown_table",
+        "checked_at": "2026-12-25T23:58:47+00:00"
+      },
+      {
+        "action": "deduplicate_lines",
+        "scope": "deduplicate lines",
+        "tool": "remove_duplicate_lines",
+        "checked_at": "2026-12-25T23:58:38+00:00"
+      },
+      {
+        "action": "format_xml",
+        "scope": "format xml",
+        "tool": "xml_beautify",
+        "checked_at": "2026-12-26T04:02:42+00:00"
+      },
+      {
+        "action": "generate_color_palette",
+        "scope": "generate color palette",
+        "tool": "color_palette",
+        "checked_at": "2026-12-26T04:05:46+00:00"
+      },
+      {
+        "action": "generate_gradient",
+        "scope": "generate gradient",
+        "tool": "css_gradient",
+        "checked_at": "2026-12-26T04:05:05+00:00"
+      },
+      {
+        "action": "json_to_yaml",
+        "scope": "json to yaml",
+        "tool": "json_to_yaml",
+        "checked_at": "2026-12-26T04:05:07+00:00"
+      },
+      {
+        "action": "minify_css",
+        "scope": "minify css",
+        "tool": "css_beautify",
+        "checked_at": "2026-12-26T04:05:41+00:00"
+      },
+      {
+        "action": "normalize_spaces",
+        "scope": "normalize spaces",
+        "tool": "remove_extra_spaces",
+        "checked_at": "2026-12-25T23:59:16+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-26T04:05:08+00:00"
       }
     ]
   },
@@ -3236,6 +3728,12 @@
         "scope": "WCAG contrast ratio of two solid sRGB colors",
         "tool": "contrast_check",
         "checked_at": "2026-12-23T22:44:07+00:00"
+      },
+      {
+        "action": "check_color_contrast",
+        "scope": "WCAG contrast ratio of two solid sRGB colors",
+        "tool": "contrast_check",
+        "checked_at": "2026-12-25T23:57:58+00:00"
       }
     ]
   },
@@ -3302,6 +3800,12 @@
         "scope": "Classify an upgrade between two numeric semantic versions",
         "tool": "compare_versions",
         "checked_at": "2026-12-24T06:05:29+00:00"
+      },
+      {
+        "action": "compare_semver_upgrade",
+        "scope": "Classify an upgrade between two numeric semantic versions",
+        "tool": "compare_versions",
+        "checked_at": "2026-12-26T07:10:35+00:00"
       }
     ]
   },
@@ -3416,6 +3920,12 @@
         "scope": "compare api specs",
         "tool": "diff_openapi_specs",
         "checked_at": "2026-12-24T02:37:11+00:00"
+      },
+      {
+        "action": "compare_api_specs",
+        "scope": "compare api specs",
+        "tool": "diff_openapi_specs",
+        "checked_at": "2026-12-26T04:02:01+00:00"
       }
     ]
   },
@@ -3608,6 +4118,12 @@
         "scope": "Hex color to RGB",
         "tool": "convert_color",
         "checked_at": "2026-12-23T22:44:03+00:00"
+      },
+      {
+        "action": "color_conversion",
+        "scope": "Hex color to RGB",
+        "tool": "convert_color",
+        "checked_at": "2026-12-25T23:57:55+00:00"
       }
     ]
   },
@@ -3620,6 +4136,12 @@
         "scope": "html to markdown",
         "tool": "html_to_text",
         "checked_at": "2026-12-24T02:36:01+00:00"
+      },
+      {
+        "action": "html_to_markdown",
+        "scope": "html to markdown",
+        "tool": "html_to_text",
+        "checked_at": "2026-12-26T04:01:03+00:00"
       }
     ]
   },
@@ -3692,6 +4214,12 @@
         "scope": "slugify text",
         "tool": "slugify",
         "checked_at": "2026-12-24T02:36:08+00:00"
+      },
+      {
+        "action": "slugify_text",
+        "scope": "slugify text",
+        "tool": "slugify",
+        "checked_at": "2026-12-26T04:01:09+00:00"
       }
     ]
   },
@@ -3704,6 +4232,12 @@
         "scope": "convert units",
         "tool": "convert_units",
         "checked_at": "2026-12-23T22:43:59+00:00"
+      },
+      {
+        "action": "convert_units",
+        "scope": "convert units",
+        "tool": "convert_units",
+        "checked_at": "2026-12-25T23:57:49+00:00"
       }
     ]
   },
@@ -3878,6 +4412,12 @@
         "scope": "Five-day US equity chart with daily closing prices",
         "tool": "fetch_page",
         "checked_at": "2026-12-24T06:06:25+00:00"
+      },
+      {
+        "action": "weather_forecast",
+        "scope": "US point forecast for a coordinate pair",
+        "tool": "fetch_page",
+        "checked_at": "2026-12-26T05:09:22+00:00"
       }
     ]
   },
@@ -3932,6 +4472,18 @@
         "scope": "convert units",
         "tool": "convert_units",
         "checked_at": "2026-12-24T00:45:07+00:00"
+      },
+      {
+        "action": "convert_timestamp",
+        "scope": "Convert Unix seconds to a UTC date",
+        "tool": "convert_timestamp",
+        "checked_at": "2026-12-25T23:57:02+00:00"
+      },
+      {
+        "action": "convert_units",
+        "scope": "convert units",
+        "tool": "convert_units",
+        "checked_at": "2026-12-26T01:59:36+00:00"
       }
     ]
   },
@@ -3944,6 +4496,12 @@
         "scope": "lint sql",
         "tool": "analyze_sql",
         "checked_at": "2026-12-24T02:35:45+00:00"
+      },
+      {
+        "action": "lint_sql",
+        "scope": "lint sql",
+        "tool": "analyze_sql",
+        "checked_at": "2026-12-26T04:00:44+00:00"
       }
     ]
   },
@@ -3968,6 +4526,12 @@
         "scope": "List national public holidays for a supported country and year",
         "tool": "holidays_lookup",
         "checked_at": "2026-12-24T06:05:31+00:00"
+      },
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "holidays_lookup",
+        "checked_at": "2026-12-26T07:10:38+00:00"
       }
     ]
   },
@@ -4040,6 +4604,48 @@
         "scope": "lint spreadsheet formula",
         "tool": "validate_formula",
         "checked_at": "2026-12-24T02:36:10+00:00"
+      },
+      {
+        "action": "lint_spreadsheet_formula",
+        "scope": "lint spreadsheet formula",
+        "tool": "validate_formula",
+        "checked_at": "2026-12-26T04:01:11+00:00"
+      }
+    ]
+  },
+  "k7-labs-date-maths": {
+    "name": "K7 Labs Date Maths",
+    "card": "https://olkot.com/resources/k7-labs-date-maths",
+    "samples": [
+      {
+        "action": "list_holidays",
+        "scope": "List national public holidays for a supported country and year",
+        "tool": "public_holidays",
+        "checked_at": "2026-12-25T19:56:29+00:00"
+      }
+    ]
+  },
+  "mcp-dreadcast-weather": {
+    "name": "Dreadcast Weather",
+    "card": "https://olkot.com/resources/mcp-dreadcast-weather",
+    "samples": [
+      {
+        "action": "weather_forecast",
+        "scope": "Three-day temperature forecast for a named city",
+        "tool": "get_forecast",
+        "checked_at": "2026-12-26T06:10:22+00:00"
+      }
+    ]
+  },
+  "novaforge": {
+    "name": "NovaForge",
+    "card": "https://olkot.com/resources/novaforge",
+    "samples": [
+      {
+        "action": "weather_forecast",
+        "scope": "Three-day temperature forecast for a named city",
+        "tool": "get_weather",
+        "checked_at": "2026-12-26T06:10:20+00:00"
       }
     ]
   }

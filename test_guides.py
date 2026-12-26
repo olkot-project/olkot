@@ -50,9 +50,20 @@ class PublicGuides(TestCase):
                 self.assertIn(f"(tasks/{slug}.md)", markdown)
                 self.assertIn(tasks[slug]["action"], markdown)
 
+    def test_complete_collection_coverage(self):
+        groups = data(GUIDES / "collections.json")["collections"].values()
+        all_tasks = [slug for group in groups for slug in group["tasks"]]
+        self.assertCountEqual(all_tasks, list(data(GUIDES / "tasks.json")))
+        for group in groups:
+            for file in group.get("manual_workflows", []):
+                workflow = data(SAMPLES / file)
+                self.assertFalse(workflow["active"])
+                self.assertIn(f"(../integrations/{file})", (GUIDES / "collections.md").read_text())
+                self.assertTrue(any(n["type"].endswith(".manualTrigger") for n in workflow["nodes"]))
+
     def test_comparisons(self):
         pairs = data(GUIDES / "alternatives.json")
-        self.assertEqual(len(pairs), 50)
+        self.assertEqual(len(pairs), 100)
         providers = data(GUIDES / "keyless.json")
         for rid, rows in pairs.items():
             self.assertTrue((GUIDES / "alternatives" / f"{rid}.md").is_file())

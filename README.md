@@ -14,7 +14,7 @@ If a dependency lookup fails, ask your agent to find a replacement for one publi
 
 **Try a workflow without a model or API key.** [Import an n8n workflow](integrations/README.md#start-with-a-manual-n8n-workflow) to review a PyPI upgrade or check CSV backup coverage. [Run an OpenAI Agents SDK, LangChain or CrewAI example](integrations/README.md#test-an-agent-integration) · [Integration index for agents](integrations/index.json)
 
-**Start with a task** · [Task collections](guides/collections.md) · [50 public examples](guides/README.md) · [Compare backup tools](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)
+**Start with a task** · [10 task collections](guides/collections.md) · [50 public examples](guides/README.md) · [Compare 100 providers](guides/README.md#alternatives-by-provider) · [Keyless samples in JSON](guides/keyless.json) · [Seven integrations](integrations/README.md)
 
 Use [a GitHub Actions lookup](guides/tasks/github-actions.md), [extract text from a public PDF](guides/tasks/pdf-to-text.md) or [check an npm dependency](guides/tasks/npm-dependencies.md). Each guide includes a request, a result check and when to refresh. Samples are dated. Verify permissions and availability before connecting.
 

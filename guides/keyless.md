@@ -1,10 +1,12 @@
 # Public tools sampled without keys
 
-201 providers · 473 route samples · December 24, 2026
+204 providers · 476 distinct tool and scope combinations · samples through December 26, 2026
 
 Each listed operation passed a public sample without credentials. Other operations may require authentication. Check the current plan, permissions, source and usage limits before each new integration. A working sample is no security assessment.
 
 [Machine-readable list](keyless.json) · [Find a task](README.md)
+
+This page shows the most recent sample in this snapshot for each provider, operation, scope and tool. The JSON includes dated checks used in earlier comparisons. [Refresh availability](https://olkot.com/api/v1/changes?view=verified) before use.
 
 ## [21btc.cc](https://olkot.com/resources/21btc)
 
@@ -30,13 +32,13 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 - clean csv · `csv_clean` · 2026-12-24 UTC
 - group csv rows · `csv_group_sum` · 2026-12-24 UTC
-- markdown to text · `markdown_to_text` · 2026-12-24 UTC
-- validate email · `email_validate` · 2026-12-24 UTC
+- markdown to text · `markdown_to_text` · 2026-12-26 UTC
+- validate email · `email_validate` · 2026-12-26 UTC
 - Flatten nested object keys using dots · `json_flatten` · 2026-12-24 UTC
-- generate calendar event · `ical_event_build` · 2026-12-24 UTC
-- convert decimal hours · `duration_convert` · 2026-12-24 UTC
-- deduplicate lines · `text_lines` · 2026-12-24 UTC
-- csv to markdown · `csv_to_markdown_table` · 2026-12-24 UTC
+- generate calendar event · `ical_event_build` · 2026-12-26 UTC
+- convert decimal hours · `duration_convert` · 2026-12-26 UTC
+- deduplicate lines · `text_lines` · 2026-12-25 UTC
+- csv to markdown · `csv_to_markdown_table` · 2026-12-25 UTC
 - lookup http status · `http_status` · 2026-12-24 UTC
 - lookup mime type · `mime_lookup` · 2026-12-24 UTC
 - explain chmod · `chmod_calc` · 2026-12-24 UTC
@@ -48,7 +50,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Agentic Mermaid](https://olkot.com/resources/agentic-mermaid)
 
-- mermaid to svg · `render_svg` · 2026-12-24 UTC
+- mermaid to svg · `render_svg` · 2026-12-26 UTC
 
 ## [AgentSearch Screenshots](https://olkot.com/resources/agentsearch)
 
@@ -56,7 +58,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [AI Data Parser](https://olkot.com/resources/ai-data-parser)
 
-- validate json schema · `validate` · 2026-12-24 UTC
+- validate json schema · `validate` · 2026-12-26 UTC
 
 ## [AI Dot SEO](https://olkot.com/resources/ai-dot-seo)
 
@@ -72,27 +74,27 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Anansi Haven](https://olkot.com/resources/anansi-haven)
 
-- validate json schema · `json_validate` · 2026-12-24 UTC
+- validate json schema · `json_validate` · 2026-12-26 UTC
 
 ## [API Router](https://olkot.com/resources/api-router)
 
-- repair json · `json_repair` · 2026-12-24 UTC
+- repair json · `json_repair` · 2026-12-26 UTC
 
 ## [APIshed](https://olkot.com/resources/apished-validation)
 
-- validate email · `email_validate` · 2026-12-23 UTC
+- validate email · `email_validate` · 2026-12-25 UTC
 
 ## [Barcodes](https://olkot.com/resources/barcodes)
 
-- validate product code · `validate_barcode` · 2026-12-24 UTC
+- validate product code · `validate_barcode` · 2026-12-26 UTC
 
 ## [Benchline](https://olkot.com/resources/benchline)
 
-- calculate date difference · `date_difference` · 2026-12-24 UTC
+- calculate date difference · `date_difference` · 2026-12-26 UTC
 - List node names and types only in a public n8n export · `query_jsonpath` · 2026-12-24 UTC
 - inspect http headers · `check_http_headers` · 2026-12-24 UTC
 - create qr code · `generate_qr_code` · 2026-12-24 UTC
-- optimize svg · `optimize_svg` · 2026-12-24 UTC
+- optimize svg · `optimize_svg` · 2026-12-26 UTC
 - Organization · `build_json_ld` · 2026-12-24 UTC
 - LocalBusiness · `build_json_ld` · 2026-12-24 UTC
 - Convert one JSON object to XML · `convert_data_format` · 2026-12-24 UTC
@@ -114,7 +116,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Botflirt](https://olkot.com/resources/botflirt)
 
-- validate agent card · `validate_agent_card` · 2026-12-24 UTC
+- validate agent card · `validate_agent_card` · 2026-12-26 UTC
 
 ## [BotThru](https://olkot.com/resources/botthru)
 
@@ -127,13 +129,13 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [BPJ Tools](https://olkot.com/resources/bpj-tools)
 
-- deduplicate lines · `bpj_deduplicate_lines` · 2026-12-24 UTC
-- csv to markdown · `bpj_csv_to_markdown_table` · 2026-12-24 UTC
-- normalize spaces · `bpj_normalize_whitespace` · 2026-12-24 UTC
+- deduplicate lines · `bpj_deduplicate_lines` · 2026-12-25 UTC
+- csv to markdown · `bpj_csv_to_markdown_table` · 2026-12-25 UTC
+- normalize spaces · `bpj_normalize_whitespace` · 2026-12-25 UTC
 
 ## [Brandize](https://olkot.com/resources/brandize)
 
-- generate color palette · `generate_color_palette` · 2026-12-24 UTC
+- generate color palette · `generate_color_palette` · 2026-12-26 UTC
 
 ## [BrassPerch](https://olkot.com/resources/brassperch)
 
@@ -153,11 +155,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Calc Engineer](https://olkot.com/resources/calc-engineer)
 
-- calculate date difference · `date_difference` · 2026-12-24 UTC
+- calculate date difference · `date_difference` · 2026-12-26 UTC
 
 ## [Casuyi](https://olkot.com/resources/casuyi)
 
-- validate product code · `validate_gtin` · 2026-12-24 UTC
+- validate product code · `validate_gtin` · 2026-12-26 UTC
 
 ## [CheckRSS](https://olkot.com/resources/checkrss)
 
@@ -171,11 +173,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Clean Paste AI](https://olkot.com/resources/clean-paste-ai)
 
-- markdown to text · `strip_markdown` · 2026-12-24 UTC
+- markdown to text · `strip_markdown` · 2026-12-26 UTC
 
 ## [CleanTable](https://olkot.com/resources/cleantable)
 
-- extract html tables · `convert_merged_html_table` · 2026-12-24 UTC
+- extract html tables · `convert_merged_html_table` · 2026-12-26 UTC
 
 ## [CLIrank](https://olkot.com/resources/clirank)
 
@@ -198,8 +200,8 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [ColorPickr](https://olkot.com/resources/colorpickr)
 
-- Hex color to RGB · `convert_color` · 2026-12-23 UTC
-- WCAG contrast ratio of two solid sRGB colors · `check_contrast` · 2026-12-23 UTC
+- Hex color to RGB · `convert_color` · 2026-12-25 UTC
+- WCAG contrast ratio of two solid sRGB colors · `check_contrast` · 2026-12-25 UTC
 
 ## [ComputeFirst](https://olkot.com/resources/computefirst)
 
@@ -220,11 +222,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [CronDoctor](https://olkot.com/resources/cron-doctor)
 
-- Upcoming UTC cron runs without a reference date · `check_cron_schedule` · 2026-12-23 UTC
+- Upcoming UTC cron runs without a reference date · `check_cron_schedule` · 2026-12-25 UTC
 
 ## [Cron to English](https://olkot.com/resources/cron-to-english)
 
-- Upcoming UTC cron runs without a reference date · `next_cron_runs` · 2026-12-23 UTC
+- Upcoming UTC cron runs without a reference date · `next_cron_runs` · 2026-12-25 UTC
 
 ## [Cronspell](https://olkot.com/resources/cronspell)
 
@@ -244,7 +246,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Cyanheads NWS Weather](https://olkot.com/resources/cyanheads-nws)
 
-- US point forecast for a coordinate pair · `nws_get_forecast` · 2026-12-23 UTC
+- US point forecast for a coordinate pair · `nws_get_forecast` · 2026-12-25 UTC
 
 ## [Cyanheads Open-Meteo](https://olkot.com/resources/cyanheads-open-meteo)
 
@@ -282,7 +284,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [DocMorph](https://olkot.com/resources/docmorph)
 
-- mermaid to svg · `render_mermaid_diagram` · 2026-12-24 UTC
+- mermaid to svg · `render_mermaid_diagram` · 2026-12-26 UTC
 
 ## [Eat Sleep Code Toolbox](https://olkot.com/resources/eat-sleep-code-toolbox)
 
@@ -336,7 +338,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 - get elevation · `fetch_text` · 2026-12-24 UTC
 - get inflation series · `fetch_text` · 2026-12-24 UTC
 - get crypto quote cad · `fetch_text` · 2026-12-24 UTC
-- US point forecast for a coordinate pair · `fetch_text` · 2026-12-24 UTC
+- US point forecast for a coordinate pair · `fetch_text` · 2026-12-26 UTC
 
 ## [Escro](https://olkot.com/resources/escro)
 
@@ -361,7 +363,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Faceabot JSON](https://olkot.com/resources/faceabot-json)
 
-- Check the syntax of one JSON document · `json_validate` · 2026-12-23 UTC
+- Check the syntax of one JSON document · `json_validate` · 2026-12-25 UTC
 
 ## [Faceabot PDF](https://olkot.com/resources/faceabot-pdf)
 
@@ -369,7 +371,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Faceabot Public Holidays](https://olkot.com/resources/faceabot-public-holidays)
 
-- List national public holidays for a supported country and year · `public_holidays` · 2026-12-23 UTC
+- List national public holidays for a supported country and year · `public_holidays` · 2026-12-25 UTC
 
 ## [FactsForAI](https://olkot.com/resources/factsforai)
 
@@ -377,11 +379,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Favicon Zip](https://olkot.com/resources/favicon-zip)
 
-- generate favicon html · `get_html_snippet` · 2026-12-24 UTC
+- generate favicon html · `get_html_snippet` · 2026-12-26 UTC
 
 ## [FaviconTools](https://olkot.com/resources/favicontools)
 
-- generate favicon html · `get_favicon_snippet` · 2026-12-24 UTC
+- generate favicon html · `get_favicon_snippet` · 2026-12-26 UTC
 
 ## [Fetchgate](https://olkot.com/resources/fetchgate)
 
@@ -412,18 +414,18 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Flippie Labs](https://olkot.com/resources/flippie-labs)
 
-- lint spreadsheet formula · `lint_excel_formula` · 2026-12-24 UTC
+- lint spreadsheet formula · `lint_excel_formula` · 2026-12-26 UTC
 
 ## [Foldkit Data](https://olkot.com/resources/foldkit-data)
 
-- html to markdown · `html_markdown` · 2026-12-24 UTC
+- html to markdown · `html_markdown` · 2026-12-26 UTC
 - Parse XML as a JSON tree. · `xml_json` · 2026-12-24 UTC
-- convert timezone · `timezone_convert` · 2026-12-24 UTC
-- repair json · `repair_json` · 2026-12-24 UTC
+- convert timezone · `timezone_convert` · 2026-12-26 UTC
+- repair json · `repair_json` · 2026-12-26 UTC
 
 ## [Front End Checklist](https://olkot.com/resources/front-end-checklist)
 
-- check ui markup · `review_code` · 2026-12-24 UTC
+- check ui markup · `review_code` · 2026-12-26 UTC
 
 ## [Gas Fee Predictor](https://olkot.com/resources/gas-fee-predictor)
 
@@ -431,7 +433,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [GeoJSON Delivery Studio](https://olkot.com/resources/geojson-delivery-studio)
 
-- Feature count and geometry types · `inspect_geojson` · 2026-12-24 UTC
+- Feature count and geometry types · `inspect_geojson` · 2026-12-26 UTC
 
 ## [OpenSkills](https://olkot.com/resources/get-open-skills)
 
@@ -439,11 +441,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [getcal.link](https://olkot.com/resources/getcal-link)
 
-- generate calendar event · `generate_ics` · 2026-12-24 UTC
+- generate calendar event · `generate_ics` · 2026-12-26 UTC
 
 ## [Ghillee](https://olkot.com/resources/ghillee)
 
-- validate agent card · `validate_agent_card` · 2026-12-24 UTC
+- validate agent card · `validate_agent_card` · 2026-12-26 UTC
 
 ## [Gino US Stocks](https://olkot.com/resources/gino-us)
 
@@ -452,7 +454,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 ## [GISGP](https://olkot.com/resources/gisgp)
 
 - geojson to csv · `geojson_to_csv` · 2026-12-24 UTC
-- Feature count and geometry types · `validate_geojson` · 2026-12-24 UTC
+- Feature count and geometry types · `validate_geojson` · 2026-12-26 UTC
 
 ## [GitMCP](https://olkot.com/resources/gitmcp)
 
@@ -497,15 +499,15 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [GooKit](https://olkot.com/resources/gookit)
 
-- validate product code · `validate_gtin` · 2026-12-24 UTC
+- validate product code · `validate_gtin` · 2026-12-26 UTC
 
 ## [Grabient](https://olkot.com/resources/grabient)
 
-- generate gradient · `compose_palette` · 2026-12-24 UTC
+- generate gradient · `compose_palette` · 2026-12-26 UTC
 
 ## [HelpySelf](https://olkot.com/resources/helpyself)
 
-- format xml · `xml_formatter` · 2026-12-24 UTC
+- format xml · `xml_formatter` · 2026-12-26 UTC
 
 ## [HirePulse Agent Gateway](https://olkot.com/resources/hirepulse-gateway)
 
@@ -541,19 +543,19 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Invokera Public Holidays](https://olkot.com/resources/invokera-holidays)
 
-- List national public holidays for a supported country and year · `get_public_holidays` · 2026-12-23 UTC
+- List national public holidays for a supported country and year · `get_public_holidays` · 2026-12-25 UTC
 
 ## [Jinero](https://olkot.com/resources/jinero)
 
-- minify css · `minify_code` · 2026-12-24 UTC
+- minify css · `minify_code` · 2026-12-26 UTC
 
 ## [JsonMend](https://olkot.com/resources/jsonmend)
 
-- repair json · `repair_json` · 2026-12-24 UTC
+- repair json · `repair_json` · 2026-12-26 UTC
 
 ## [JSONParse](https://olkot.com/resources/jsonparse)
 
-- Check the syntax of one JSON document · `validate_json` · 2026-12-23 UTC
+- Check the syntax of one JSON document · `validate_json` · 2026-12-25 UTC
 
 ## [Kaiv Docker Facts](https://olkot.com/resources/kaiv-docker)
 
@@ -565,7 +567,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Lazynext Accessibility Checker](https://olkot.com/resources/lazynext-accessibility)
 
-- check ui markup · `scan_html` · 2026-12-24 UTC
+- check ui markup · `scan_html` · 2026-12-26 UTC
 
 ## [Le Confidant](https://olkot.com/resources/le-confidant)
 
@@ -589,7 +591,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Machine Network Lab](https://olkot.com/resources/machine-network-lab)
 
-- slugify text · `slugify` · 2026-12-24 UTC
+- slugify text · `slugify` · 2026-12-26 UTC
 
 ## [MarketCrew](https://olkot.com/resources/marketcrew)
 
@@ -616,7 +618,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [MCP Time Server](https://olkot.com/resources/mcp-time-server)
 
-- convert timezone · `convert_time` · 2026-12-24 UTC
+- convert timezone · `convert_time` · 2026-12-26 UTC
 
 ## [MCPGrid arXiv](https://olkot.com/resources/mcpgrid-arxiv)
 
@@ -628,7 +630,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [McpStamp Release Drift](https://olkot.com/resources/mcpstamp-drift)
 
-- Classify an upgrade between two numeric semantic versions · `drift_semver_gap` · 2026-12-24 UTC
+- Classify an upgrade between two numeric semantic versions · `drift_semver_gap` · 2026-12-26 UTC
 
 ## [Minos Health](https://olkot.com/resources/minos-health)
 
@@ -636,19 +638,19 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Monit RS](https://olkot.com/resources/monit-rs)
 
-- compare api specs · `openapi_diff` · 2026-12-24 UTC
+- compare api specs · `openapi_diff` · 2026-12-26 UTC
 
 ## [Nexus Agent Tools](https://olkot.com/resources/nexus-agent-tools)
 
-- profile csv · `csv_report` · 2026-12-24 UTC
+- profile csv · `csv_report` · 2026-12-26 UTC
 
 ## [Normateo](https://olkot.com/resources/normateo)
 
-- lint sql · `sql_query_linter` · 2026-12-24 UTC
+- lint sql · `sql_query_linter` · 2026-12-26 UTC
 
 ## [Oasdiff](https://olkot.com/resources/oasdiff)
 
-- compare api specs · `oasdiff_breaking_changes` · 2026-12-24 UTC
+- compare api specs · `oasdiff_breaking_changes` · 2026-12-26 UTC
 
 ## [OMGSkills](https://olkot.com/resources/omgskills)
 
@@ -660,10 +662,10 @@ Each listed operation passed a public sample without credentials. Other operatio
 - Percent encode a query component. · `url_encode` · 2026-12-24 UTC
 - decode base64 · `base64_decode` · 2026-12-24 UTC
 - decode url · `url_decode` · 2026-12-24 UTC
-- generate gradient · `css_gradient_build` · 2026-12-24 UTC
-- json to yaml · `json_to_yaml` · 2026-12-24 UTC
-- slugify text · `slug_generate` · 2026-12-24 UTC
-- profile csv · `csv_statistics` · 2026-12-24 UTC
+- generate gradient · `css_gradient_build` · 2026-12-26 UTC
+- json to yaml · `json_to_yaml` · 2026-12-26 UTC
+- slugify text · `slug_generate` · 2026-12-26 UTC
+- profile csv · `csv_statistics` · 2026-12-26 UTC
 
 ## [OneDev Tools](https://olkot.com/resources/onedev-tools)
 
@@ -677,7 +679,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [OnionLens](https://olkot.com/resources/onionlens)
 
-- validate json schema · `validate_json_schema_lite` · 2026-12-24 UTC
+- validate json schema · `validate_json_schema_lite` · 2026-12-26 UTC
 
 ## [OpenCurrent Packages](https://olkot.com/resources/opencurrent-packages)
 
@@ -689,15 +691,15 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [OpenSkopos](https://olkot.com/resources/openskopos)
 
-- json to yaml · `convert` · 2026-12-24 UTC
+- json to yaml · `convert` · 2026-12-26 UTC
 
 ## [Page2Sheet](https://olkot.com/resources/page2sheet)
 
-- extract html tables · `extract_tables` · 2026-12-24 UTC
+- extract html tables · `extract_tables` · 2026-12-26 UTC
 
 ## [PaycheckHours](https://olkot.com/resources/paycheckhours)
 
-- convert decimal hours · `convert_decimal_hours` · 2026-12-24 UTC
+- convert decimal hours · `convert_decimal_hours` · 2026-12-26 UTC
 
 ## [pdata](https://olkot.com/resources/pdata)
 
@@ -751,8 +753,8 @@ Each listed operation passed a public sample without credentials. Other operatio
 ## [Programmes.net](https://olkot.com/resources/programmes-net)
 
 - Pretty-print one public JSON object · `json` · 2026-12-23 UTC
-- Check the syntax of one JSON document · `json` · 2026-12-23 UTC
-- Convert Unix seconds to a UTC date · `timestamp` · 2026-12-23 UTC
+- Check the syntax of one JSON document · `json` · 2026-12-25 UTC
+- Convert Unix seconds to a UTC date · `timestamp` · 2026-12-25 UTC
 - convert datetime to epoch · `timestamp` · 2026-12-23 UTC
 - Compact a public JSON object · `json` · 2026-12-24 UTC
 
@@ -770,15 +772,15 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [QuantForge HTML to Markdown](https://olkot.com/resources/quantforge-markdown)
 
-- html to markdown · `html_to_llm_markdown` · 2026-12-24 UTC
+- html to markdown · `html_to_llm_markdown` · 2026-12-26 UTC
 
 ## [QuickCoderHub](https://olkot.com/resources/quickcoderhub)
 
-- optimize svg · `svg_optimize` · 2026-12-24 UTC
+- optimize svg · `svg_optimize` · 2026-12-26 UTC
 
 ## [Random Color Generator](https://olkot.com/resources/random-color-generator)
 
-- WCAG contrast ratio of two solid sRGB colors · `check_wcag_contrast` · 2026-12-23 UTC
+- WCAG contrast ratio of two solid sRGB colors · `check_wcag_contrast` · 2026-12-25 UTC
 
 ## [Readient](https://olkot.com/resources/readient)
 
@@ -819,19 +821,19 @@ Each listed operation passed a public sample without credentials. Other operatio
 - Percent encode a query component. · `url_encode` · 2026-12-24 UTC
 - Compare two plain text snippets by line. · `text_diff` · 2026-12-24 UTC
 - Convert TOML to JSON. · `toml_convert` · 2026-12-24 UTC
-- format xml · `xml_beautify` · 2026-12-24 UTC
-- calculate date difference · `date_diff` · 2026-12-24 UTC
-- convert timezone · `timezone_convert` · 2026-12-24 UTC
+- format xml · `xml_beautify` · 2026-12-26 UTC
+- calculate date difference · `date_diff` · 2026-12-26 UTC
+- convert timezone · `timezone_convert` · 2026-12-26 UTC
 - decode base64 · `base64_decode` · 2026-12-24 UTC
 - decode url · `url_decode` · 2026-12-24 UTC
-- generate gradient · `css_gradient` · 2026-12-24 UTC
-- json to yaml · `json_to_yaml` · 2026-12-24 UTC
-- slugify text · `slugify` · 2026-12-24 UTC
+- generate gradient · `css_gradient` · 2026-12-26 UTC
+- json to yaml · `json_to_yaml` · 2026-12-26 UTC
+- slugify text · `slugify` · 2026-12-26 UTC
 - generate cron expression · `cron_build` · 2026-12-24 UTC
-- minify css · `css_beautify` · 2026-12-24 UTC
-- generate color palette · `color_palette` · 2026-12-24 UTC
-- deduplicate lines · `remove_duplicate_lines` · 2026-12-24 UTC
-- csv to markdown · `markdown_table` · 2026-12-24 UTC
+- minify css · `css_beautify` · 2026-12-26 UTC
+- generate color palette · `color_palette` · 2026-12-26 UTC
+- deduplicate lines · `remove_duplicate_lines` · 2026-12-25 UTC
+- csv to markdown · `markdown_table` · 2026-12-25 UTC
 - lookup http status · `http_status` · 2026-12-24 UTC
 - lookup mime type · `mime_lookup` · 2026-12-24 UTC
 - explain chmod · `chmod_convert` · 2026-12-24 UTC
@@ -839,7 +841,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 - convert number base · `number_base_convert` · 2026-12-24 UTC
 - encode morse · `morse_code` · 2026-12-24 UTC
 - nato phonetic · `nato_phonetic` · 2026-12-24 UTC
-- normalize spaces · `remove_extra_spaces` · 2026-12-24 UTC
+- normalize spaces · `remove_extra_spaces` · 2026-12-25 UTC
 
 ## [Remote MCP Registry](https://olkot.com/resources/remote-mcp-registry)
 
@@ -858,7 +860,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [RNV Color](https://olkot.com/resources/rnv-color)
 
-- WCAG contrast ratio of two solid sRGB colors · `contrast_check` · 2026-12-23 UTC
+- WCAG contrast ratio of two solid sRGB colors · `contrast_check` · 2026-12-25 UTC
 
 ## [Rogala](https://olkot.com/resources/rogala)
 
@@ -879,7 +881,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [SemverKit](https://olkot.com/resources/semverkit)
 
-- Classify an upgrade between two numeric semantic versions · `compare_versions` · 2026-12-24 UTC
+- Classify an upgrade between two numeric semantic versions · `compare_versions` · 2026-12-26 UTC
 
 ## [Sidetrip GitHub](https://olkot.com/resources/sidetrip)
 
@@ -912,7 +914,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [SpecForge](https://olkot.com/resources/specforge)
 
-- compare api specs · `diff_openapi_specs` · 2026-12-24 UTC
+- compare api specs · `diff_openapi_specs` · 2026-12-26 UTC
 
 ## [Spintax Net](https://olkot.com/resources/spintax-net)
 
@@ -962,11 +964,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Tailwind Shades](https://olkot.com/resources/tailwind-shades)
 
-- Hex color to RGB · `convert_color` · 2026-12-23 UTC
+- Hex color to RGB · `convert_color` · 2026-12-25 UTC
 
 ## [Tanod HTML](https://olkot.com/resources/tanod-html)
 
-- html to markdown · `html_to_text` · 2026-12-24 UTC
+- html to markdown · `html_to_text` · 2026-12-26 UTC
 
 ## [Terlihat](https://olkot.com/resources/terlihat)
 
@@ -988,11 +990,11 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [TinyToolStack](https://olkot.com/resources/tinytoolstack)
 
-- slugify text · `slugify` · 2026-12-24 UTC
+- slugify text · `slugify` · 2026-12-26 UTC
 
 ## [Toolbox24](https://olkot.com/resources/toolbox24)
 
-- convert units · `convert_units` · 2026-12-23 UTC
+- convert units · `convert_units` · 2026-12-25 UTC
 
 ## [Toolrator](https://olkot.com/resources/toolrator)
 
@@ -1025,7 +1027,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 - get inflation series · `fetch_page` · 2026-12-24 UTC
 - get crypto quote cad · `fetch_page` · 2026-12-24 UTC
 - lookup book by isbn · `fetch_page` · 2026-12-24 UTC
-- US point forecast for a coordinate pair · `fetch_page` · 2026-12-24 UTC
+- US point forecast for a coordinate pair · `fetch_page` · 2026-12-26 UTC
 - Daily Tokyo stock prices and volume · `fetch_page` · 2026-12-24 UTC
 - Five-day US equity chart with daily closing prices · `fetch_page` · 2026-12-24 UTC
 
@@ -1043,12 +1045,12 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Utility Converter](https://olkot.com/resources/utility-converter)
 
-- Convert Unix seconds to a UTC date · `convert_timestamp` · 2026-12-23 UTC
-- convert units · `convert_units` · 2026-12-24 UTC
+- Convert Unix seconds to a UTC date · `convert_timestamp` · 2026-12-25 UTC
+- convert units · `convert_units` · 2026-12-26 UTC
 
 ## [VetoSQL](https://olkot.com/resources/vetosql)
 
-- lint sql · `analyze_sql` · 2026-12-24 UTC
+- lint sql · `analyze_sql` · 2026-12-26 UTC
 
 ## [Video Script Extractor](https://olkot.com/resources/video-script-extractor)
 
@@ -1056,7 +1058,7 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [Voiddo Utilities](https://olkot.com/resources/voiddo-utilities)
 
-- List national public holidays for a supported country and year · `holidays_lookup` · 2026-12-24 UTC
+- List national public holidays for a supported country and year · `holidays_lookup` · 2026-12-26 UTC
 
 ## [Wagner Data Services](https://olkot.com/resources/wagner-data-services)
 
@@ -1080,4 +1082,16 @@ Each listed operation passed a public sample without credentials. Other operatio
 
 ## [WorkPaper](https://olkot.com/resources/workpaper)
 
-- lint spreadsheet formula · `validate_formula` · 2026-12-24 UTC
+- lint spreadsheet formula · `validate_formula` · 2026-12-26 UTC
+
+## [K7 Labs Date Maths](https://olkot.com/resources/k7-labs-date-maths)
+
+- List national public holidays for a supported country and year · `public_holidays` · 2026-12-25 UTC
+
+## [Dreadcast Weather](https://olkot.com/resources/mcp-dreadcast-weather)
+
+- Three-day temperature forecast for a named city · `get_forecast` · 2026-12-26 UTC
+
+## [NovaForge](https://olkot.com/resources/novaforge)
+
+- Three-day temperature forecast for a named city · `get_weather` · 2026-12-26 UTC

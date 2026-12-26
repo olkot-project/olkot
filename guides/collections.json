@@ -11,6 +11,10 @@
         "npm-dependencies",
         "npm-scoped-version",
         "npm-readme"
+      ],
+      "manual_workflows": [
+        "n8n-release-review-v2.json",
+        "recovery/npm-dependencies.json"
       ]
     },
     "check-a-repository": {
@@ -23,6 +27,9 @@
         "github-actions",
         "github-tags",
         "github-issue"
+      ],
+      "manual_workflows": [
+        "recovery/github-actions.json"
       ]
     },
     "extract-public-documents": {
@@ -35,6 +42,10 @@
         "webpage-to-markdown",
         "extract-page-links",
         "webpage-title"
+      ],
+      "manual_workflows": [
+        "recovery/pdf-to-text.json",
+        "recovery/webpage-to-markdown.json"
       ]
     },
     "prepare-workflow-data": {
@@ -47,6 +58,78 @@
         "n8n-node-docs",
         "n8n-workflow-nodes",
         "explain-cron"
+      ],
+      "manual_workflows": [
+        "recovery/explain-cron.json",
+        "recovery/jsonpath.json"
+      ]
+    },
+    "diagnose-a-page": {
+      "goal": "Diagnose an inaccessible web page",
+      "selection": "Check crawl rules, response headers and redirects before requesting a screenshot. A rendered error page is still an error. Never try to override access rules.",
+      "tasks": [
+        "robots-txt",
+        "http-headers",
+        "redirect-chain",
+        "website-screenshot"
+      ]
+    },
+    "plan-a-build": {
+      "goal": "Plan a dependency update across ecosystems",
+      "selection": "Match coordinates to the intended registry and inspect the selected release. Download counts measure activity and cannot confirm compatibility.",
+      "tasks": [
+        "maven-latest",
+        "maven-pom",
+        "go-module-version",
+        "rubygems-version",
+        "crates-downloads"
+      ]
+    },
+    "monitor-updates": {
+      "goal": "Monitor a public project for changes",
+      "selection": "Compare the release tag and root files with your saved baseline. Check the date on each issue and feed item before including it in an update.",
+      "tasks": [
+        "github-latest-release",
+        "github-root-files",
+        "github-open-issues",
+        "atom-headlines"
+      ]
+    },
+    "schedule-a-report": {
+      "goal": "Schedule a report for another time zone",
+      "selection": "Confirm the country, local date and scheduler zone. Apply the holiday calendar for that jurisdiction. A cron expression alone cannot encode a holiday policy.",
+      "tasks": [
+        "country-profile",
+        "local-time",
+        "national-holidays",
+        "daily-cron"
+      ],
+      "manual_workflows": [
+        "recovery/local-time.json"
+      ]
+    },
+    "verify-a-reference": {
+      "goal": "Check a public reference or location",
+      "selection": "Use ISBN for books and a named article for background. Verify the place and coordinate order before interpreting a result for elevation.",
+      "tasks": [
+        "isbn-lookup",
+        "wikipedia-summary",
+        "city-coordinates",
+        "elevation"
+      ]
+    },
+    "prepare-a-summary": {
+      "goal": "Prepare a dated multi-currency summary",
+      "selection": "Match the base and quote currencies and preserve the observation date. Count rows per category before formatting the output. Use only synthetic or public rows.",
+      "tasks": [
+        "exchange-rate",
+        "historical-exchange-rate",
+        "csv-group-count",
+        "csv-to-markdown",
+        "format-json"
+      ],
+      "manual_workflows": [
+        "recovery/csv-to-markdown.json"
       ]
     }
   }

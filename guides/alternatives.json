@@ -7311,5 +7311,1191 @@
         }
       ]
     }
+  ],
+  "bpj-tools": [
+    {
+      "id": "bpj-tools",
+      "name": "BPJ Tools",
+      "tool": "bpj_normalize_whitespace",
+      "checked_at": "2026-12-25T23:59:17+00:00",
+      "action": "normalize_spaces",
+      "scope": "normalize spaces",
+      "options": [
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "remove_extra_spaces",
+          "checked_at": "2026-12-25T23:59:16+00:00",
+          "dependency": "independent"
+        }
+      ]
+    },
+    {
+      "id": "bpj-tools",
+      "name": "BPJ Tools",
+      "tool": "bpj_csv_to_markdown_table",
+      "checked_at": "2026-12-25T23:58:48+00:00",
+      "action": "csv_to_markdown",
+      "scope": "csv to markdown",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "csv_to_markdown_table",
+          "checked_at": "2026-12-25T23:58:41+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "markdown_table",
+          "checked_at": "2026-12-25T23:58:47+00:00",
+          "dependency": "independent"
+        }
+      ]
+    },
+    {
+      "id": "bpj-tools",
+      "name": "BPJ Tools",
+      "tool": "bpj_deduplicate_lines",
+      "checked_at": "2026-12-25T23:58:39+00:00",
+      "action": "deduplicate_lines",
+      "scope": "deduplicate lines",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "text_lines",
+          "checked_at": "2026-12-25T23:58:31+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "remove_duplicate_lines",
+          "checked_at": "2026-12-25T23:58:38+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "colorpickr": [
+    {
+      "id": "colorpickr",
+      "name": "ColorPickr",
+      "tool": "check_contrast",
+      "checked_at": "2026-12-25T23:57:56+00:00",
+      "action": "check_color_contrast",
+      "scope": "WCAG contrast ratio of two solid sRGB colors",
+      "options": [
+        {
+          "id": "random-color-generator",
+          "name": "Random Color Generator",
+          "tool": "check_wcag_contrast",
+          "checked_at": "2026-12-25T23:57:57+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "rnv-color",
+          "name": "RNV Color",
+          "tool": "contrast_check",
+          "checked_at": "2026-12-25T23:57:58+00:00",
+          "dependency": "independent"
+        }
+      ]
+    },
+    {
+      "id": "colorpickr",
+      "name": "ColorPickr",
+      "tool": "convert_color",
+      "checked_at": "2026-12-25T23:57:53+00:00",
+      "action": "color_conversion",
+      "scope": "Hex color to RGB",
+      "options": [
+        {
+          "id": "tailwind-shades",
+          "name": "Tailwind Shades",
+          "tool": "convert_color",
+          "checked_at": "2026-12-25T23:57:55+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "utility-converter": [
+    {
+      "id": "utility-converter",
+      "name": "Utility Converter",
+      "tool": "convert_units",
+      "checked_at": "2026-12-26T01:59:36+00:00",
+      "action": "convert_units",
+      "scope": "convert units",
+      "options": [
+        {
+          "id": "toolbox24",
+          "name": "Toolbox24",
+          "tool": "convert_units",
+          "checked_at": "2026-12-25T23:57:49+00:00",
+          "dependency": "independent"
+        }
+      ]
+    },
+    {
+      "id": "utility-converter",
+      "name": "Utility Converter",
+      "tool": "convert_timestamp",
+      "checked_at": "2026-12-25T23:57:02+00:00",
+      "action": "convert_timestamp",
+      "scope": "Convert Unix seconds to a UTC date",
+      "options": [
+        {
+          "id": "programmes-net",
+          "name": "Programmes.net",
+          "tool": "timestamp",
+          "checked_at": "2026-12-25T23:57:03+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "agentic-mermaid": [
+    {
+      "id": "agentic-mermaid",
+      "name": "Agentic Mermaid",
+      "tool": "render_svg",
+      "checked_at": "2026-12-26T04:02:23+00:00",
+      "action": "mermaid_to_svg",
+      "scope": "mermaid to svg",
+      "options": [
+        {
+          "id": "docmorph",
+          "name": "DocMorph",
+          "tool": "render_mermaid_diagram",
+          "checked_at": "2026-12-26T04:06:03+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "ai-data-parser": [
+    {
+      "id": "ai-data-parser",
+      "name": "AI Data Parser",
+      "tool": "validate",
+      "checked_at": "2026-12-26T04:00:34+00:00",
+      "action": "validate_json_schema",
+      "scope": "validate json schema",
+      "options": [
+        {
+          "id": "anansi-haven",
+          "name": "Anansi Haven",
+          "tool": "json_validate",
+          "checked_at": "2026-12-26T04:00:34+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "onionlens",
+          "name": "OnionLens",
+          "tool": "validate_json_schema_lite",
+          "checked_at": "2026-12-26T04:00:37+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "anansi-haven": [
+    {
+      "id": "anansi-haven",
+      "name": "Anansi Haven",
+      "tool": "json_validate",
+      "checked_at": "2026-12-26T04:00:34+00:00",
+      "action": "validate_json_schema",
+      "scope": "validate json schema",
+      "options": [
+        {
+          "id": "ai-data-parser",
+          "name": "AI Data Parser",
+          "tool": "validate",
+          "checked_at": "2026-12-26T04:00:34+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "onionlens",
+          "name": "OnionLens",
+          "tool": "validate_json_schema_lite",
+          "checked_at": "2026-12-26T04:00:37+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "api-router": [
+    {
+      "id": "api-router",
+      "name": "API Router",
+      "tool": "json_repair",
+      "checked_at": "2026-12-26T04:00:33+00:00",
+      "action": "repair_json",
+      "scope": "repair json",
+      "options": [
+        {
+          "id": "foldkit-data",
+          "name": "Foldkit Data",
+          "tool": "repair_json",
+          "checked_at": "2026-12-26T04:04:18+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "jsonmend",
+          "name": "JsonMend",
+          "tool": "repair_json",
+          "checked_at": "2026-12-26T07:10:30+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "apished-validation": [
+    {
+      "id": "apished-validation",
+      "name": "APIshed",
+      "tool": "email_validate",
+      "checked_at": "2026-12-25T23:58:23+00:00",
+      "action": "validate_email",
+      "scope": "validate email",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "email_validate",
+          "checked_at": "2026-12-26T05:08:51+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "barcodes": [
+    {
+      "id": "barcodes",
+      "name": "Barcodes",
+      "tool": "validate_barcode",
+      "checked_at": "2026-12-26T04:02:16+00:00",
+      "action": "validate_product_code",
+      "scope": "validate product code",
+      "options": [
+        {
+          "id": "casuyi",
+          "name": "Casuyi",
+          "tool": "validate_gtin",
+          "checked_at": "2026-12-26T04:02:13+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "gookit",
+          "name": "GooKit",
+          "tool": "validate_gtin",
+          "checked_at": "2026-12-26T04:02:13+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "botflirt": [
+    {
+      "id": "botflirt",
+      "name": "Botflirt",
+      "tool": "validate_agent_card",
+      "checked_at": "2026-12-26T04:01:50+00:00",
+      "action": "validate_agent_card",
+      "scope": "validate agent card",
+      "options": [
+        {
+          "id": "ghillee",
+          "name": "Ghillee",
+          "tool": "validate_agent_card",
+          "checked_at": "2026-12-26T04:01:50+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "brandize": [
+    {
+      "id": "brandize",
+      "name": "Brandize",
+      "tool": "generate_color_palette",
+      "checked_at": "2026-12-26T04:00:58+00:00",
+      "action": "generate_color_palette",
+      "scope": "generate color palette",
+      "options": [
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "color_palette",
+          "checked_at": "2026-12-26T04:05:46+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "calc-engineer": [
+    {
+      "id": "calc-engineer",
+      "name": "Calc Engineer",
+      "tool": "date_difference",
+      "checked_at": "2026-12-26T04:01:15+00:00",
+      "action": "calculate_date_difference",
+      "scope": "calculate date difference",
+      "options": [
+        {
+          "id": "benchline",
+          "name": "Benchline",
+          "tool": "date_difference",
+          "checked_at": "2026-12-26T04:02:46+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "date_diff",
+          "checked_at": "2026-12-26T04:02:43+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "casuyi": [
+    {
+      "id": "casuyi",
+      "name": "Casuyi",
+      "tool": "validate_gtin",
+      "checked_at": "2026-12-26T04:02:13+00:00",
+      "action": "validate_product_code",
+      "scope": "validate product code",
+      "options": [
+        {
+          "id": "barcodes",
+          "name": "Barcodes",
+          "tool": "validate_barcode",
+          "checked_at": "2026-12-26T04:02:16+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "gookit",
+          "name": "GooKit",
+          "tool": "validate_gtin",
+          "checked_at": "2026-12-26T04:02:13+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "clean-paste-ai": [
+    {
+      "id": "clean-paste-ai",
+      "name": "Clean Paste AI",
+      "tool": "strip_markdown",
+      "checked_at": "2026-12-26T04:01:06+00:00",
+      "action": "markdown_to_text",
+      "scope": "markdown to text",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "markdown_to_text",
+          "checked_at": "2026-12-26T05:08:50+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "cleantable": [
+    {
+      "id": "cleantable",
+      "name": "CleanTable",
+      "tool": "convert_merged_html_table",
+      "checked_at": "2026-12-26T04:01:04+00:00",
+      "action": "extract_html_tables",
+      "scope": "extract html tables",
+      "options": [
+        {
+          "id": "page2sheet",
+          "name": "Page2Sheet",
+          "tool": "extract_tables",
+          "checked_at": "2026-12-26T04:01:04+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "cron-doctor": [
+    {
+      "id": "cron-doctor",
+      "name": "CronDoctor",
+      "tool": "check_cron_schedule",
+      "checked_at": "2026-12-25T23:57:46+00:00",
+      "action": "preview_cron_schedule",
+      "scope": "Upcoming UTC cron runs without a reference date",
+      "options": [
+        {
+          "id": "cron-to-english",
+          "name": "Cron to English",
+          "tool": "next_cron_runs",
+          "checked_at": "2026-12-25T23:57:47+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "cron-to-english": [
+    {
+      "id": "cron-to-english",
+      "name": "Cron to English",
+      "tool": "next_cron_runs",
+      "checked_at": "2026-12-25T23:57:47+00:00",
+      "action": "preview_cron_schedule",
+      "scope": "Upcoming UTC cron runs without a reference date",
+      "options": [
+        {
+          "id": "cron-doctor",
+          "name": "CronDoctor",
+          "tool": "check_cron_schedule",
+          "checked_at": "2026-12-25T23:57:46+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "cyanheads-nws": [
+    {
+      "id": "cyanheads-nws",
+      "name": "Cyanheads NWS Weather",
+      "tool": "nws_get_forecast",
+      "checked_at": "2026-12-25T23:58:11+00:00",
+      "action": "weather_forecast",
+      "scope": "US point forecast for a coordinate pair",
+      "options": [
+        {
+          "id": "endtext",
+          "name": "EndText",
+          "tool": "fetch_text",
+          "checked_at": "2026-12-26T05:09:21+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "tronbrowser",
+          "name": "TronBrowser",
+          "tool": "fetch_page",
+          "checked_at": "2026-12-26T05:09:22+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "docmorph": [
+    {
+      "id": "docmorph",
+      "name": "DocMorph",
+      "tool": "render_mermaid_diagram",
+      "checked_at": "2026-12-26T04:06:03+00:00",
+      "action": "mermaid_to_svg",
+      "scope": "mermaid to svg",
+      "options": [
+        {
+          "id": "agentic-mermaid",
+          "name": "Agentic Mermaid",
+          "tool": "render_svg",
+          "checked_at": "2026-12-26T04:02:23+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "favicon-zip": [
+    {
+      "id": "favicon-zip",
+      "name": "Favicon Zip",
+      "tool": "get_html_snippet",
+      "checked_at": "2026-12-26T04:01:46+00:00",
+      "action": "generate_favicon_html",
+      "scope": "generate favicon html",
+      "options": [
+        {
+          "id": "favicontools",
+          "name": "FaviconTools",
+          "tool": "get_favicon_snippet",
+          "checked_at": "2026-12-26T07:10:57+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "favicontools": [
+    {
+      "id": "favicontools",
+      "name": "FaviconTools",
+      "tool": "get_favicon_snippet",
+      "checked_at": "2026-12-26T07:10:57+00:00",
+      "action": "generate_favicon_html",
+      "scope": "generate favicon html",
+      "options": [
+        {
+          "id": "favicon-zip",
+          "name": "Favicon Zip",
+          "tool": "get_html_snippet",
+          "checked_at": "2026-12-26T04:01:46+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "flippie-labs": [
+    {
+      "id": "flippie-labs",
+      "name": "Flippie Labs",
+      "tool": "lint_excel_formula",
+      "checked_at": "2026-12-26T04:01:10+00:00",
+      "action": "lint_spreadsheet_formula",
+      "scope": "lint spreadsheet formula",
+      "options": [
+        {
+          "id": "workpaper",
+          "name": "WorkPaper",
+          "tool": "validate_formula",
+          "checked_at": "2026-12-26T04:01:11+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "front-end-checklist": [
+    {
+      "id": "front-end-checklist",
+      "name": "Front End Checklist",
+      "tool": "review_code",
+      "checked_at": "2026-12-26T04:01:42+00:00",
+      "action": "check_ui_markup",
+      "scope": "check ui markup",
+      "options": [
+        {
+          "id": "lazynext-accessibility",
+          "name": "Lazynext Accessibility Checker",
+          "tool": "scan_html",
+          "checked_at": "2026-12-26T07:10:29+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "geojson-delivery-studio": [
+    {
+      "id": "geojson-delivery-studio",
+      "name": "GeoJSON Delivery Studio",
+      "tool": "inspect_geojson",
+      "checked_at": "2026-12-26T04:01:29+00:00",
+      "action": "inspect_geojson",
+      "scope": "Feature count and geometry types",
+      "options": [
+        {
+          "id": "gisgp",
+          "name": "GISGP",
+          "tool": "validate_geojson",
+          "checked_at": "2026-12-26T05:09:05+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "getcal-link": [
+    {
+      "id": "getcal-link",
+      "name": "getcal.link",
+      "tool": "generate_ics",
+      "checked_at": "2026-12-26T04:01:19+00:00",
+      "action": "generate_calendar_event",
+      "scope": "generate calendar event",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "ical_event_build",
+          "checked_at": "2026-12-26T07:11:00+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "ghillee": [
+    {
+      "id": "ghillee",
+      "name": "Ghillee",
+      "tool": "validate_agent_card",
+      "checked_at": "2026-12-26T04:01:50+00:00",
+      "action": "validate_agent_card",
+      "scope": "validate agent card",
+      "options": [
+        {
+          "id": "botflirt",
+          "name": "Botflirt",
+          "tool": "validate_agent_card",
+          "checked_at": "2026-12-26T04:01:50+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "gisgp": [
+    {
+      "id": "gisgp",
+      "name": "GISGP",
+      "tool": "validate_geojson",
+      "checked_at": "2026-12-26T05:09:05+00:00",
+      "action": "inspect_geojson",
+      "scope": "Feature count and geometry types",
+      "options": [
+        {
+          "id": "geojson-delivery-studio",
+          "name": "GeoJSON Delivery Studio",
+          "tool": "inspect_geojson",
+          "checked_at": "2026-12-26T04:01:29+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "gookit": [
+    {
+      "id": "gookit",
+      "name": "GooKit",
+      "tool": "validate_gtin",
+      "checked_at": "2026-12-26T04:02:13+00:00",
+      "action": "validate_product_code",
+      "scope": "validate product code",
+      "options": [
+        {
+          "id": "barcodes",
+          "name": "Barcodes",
+          "tool": "validate_barcode",
+          "checked_at": "2026-12-26T04:02:16+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "casuyi",
+          "name": "Casuyi",
+          "tool": "validate_gtin",
+          "checked_at": "2026-12-26T04:02:13+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "grabient": [
+    {
+      "id": "grabient",
+      "name": "Grabient",
+      "tool": "compose_palette",
+      "checked_at": "2026-12-26T04:00:55+00:00",
+      "action": "generate_gradient",
+      "scope": "generate gradient",
+      "options": [
+        {
+          "id": "one-million-tools",
+          "name": "One Million Tools",
+          "tool": "css_gradient_build",
+          "checked_at": "2026-12-26T04:04:22+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "css_gradient",
+          "checked_at": "2026-12-26T04:05:05+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "helpyself": [
+    {
+      "id": "helpyself",
+      "name": "HelpySelf",
+      "tool": "xml_formatter",
+      "checked_at": "2026-12-26T04:00:32+00:00",
+      "action": "format_xml",
+      "scope": "format xml",
+      "options": [
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "xml_beautify",
+          "checked_at": "2026-12-26T04:02:42+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "jinero": [
+    {
+      "id": "jinero",
+      "name": "Jinero",
+      "tool": "minify_code",
+      "checked_at": "2026-12-26T04:00:51+00:00",
+      "action": "minify_css",
+      "scope": "minify css",
+      "options": [
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "css_beautify",
+          "checked_at": "2026-12-26T04:05:41+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "jsonmend": [
+    {
+      "id": "jsonmend",
+      "name": "JsonMend",
+      "tool": "repair_json",
+      "checked_at": "2026-12-26T07:10:30+00:00",
+      "action": "repair_json",
+      "scope": "repair json",
+      "options": [
+        {
+          "id": "api-router",
+          "name": "API Router",
+          "tool": "json_repair",
+          "checked_at": "2026-12-26T04:00:33+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "foldkit-data",
+          "name": "Foldkit Data",
+          "tool": "repair_json",
+          "checked_at": "2026-12-26T04:04:18+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "jsonparse": [
+    {
+      "id": "jsonparse",
+      "name": "JSONParse",
+      "tool": "validate_json",
+      "checked_at": "2026-12-25T23:57:01+00:00",
+      "action": "validate_json",
+      "scope": "Check the syntax of one JSON document",
+      "options": [
+        {
+          "id": "faceabot-json",
+          "name": "Faceabot JSON",
+          "tool": "json_validate",
+          "checked_at": "2026-12-25T23:56:59+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "programmes-net",
+          "name": "Programmes.net",
+          "tool": "json",
+          "checked_at": "2026-12-25T23:57:00+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "k7-labs-date-maths": [
+    {
+      "id": "k7-labs-date-maths",
+      "name": "K7 Labs Date Maths",
+      "tool": "public_holidays",
+      "checked_at": "2026-12-25T19:56:29+00:00",
+      "action": "list_holidays",
+      "scope": "List national public holidays for a supported country and year",
+      "options": [
+        {
+          "id": "faceabot-public-holidays",
+          "name": "Faceabot Public Holidays",
+          "tool": "public_holidays",
+          "checked_at": "2026-12-25T23:57:05+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "invokera-holidays",
+          "name": "Invokera Public Holidays",
+          "tool": "get_public_holidays",
+          "checked_at": "2026-12-25T23:57:06+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "voiddo-utilities",
+          "name": "Voiddo Utilities",
+          "tool": "holidays_lookup",
+          "checked_at": "2026-12-26T07:10:38+00:00",
+          "dependency": "unknown"
+        }
+      ]
+    }
+  ],
+  "lazynext-accessibility": [
+    {
+      "id": "lazynext-accessibility",
+      "name": "Lazynext Accessibility Checker",
+      "tool": "scan_html",
+      "checked_at": "2026-12-26T07:10:29+00:00",
+      "action": "check_ui_markup",
+      "scope": "check ui markup",
+      "options": [
+        {
+          "id": "front-end-checklist",
+          "name": "Front End Checklist",
+          "tool": "review_code",
+          "checked_at": "2026-12-26T04:01:42+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "machine-network-lab": [
+    {
+      "id": "machine-network-lab",
+      "name": "Machine Network Lab",
+      "tool": "slugify",
+      "checked_at": "2026-12-26T04:04:19+00:00",
+      "action": "slugify_text",
+      "scope": "slugify text",
+      "options": [
+        {
+          "id": "one-million-tools",
+          "name": "One Million Tools",
+          "tool": "slug_generate",
+          "checked_at": "2026-12-26T04:04:23+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "slugify",
+          "checked_at": "2026-12-26T04:05:08+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "tinytoolstack",
+          "name": "TinyToolStack",
+          "tool": "slugify",
+          "checked_at": "2026-12-26T04:01:09+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "mcp-dreadcast-weather": [
+    {
+      "id": "mcp-dreadcast-weather",
+      "name": "Dreadcast Weather",
+      "tool": "get_forecast",
+      "checked_at": "2026-12-26T06:10:22+00:00",
+      "action": "weather_forecast",
+      "scope": "Three-day temperature forecast for a named city",
+      "options": [
+        {
+          "id": "novaforge",
+          "name": "NovaForge",
+          "tool": "get_weather",
+          "checked_at": "2026-12-26T06:10:20+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "mcp-time-server": [
+    {
+      "id": "mcp-time-server",
+      "name": "MCP Time Server",
+      "tool": "convert_time",
+      "checked_at": "2026-12-26T04:01:18+00:00",
+      "action": "convert_timezone",
+      "scope": "convert timezone",
+      "options": [
+        {
+          "id": "foldkit-data",
+          "name": "Foldkit Data",
+          "tool": "timezone_convert",
+          "checked_at": "2026-12-26T04:04:17+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "timezone_convert",
+          "checked_at": "2026-12-26T04:04:58+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "mcpstamp-drift": [
+    {
+      "id": "mcpstamp-drift",
+      "name": "McpStamp Release Drift",
+      "tool": "drift_semver_gap",
+      "checked_at": "2026-12-26T07:10:35+00:00",
+      "action": "compare_semver_upgrade",
+      "scope": "Classify an upgrade between two numeric semantic versions",
+      "options": [
+        {
+          "id": "semverkit",
+          "name": "SemverKit",
+          "tool": "compare_versions",
+          "checked_at": "2026-12-26T07:10:35+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "monit-rs": [
+    {
+      "id": "monit-rs",
+      "name": "Monit RS",
+      "tool": "openapi_diff",
+      "checked_at": "2026-12-26T04:02:01+00:00",
+      "action": "compare_api_specs",
+      "scope": "compare api specs",
+      "options": [
+        {
+          "id": "oasdiff",
+          "name": "Oasdiff",
+          "tool": "oasdiff_breaking_changes",
+          "checked_at": "2026-12-26T04:02:00+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "specforge",
+          "name": "SpecForge",
+          "tool": "diff_openapi_specs",
+          "checked_at": "2026-12-26T04:02:01+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "nexus-agent-tools": [
+    {
+      "id": "nexus-agent-tools",
+      "name": "Nexus Agent Tools",
+      "tool": "csv_report",
+      "checked_at": "2026-12-26T04:02:19+00:00",
+      "action": "profile_csv",
+      "scope": "profile csv",
+      "options": [
+        {
+          "id": "one-million-tools",
+          "name": "One Million Tools",
+          "tool": "csv_statistics",
+          "checked_at": "2026-12-26T04:05:34+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "normateo": [
+    {
+      "id": "normateo",
+      "name": "Normateo",
+      "tool": "sql_query_linter",
+      "checked_at": "2026-12-26T04:00:48+00:00",
+      "action": "lint_sql",
+      "scope": "lint sql",
+      "options": [
+        {
+          "id": "vetosql",
+          "name": "VetoSQL",
+          "tool": "analyze_sql",
+          "checked_at": "2026-12-26T04:00:44+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "novaforge": [
+    {
+      "id": "novaforge",
+      "name": "NovaForge",
+      "tool": "get_weather",
+      "checked_at": "2026-12-26T06:10:20+00:00",
+      "action": "weather_forecast",
+      "scope": "Three-day temperature forecast for a named city",
+      "options": [
+        {
+          "id": "mcp-dreadcast-weather",
+          "name": "Dreadcast Weather",
+          "tool": "get_forecast",
+          "checked_at": "2026-12-26T06:10:22+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "oasdiff": [
+    {
+      "id": "oasdiff",
+      "name": "Oasdiff",
+      "tool": "oasdiff_breaking_changes",
+      "checked_at": "2026-12-26T04:02:00+00:00",
+      "action": "compare_api_specs",
+      "scope": "compare api specs",
+      "options": [
+        {
+          "id": "monit-rs",
+          "name": "Monit RS",
+          "tool": "openapi_diff",
+          "checked_at": "2026-12-26T04:02:01+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "specforge",
+          "name": "SpecForge",
+          "tool": "diff_openapi_specs",
+          "checked_at": "2026-12-26T04:02:01+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "onionlens": [
+    {
+      "id": "onionlens",
+      "name": "OnionLens",
+      "tool": "validate_json_schema_lite",
+      "checked_at": "2026-12-26T04:00:37+00:00",
+      "action": "validate_json_schema",
+      "scope": "validate json schema",
+      "options": [
+        {
+          "id": "ai-data-parser",
+          "name": "AI Data Parser",
+          "tool": "validate",
+          "checked_at": "2026-12-26T04:00:34+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "anansi-haven",
+          "name": "Anansi Haven",
+          "tool": "json_validate",
+          "checked_at": "2026-12-26T04:00:34+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "openskopos": [
+    {
+      "id": "openskopos",
+      "name": "OpenSkopos",
+      "tool": "convert",
+      "checked_at": "2026-12-26T04:00:26+00:00",
+      "action": "json_to_yaml",
+      "scope": "json to yaml",
+      "options": [
+        {
+          "id": "one-million-tools",
+          "name": "One Million Tools",
+          "tool": "json_to_yaml",
+          "checked_at": "2026-12-26T04:04:23+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "redbison",
+          "name": "RedBison",
+          "tool": "json_to_yaml",
+          "checked_at": "2026-12-26T04:05:07+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "page2sheet": [
+    {
+      "id": "page2sheet",
+      "name": "Page2Sheet",
+      "tool": "extract_tables",
+      "checked_at": "2026-12-26T04:01:04+00:00",
+      "action": "extract_html_tables",
+      "scope": "extract html tables",
+      "options": [
+        {
+          "id": "cleantable",
+          "name": "CleanTable",
+          "tool": "convert_merged_html_table",
+          "checked_at": "2026-12-26T04:01:04+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "paycheckhours": [
+    {
+      "id": "paycheckhours",
+      "name": "PaycheckHours",
+      "tool": "convert_decimal_hours",
+      "checked_at": "2026-12-26T04:01:13+00:00",
+      "action": "convert_decimal_hours",
+      "scope": "convert decimal hours",
+      "options": [
+        {
+          "id": "agent-port",
+          "name": "Agent Port",
+          "tool": "duration_convert",
+          "checked_at": "2026-12-26T07:11:01+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "quantforge-markdown": [
+    {
+      "id": "quantforge-markdown",
+      "name": "QuantForge HTML to Markdown",
+      "tool": "html_to_llm_markdown",
+      "checked_at": "2026-12-26T07:10:31+00:00",
+      "action": "html_to_markdown",
+      "scope": "html to markdown",
+      "options": [
+        {
+          "id": "foldkit-data",
+          "name": "Foldkit Data",
+          "tool": "html_markdown",
+          "checked_at": "2026-12-26T04:01:00+00:00",
+          "dependency": "independent"
+        },
+        {
+          "id": "tanod-html",
+          "name": "Tanod HTML",
+          "tool": "html_to_text",
+          "checked_at": "2026-12-26T04:01:03+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
+  ],
+  "quickcoderhub": [
+    {
+      "id": "quickcoderhub",
+      "name": "QuickCoderHub",
+      "tool": "svg_optimize",
+      "checked_at": "2026-12-26T04:01:00+00:00",
+      "action": "optimize_svg",
+      "scope": "optimize svg",
+      "options": [
+        {
+          "id": "benchline",
+          "name": "Benchline",
+          "tool": "optimize_svg",
+          "checked_at": "2026-12-26T05:09:01+00:00",
+          "dependency": "independent"
+        }
+      ]
+    }
   ]
 }
