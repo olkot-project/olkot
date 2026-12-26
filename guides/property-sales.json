@@ -1,0 +1,37 @@
+{
+  "denver": {
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_real_property_sales_and_transfers/FeatureServer/51/query?where=SALE_PRICE+%3E+0&outFields=SALE_PRICE%2CSALE_YEAR&returnGeometry=false&resultRecordCount=2&f=json",
+    "source": "https://www.arcgis.com/home/item.html?id=55040dd13cb647bcbc7c555a4cfd6844",
+    "price": "SALE_PRICE",
+    "time": "SALE_YEAR",
+    "time_format": "year"
+  },
+  "detroit": {
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/assessor_property_sales_view/FeatureServer/0/query?where=amt_sale_price+%3E+0&outFields=amt_sale_price%2Csale_date&returnGeometry=false&resultRecordCount=2&f=json",
+    "source": "https://www.arcgis.com/home/item.html?id=d26fda1e80b04630a6e56627e6fbceb8",
+    "price": "amt_sale_price",
+    "time": "sale_date",
+    "time_format": "calendar date"
+  },
+  "fairfax-county": {
+    "url": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Sales_Data/FeatureServer/0/query?where=PRICE+%3E+0&outFields=PRICE%2CSALEDT&returnGeometry=false&resultRecordCount=2&f=json",
+    "source": "https://www.arcgis.com/home/item.html?id=8be946f0995241be92212f04d55d531e",
+    "price": "PRICE",
+    "time": "SALEDT",
+    "time_format": "epoch ms"
+  },
+  "ottawa-county-mi": {
+    "url": "https://services2.arcgis.com/ixRLoNIl4gmM9jgg/arcgis/rest/services/Ottawa_County_Arms_Length_Sales/FeatureServer/0/query?where=saleprice+%3E+0+AND+saledate+IS+NOT+NULL&outFields=saleprice%2Csaledate&returnGeometry=false&resultRecordCount=2&f=json",
+    "source": "https://www.arcgis.com/home/item.html?id=d0d8cad4b70f40119c8f8773c8c5400b",
+    "price": "saleprice",
+    "time": "saledate",
+    "time_format": "epoch ms"
+  },
+  "king-county": {
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_SALES3YR_AREA_287/FeatureServer/0/query?where=SalePrice+%3E+0&outFields=SalePrice%2CSaleDate&returnGeometry=false&resultRecordCount=2&f=json",
+    "source": "https://www.arcgis.com/home/item.html?id=7647c29a441749a99e8da27bf1e1be36",
+    "price": "SalePrice",
+    "time": "SaleDate",
+    "time_format": "epoch ms"
+  }
+}
