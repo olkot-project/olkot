@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "olkot": {
+      "httpUrl": "https://olkot.com/mcp",
+      "includeTools": [
+        "search_resources",
+        "get_resource"
+      ],
+      "trust": false
+    }
+  }
+}

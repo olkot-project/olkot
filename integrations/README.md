@@ -18,6 +18,16 @@ claude mcp add --transport http olkot --scope local https://olkot.com/mcp
 
 Verify the entry with `claude mcp get olkot`. To disconnect, use `claude mcp remove olkot --scope local`. [Claude Code instructions](https://code.claude.com/docs/en/mcp)
 
+### Cursor
+
+Merge the [remote server entry](cursor-mcp.json) into `mcpServers` in the trusted project's `.cursor/mcp.json`. Preserve existing servers. Review the URL in the MCP settings and keep tool approval enabled. [Cursor configuration guide](https://cursor.com/guides/coding-agent-mcp)
+
+### Gemini CLI
+
+Merge [this entry](gemini-cli-mcp.json) into `mcpServers` in the project's `.gemini/settings.json`. Skip this step if you already use the OLKOT extension. The example limits access to search and details and leaves confirmation enabled. Check the server with `/mcp`. [Gemini CLI settings](https://geminicli.com/docs/tools/mcp-server/)
+
+For either setup, [try one lookup](README.md#try-one-public-task). To disconnect, remove just the `olkot` entry from the file you edited.
+
 ### Codex
 
 To limit the connection to discovery and details, merge [this snippet](codex-mcp.toml) into the trusted project's `.codex/config.toml`. Keep a single `[mcp_servers.olkot]` section. Check `codex mcp get olkot` in that project. Remove the section to disconnect. [Codex MCP settings](https://developers.openai.com/codex/mcp/)

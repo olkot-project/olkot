@@ -50,7 +50,9 @@
       "vscode": "vscode-mcp.json",
       "claude_code": "claude-mcp.json",
       "codex": "codex-mcp.toml",
-      "opencode": "opencode-mcp.json"
+      "opencode": "opencode-mcp.json",
+      "cursor": "cursor-mcp.json",
+      "gemini_cli": "gemini-cli-mcp.json"
     },
     "automatic_execution": false
   }

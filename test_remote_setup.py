@@ -28,3 +28,16 @@ class RemoteSetup(TestCase):
             self.assertEqual(config, {"mcp_servers": {"olkot": {
                 "url": remote["url"], "enabled_tools": ["search_resources", "get_resource"]
             }}})
+
+    def test_cursor_and_gemini_discovery(self):
+        base = Path(__file__).parent / "integrations"
+        remote = json.loads((base / "index.json").read_text())["remote_mcp"]
+        url = "https://olkot.com/mcp"
+        for client, entry in (
+            ("cursor", {"url": url}),
+            ("gemini_cli", {"httpUrl": url, "trust": False,
+                            "includeTools": ["search_resources", "get_resource"]}),
+        ):
+            filename = remote["configurations"][client]
+            self.assertEqual(json.loads((base / filename).read_text()), {"mcpServers": {"olkot": entry}})
+            self.assertIn("(" + filename + ")", (base / "README.md").read_text())

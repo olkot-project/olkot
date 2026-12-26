@@ -6,7 +6,7 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
-**Connect your coding agent directly.** [Codex](integrations/README.md#codex) · [OpenCode](integrations/README.md#opencode) · [VS Code configuration](integrations/vscode-mcp.json) · [Claude Code setup](integrations/README.md#connect-a-coding-agent) · [Example tool arguments](integrations/remote-task.json)
+**Connect your coding agent directly.** [Cursor](integrations/README.md#cursor) · [Gemini CLI](integrations/README.md#gemini-cli) · [Codex](integrations/README.md#codex) · [OpenCode](integrations/README.md#opencode) · [VS Code configuration](integrations/vscode-mcp.json) · [Claude Code setup](integrations/README.md#connect-a-coding-agent) · [Example tool arguments](integrations/remote-task.json)
 
 If a dependency lookup fails, ask your agent to find a replacement for one public package. Review the provider and its arguments before approving any call.
 
