@@ -410,15 +410,66 @@ def _open_pull(parts, entry):
     return False
 
 
+def _valid_runs(rows):
+    return isinstance(rows, list) and bool(rows) and all(
+        isinstance(row, dict) and type(row.get("id")) is int and row["id"] > 0 and
+        row.get("status") in ("completed", "in_progress", "queued", "waiting", "pending", "requested")
+        for row in rows)
+
+
 def _actions_runs(parts):
-    for obj in _objects(parts):
-        rows = obj.get("workflow_runs")
-        if isinstance(rows,list) and rows and all(
-                isinstance(row,dict) and type(row.get("id")) is int and row["id"]>0 and
-                row.get("status") in ("completed","in_progress","queued","waiting","pending","requested")
-                for row in rows):
-            return True
-    return False
+    return any(_valid_runs(obj.get("workflow_runs")) for obj in _objects(parts))
+
+
+def github_runs(entry, value):
+    """Bind an Actions page to the requested reader, repository, page size and run IDs."""
+    url = entry["arguments"].get("url")
+    match = re.fullmatch(r"https://api\.github\.com/repos/([A-Za-z0-9-]+/[\w.-]+)/actions/runs"
+                         r"\?per_page=([1-9]\d?|100)", url, re.ASCII) if isinstance(url, str) else None
+    if (not match or not isinstance(value, dict) or value.get("isError") or value.get("error")
+            or value.get("truncated")):
+        return None
+    reader = (entry["id"], entry["endpoint"], entry["tool"])
+    if reader == ("citrel-reader", "https://reader.citrel.ai/mcp", "read_page"):
+        blocks = value.get("content")
+        if ("structuredContent" in value or not isinstance(blocks, list) or len(blocks) != 1
+                or not isinstance(blocks[0], dict) or blocks[0].get("type") != "text"):
+            return None
+        text = blocks[0].get("text")
+        if not isinstance(text, str) or len(text) > 2_000_000:
+            return None
+        header, sep, raw = text.partition("\n\n")
+        if not sep or not re.fullmatch(r"Source: "+re.escape(url)+r"\nMode: plain\. No key in use: [^\r\n]{1,512}", header):
+            return None
+    elif reader == ("endtext", "https://endtext.io/mcp", "fetch_text"):
+        data = value.get("structuredContent")
+        if (not isinstance(data, dict) or data.get("ok") is not True or data.get("status") != 200
+                or data.get("url") != url or data.get("final_url") != url or data.get("truncated") is not False):
+            return None
+        raw = data.get("text")
+    else:
+        return None
+    if not isinstance(raw, str) or len(raw) > 2_000_000:
+        return None
+    try:
+        payload = json.loads(raw)
+    except (ValueError, RecursionError):
+        return None
+    if (not isinstance(payload, dict) or payload.get("truncated") or payload.get("error")
+            or payload.get("status", 200) != 200 or type(payload.get("total_count")) is not int):
+        return None
+    rows = payload.get("workflow_runs")
+    if (not _valid_runs(rows) or len(rows) != min(payload["total_count"], int(match[2]))
+            or len({row["id"] for row in rows}) != len(rows)):
+        return None
+    for row in rows:
+        expected = f"https://github.com/{match[1]}/actions/runs/{row['id']}"
+        if str(row.get("html_url")).lower() != expected.lower():
+            return None
+    # EndText already has a structured envelope used by existing validators.
+    if entry["id"] == "endtext":
+        return value
+    return {"content": [{"type": "text", "text": raw}]}
 
 
 def _page_body(value):

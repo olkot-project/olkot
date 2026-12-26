@@ -15,6 +15,8 @@ If the host already has the remote OLKOT MCP, use its search_resources tool dire
 
 For n8n, OpenAI Agents SDK, LangChain or CrewAI setup, read the [integration index](https://raw.githubusercontent.com/olkot-project/olkot/main/integrations/index.json) on demand. It lists manual samples, destinations and local test commands. Check the workflow before import.
 
+For recent GitHub Actions results, the optional [host-bound example](https://github.com/olkot-project/olkot/blob/main/integrations/github-runs.md) executes a public read. Only use it when the host has approved the repository and both readers. A successful read can report a failed CI run.
+
 Use Streamable HTTP MCP at `https://olkot.com/mcp` or the [HTTP API](https://olkot.com/openapi.json). The default origin is `https://olkot.com`. [Adapter and setup](https://olkot.com/api).
 
 For an immediately usable public action set ready_only=true. Add protocol=MCP to require an MCP endpoint. Some services use third-party gateways. This filter requires a successful anonymous sample in the last 31 days, excluding documentation and status. Read ready on the exact route. A past success does not guarantee current uptime or free unlimited use. For MCP use get_resource with the returned id and operation to inspect tool and example_arguments. Review the destination and inputs before calling it independently.

@@ -383,6 +383,14 @@ def run_read(plan, invoke, *, approve, validate, public_alternative=None, sessio
             if value is None:
                 failure=ReadFailure("bad_result")
                 continue
+        if (action == "list_builds" and entry["id"] in ("citrel-reader", "endtext")
+                and str(entry["arguments"].get("url", "")).startswith("https://api.github.com/repos/")
+                and "/actions/runs?" in entry["arguments"]["url"]):
+            from response_check import github_runs
+            value = github_runs(entry, value)
+            if value is None:
+                failure = ReadFailure("bad_result")
+                continue
         if action in ("get_repository_readme","get_github_release"):
             from response_check import github_document
             value=github_document(action,entry,value)

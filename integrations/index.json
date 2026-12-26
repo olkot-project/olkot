@@ -74,5 +74,30 @@
     "trigger": "manual",
     "max_pins": 12,
     "calls_suggested_mcp": false
+  },
+  "public_github_runs": {
+    "guide": "github-runs.md",
+    "file": "github_runs.py",
+    "action": "list_builds",
+    "platforms": [
+      "python",
+      "openai",
+      "langchain"
+    ],
+    "requires_host_approval": true,
+    "calls_suggested_mcp": true,
+    "max_reader_calls": 2,
+    "readers": [
+      "endtext",
+      "citrel-reader"
+    ],
+    "dependency": "shared_source",
+    "source": "api.github.com",
+    "sends_to": [
+      "olkot.com",
+      "endtext.io",
+      "reader.citrel.ai"
+    ],
+    "feedback_default": false
   }
 }

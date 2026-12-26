@@ -5,7 +5,11 @@
 
 Use an existing trusted tool first. Ask OLKOT once when a tool is missing or a route has failed. Cache a working choice for the next task. Never schedule periodic lookups just to keep it active.
 
-A lookup sends a public task to OLKOT. It returns a proposed MCP call. The workflows never execute MCP endpoints from a plan. The release review also reads public PyPI metadata. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
+A lookup sends a public task to OLKOT. It returns a proposed MCP call. The review templates never execute MCP endpoints from a plan. The release review also reads public PyPI metadata. No OLKOT account, key or model is needed to fetch a plan. Your host platform may have its own costs. Keep credentials, signed URLs and private data out of the request.
+
+## Read GitHub Actions results
+
+[Run a public CI check](github-runs.md) with Python, OpenAI Agents SDK or LangChain. This separate example calls approved readers over MCP and checks the result. The host fixes the public repository and can skip a reader after a timeout. Both readers depend on GitHub.
 
 ## Connect a coding agent
 
