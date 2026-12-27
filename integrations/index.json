@@ -73,7 +73,8 @@
     ],
     "trigger": "manual",
     "max_pins": 12,
-    "calls_suggested_mcp": false
+    "calls_suggested_mcp": false,
+    "download": "https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/n8n-release-review-v2.json"
   },
   "public_github_runs": {
     "guide": "github-runs.md",

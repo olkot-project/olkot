@@ -4,16 +4,16 @@ Keep the tool that already works. If a tool is missing, request one fresh plan. 
 
 ## Eight n8n workflows
 
-Download one JSON file and import it into a separate workflow. Review the nodes, then run the manual trigger. Each example simulates a provider timeout and sends one fixed public task to OLKOT. No account on OLKOT, credentials, model or provider call is needed. Runs are marked as tests. [Checksums and acceptance checks](workflows.json) cover the files below.
+Use **Raw JSON** to copy a pinned URL into the n8n import menu or save the file for manual import. Check the SHA-256 against the manifest before running it. Review the nodes, then run the manual trigger. Each example simulates a provider timeout and sends one fixed public task to OLKOT. No account on OLKOT, credentials, model or provider call is needed. Runs are marked as tests. [Checksums and acceptance checks](workflows.json) cover the files below.
 
-- [Recover a public PDF extraction when a reader times out](pdf-to-text.json)
-- [Replace a failed page reader for a documentation import](webpage-to-markdown.json)
-- [Troubleshoot a missing CI workflow reader](github-actions.json)
-- [Recover a pinned npm dependency audit](npm-dependencies.json)
-- [Switch time sources before scheduling a notification](local-time.json)
-- [Double-check a monthly automation schedule](explain-cron.json)
-- [Find a backup for a build timing table](csv-to-markdown.json)
-- [Replace a failed JSONPath reader for a job queue](jsonpath.json)
+- [Recover a public PDF extraction when a reader times out](pdf-to-text.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/pdf-to-text.json)
+- [Replace a failed page reader for a documentation import](webpage-to-markdown.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/webpage-to-markdown.json)
+- [Troubleshoot a missing CI workflow reader](github-actions.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/github-actions.json)
+- [Recover a pinned npm dependency audit](npm-dependencies.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/npm-dependencies.json)
+- [Switch time sources before scheduling a notification](local-time.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/local-time.json)
+- [Double-check a monthly automation schedule](explain-cron.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/explain-cron.json)
+- [Find a backup for a build timing table](csv-to-markdown.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/csv-to-markdown.json)
+- [Replace a failed JSONPath reader for a job queue](jsonpath.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/recovery/jsonpath.json)
 
 The last node reports a candidate or a stop reason. Inspect the full arguments in the preceding HTTP node. For a new task change the input, operation, provider ID, endpoint and verification note together. Set the failure to `source_unavailable` if the data source itself failed. Use only on a failure branch and never feed a returned URL directly into an HTTP node.
 

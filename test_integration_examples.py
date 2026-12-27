@@ -83,3 +83,22 @@ class BatchReview(TestCase):
                     self.assertEqual(p["url"], "https://olkot.com/api/v1/search")
             if n["type"].endswith(".code"):
                 self.assertNotRegex(p["jsCode"], r"fetch\(|require\(|\$env|process\.")
+
+    def test_pinned_downloads_for_batch_and_recovery(self):
+        import hashlib
+        manifests = [
+            (HERE, [json.loads((HERE / "index.json").read_text())["batch_review"]]),
+            (HERE / "recovery", json.loads((HERE / "recovery/workflows.json").read_text())),
+        ]
+        urls = set()
+        for folder, rows in manifests:
+            guide = (folder / "README.md").read_text()
+            for row in rows:
+                path = folder / row["file"]
+                url = row["download"]
+                self.assertRegex(url, r"^https://raw\.githubusercontent\.com/olkot-project/olkot/[a-f0-9]{40}/integrations/")
+                self.assertTrue(url.endswith("/integrations/" + path.relative_to(HERE).as_posix()))
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row["sha256"])
+                self.assertIn(f"]({row['file']}) · [Raw JSON]({url})", guide)
+                urls.add(url)
+        self.assertEqual(len(urls), 9)

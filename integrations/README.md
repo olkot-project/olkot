@@ -55,7 +55,7 @@ For real work, replace the example with a public task. Do not transmit repositor
 
 ### Review a batch of pinned Python dependencies
 
-[Import the batch workflow](n8n-release-review-v2.json) into a new canvas. It uses four public examples including a deliberately missing release. Run once, then open **Release review**. Two changed versions, one matching version and one missing pin were observed in the sample on December 26, 2026. The registry changes over time.
+[Batch workflow](n8n-release-review-v2.json) · [Raw JSON](https://raw.githubusercontent.com/olkot-project/olkot/d8af97b81c7e97f867a0d34c8938dfa3ae684336/integrations/n8n-release-review-v2.json). Import the JSON into a new canvas. It uses four public examples including a deliberately missing release. Run once, then open **Release review**. Two changed versions, one matching version and one missing pin were observed in the sample on December 26, 2026. The registry changes over time.
 
 Use 1–12 public numeric pins, one per line, such as `openpyxl==3.1.2`. The workflow rejects unsupported syntax, normalizes names and deduplicates pins. It reads pinned and current metadata from PyPI, separates missing or yanked releases, and reports the added and removed requirement strings and changes to Python constraints. Optional extras and markers need manual review.
 
