@@ -6,6 +6,8 @@ To **find an API without a key**, set `ready_only=true`. To limit results to MCP
 
 **No OLKOT key, account or local installation required.** [Try a search](https://olkot.com/api/v1/search?q=weather+forecast+no+key&mode=brief) · [API guide](https://olkot.com/api?utm_source=github) · [OpenAPI](https://olkot.com/openapi.json) · [Agent instructions](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.olkot%2Folkot/versions/latest)
 
+**Try a real MCP task.** [Count CSV rows by status](guides/tasks/csv-group-count.md#try-the-live-mcp-request) with four sample rows. One command gets the plan. Check the primary and backup against the same expected counts.
+
 **Connect your coding agent directly.** [Cursor](integrations/README.md#cursor) · [Gemini CLI](integrations/README.md#gemini-cli) · [Codex](integrations/README.md#codex) · [OpenCode](integrations/README.md#opencode) · [VS Code configuration](integrations/vscode-mcp.json) · [Claude Code setup](integrations/README.md#connect-a-coding-agent) · [Example tool arguments](integrations/remote-task.json)
 
 **Read recent GitHub Actions results.** [Run the Python example or bind it to an agent](integrations/github-runs.md). Choose a public repository and approve two readers. Get run IDs, statuses and conclusions with one optional retry through the other reader.
